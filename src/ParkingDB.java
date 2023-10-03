@@ -1,3 +1,5 @@
+package src;
+
 import java.sql.*;
 
 import static java.lang.Integer.parseInt;
