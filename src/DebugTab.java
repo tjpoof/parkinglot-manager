@@ -6,7 +6,7 @@ import javax.swing.*;
 
 public class DebugTab extends JPanel{
     JLabel label1;
-    JButton saveButton;
+    JButton debugLotButton;
     ParkingDB DB;
 
 
@@ -17,17 +17,17 @@ public class DebugTab extends JPanel{
         label1 = new JLabel("");
         label1.setBounds(10, 60, 300, 100);
 
-        saveButton = new JButton("Print Lot DB to console");
-        saveButton.addActionListener(new saveButton());
-        saveButton.setBounds(10, 10, 180, 25);
+        debugLotButton = new JButton("Print Lot DB to console");
+        debugLotButton.addActionListener(new debugLotButton());
+        debugLotButton.setBounds(10, 10, 180, 25);
 
         this.add(label1);
-        this.add(saveButton);
+        this.add(debugLotButton);
 
         setVisible(true);
     }
 
-    private class saveButton implements ActionListener {
+    private class debugLotButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             try {
                 DB.displayLotTable();

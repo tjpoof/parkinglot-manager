@@ -24,7 +24,7 @@ public class ParkingDriver {
         tabbedPane.setBounds(10, 50, 935, 478);
         JPanel tab1 = new DashboardTab(DB);
         JPanel tab2 = new JPanel();
-        JPanel tab3 = new JPanel();
+        JPanel tab3 = new AddVehicleTab(DB);
         JPanel tab4 = new JPanel();
         JPanel tab5 = new JPanel();
         JPanel tab6 = new SettingsTab(DB);

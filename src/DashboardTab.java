@@ -1,20 +1,22 @@
-import java.awt.GridLayout;
+import java.awt.*;
 
 import javax.swing.*;
 import javax.swing.border.Border;
 
 public class DashboardTab extends JPanel{
-    JRadioButton coke;
-    JRadioButton dietCoke;
-    JRadioButton tea;
-    JSpinner numDrinks;
-    int initialNum = 0;
-    int maxDrink = 10;
-    ButtonGroup group;
-    Border blackline = BorderFactory.createTitledBorder("Drinks");
+
+    JLabel homePanelTitleLabel;
 
     public DashboardTab(ParkingDB DB) {
         setLayout(null);
+
+        homePanelTitleLabel = new JLabel(
+                "Welcome to the premium vechicle manegment software. \r\nServing valued customers since 1993"); // ***home page***
+
+        homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        homePanelTitleLabel.setBounds(10, 11, 627, 42);
+
+        this.add(homePanelTitleLabel);
 
         setVisible(true);
     }

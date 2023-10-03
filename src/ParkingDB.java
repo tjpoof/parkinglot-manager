@@ -48,7 +48,6 @@ public class ParkingDB {
     }
 
     public void insertLot(String lotName, String capacity) throws SQLException{
-
         String insertLot = "INSERT INTO ParkingLots (lotName, capacity) VALUES (?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);

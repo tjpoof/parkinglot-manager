@@ -5,7 +5,7 @@ import java.sql.SQLException;
 import javax.swing.*;
 
 public class SettingsTab extends JPanel{
-    JLabel createLotLabel, deleteLotLabel;
+    JLabel createLotLabel, deleteLotLabel, settingsTitleLabel;
     JTextField lotSizeField, lotNameField, deleteLotNameField;
     JButton saveButton, deleteButton;
     JTextPane display;
@@ -16,6 +16,9 @@ public class SettingsTab extends JPanel{
     public SettingsTab(ParkingDB DB) throws SQLException {
         this.DB = DB;
         this.setLayout(null);
+
+        settingsTitleLabel = new JLabel("Change parking lot size and permits here "); // settings page
+        settingsTitleLabel.setBounds(10, 11, 283, 14);
 
         createLotLabel = new JLabel("Create Lot Here");
         createLotLabel.setBounds(10, 20, 300, 100);
@@ -49,6 +52,7 @@ public class SettingsTab extends JPanel{
         display.setEditable(false);
 
 
+        this.add(settingsTitleLabel);
         this.add(createLotLabel);
         this.add(lotSizeField);
         this.add(lotNameField);
