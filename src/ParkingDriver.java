@@ -11,7 +11,8 @@ public class ParkingDriver {
         // Create the main frame
         JFrame frame = new JFrame("Parking Management Software"); // Set the title here
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setBounds(100, 100, 991, 683);
+        frame.setBounds(100, 100, 975, 580);
+        frame.setResizable(false);
 
         JLabel titleLabel = new JLabel("Parking Management Software");
         titleLabel.setBounds(0, 10, 500, 43);
