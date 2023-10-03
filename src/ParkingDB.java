@@ -6,7 +6,6 @@ public class ParkingDB {
     Connection conn = null;
 
     public void run() {
-
         try {
             conn = DriverManager.getConnection("jdbc:sqlite:csc205.db");
             System.out.println("Opened database connection!");
@@ -16,7 +15,7 @@ public class ParkingDB {
             System.out.println("Person Table Created");
 
         } catch (SQLException e) {
-
+            System.out.println("Error: ParkingDB run() failed!");
         }
     }
 
