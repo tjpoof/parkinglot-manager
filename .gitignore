@@ -27,3 +27,5 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+/fall-23-project-cen3031-fall23-parkinglotmanager2.iml
+/.idea/
