@@ -49,7 +49,7 @@ public class SettingsTab extends JPanel{
 
         display = new JTextPane();
         jsp = new JScrollPane(display);
-        jsp.setBounds(450, 59, 229, 143);
+        jsp.setBounds(450, 59, 229, 142);
         display.setText(DB.getLotEntries());
         display.setEditable(false);
 
