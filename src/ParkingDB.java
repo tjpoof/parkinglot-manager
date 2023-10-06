@@ -15,6 +15,8 @@ public class ParkingDB {
             System.out.println("Lot Table Created");
             createPerson();
             System.out.println("Person Table Created");
+            createVehicleTable();
+            System.out.println("Vehicle Table Created");
 
         } catch (SQLException e) {
             System.out.println("Error: ParkingDB run() failed!");
@@ -80,6 +82,17 @@ public class ParkingDB {
                 "( lotPermitted VARCHAR(20) , liscencePlate VARCHAR(7), make VARCHAR(20), model VARCHAR(20));";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
+    }
+
+    public void insertVehicle(String lotPermitted , String liscencePlate , String make , String model) throws SQLException{
+        String insertVehicle = "INSERT INTO VehicleInfo (lotPermitted, liscencePlate, make, model) VALUES (?, ?, ?, ?);"; // default account
+        PreparedStatement pstmt = conn.prepareStatement(insertVehicle);
+        pstmt.setString(1, lotPermitted);
+        pstmt.setString(2, liscencePlate);
+        pstmt.setString(3, make);
+        pstmt.setString(4, model);
+        pstmt.executeUpdate();
+        pstmt.close();
     }
 
     public void createLotViolation() throws SQLException {
