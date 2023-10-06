@@ -2,15 +2,26 @@ package src;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 
 public class AddVehicleTab extends JPanel {
-    private final JTextField firstNameTextField;
+    private final JTextField firstNameTextField, lastNameTextField;
     private final JLabel addVehicleTitleLabel, addPlateNumLabel;
+    private final JTextField licensePlateNumberTextField, lotAssignedTextField;
+    //private final JTextField lastNameTextField;
 
-    private final JTextField licensePlateNumber;
-    private final JTextField lastNameTextField;
     private final JLabel firstNameLabel;
     private final JLabel lastNameLabel;
+    private final JLabel whenExpireLabel, lotAssignedLabel;
+    private final JButton addButton;
+    JComboBox expireComboBox;
+    SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
+    int daysTillExpire =1; // default to 1 day visitors pass
+    String dateString;
+
 
     public AddVehicleTab(ParkingDB DB){
         setLayout(null);
@@ -22,9 +33,9 @@ public class AddVehicleTab extends JPanel {
         addPlateNumLabel = new JLabel("Enter license plate number"); // keep as string because plate numbers are
         addPlateNumLabel.setBounds(10, 56, 168, 14);
 
-        licensePlateNumber = new JTextField();
-        licensePlateNumber.setBounds(10, 81, 136, 25);
-        licensePlateNumber.setColumns(10);
+        licensePlateNumberTextField = new JTextField();
+        licensePlateNumberTextField.setBounds(10, 81, 136, 25);
+        licensePlateNumberTextField.setColumns(10);
 
         firstNameTextField = new JTextField();
         firstNameTextField.setBounds(10, 137, 136, 25);
@@ -40,14 +51,84 @@ public class AddVehicleTab extends JPanel {
         lastNameTextField.setBounds(187, 137, 136, 25);
         lastNameTextField.setColumns(10);
 
+        lotAssignedLabel = new JLabel("Enter lot Assignment");
+        lotAssignedLabel.setBounds(10, 170, 120, 14);
+
+        lotAssignedTextField = new JTextField();
+        lotAssignedTextField.setBounds(10, 190, 136, 25);
+        lotAssignedTextField.setColumns(10);
+
+        whenExpireLabel = new JLabel("When will the pass expire");
+        whenExpireLabel.setBounds(83, 230, 293, 14);
+
+        expireComboBox = new JComboBox();
+        expireComboBox.setModel(new DefaultComboBoxModel(new String[] { "1 day", "1 week", "1 Month", "6 Month", "12 Month" }));
+        expireComboBox.setBounds(110, 255, 98, 22);
+        expireComboBox.addActionListener(new expireComboBoxListener());
+
+        addButton = new JButton("Add");
+        addButton.addActionListener(new AddButtonListener()); // button adds car to data base
+        addButton.setBounds(89, 379, 89, 23);
+
+
+
+
+
         this.add(addVehicleTitleLabel);
         this.add(addPlateNumLabel);
-        this.add(licensePlateNumber);
+        this.add(licensePlateNumberTextField);
         this.add(firstNameLabel);
         this.add(firstNameTextField);
         this.add(lastNameLabel);
         this.add(lastNameTextField);
+        this.add(whenExpireLabel);
+        this.add(lotAssignedLabel);
+        this.add(lotAssignedTextField);
+        this.add(addButton);
+        this.add(expireComboBox);
 
         setVisible(true);
-    }
-}
+    }//end window
+
+    private class AddButtonListener implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+
+            String lotSelection = (String) lotAssignedTextField.getText();
+            String firstName = (String) firstNameTextField.getText();
+            String lastName = (String) lastNameTextField.getText();
+            String licensePlateNumber = (String) licensePlateNumberTextField.getText();
+
+            Calendar cal = Calendar.getInstance();
+            cal.add(Calendar.DAY_OF_MONTH, daysTillExpire);
+            String dateString = sdformat.format(cal.getTime());// parses a calendar object to a string to be saved in database
+        }
+
+    }// end add car button
+
+    private class expireComboBoxListener implements ActionListener {
+        public void actionPerformed(ActionEvent e)// ----------------------------------select length of pass
+        {// "1 day", "1 week", "1 Month", "6 Month", "12 Month"
+
+            String selection = (String) expireComboBox.getSelectedItem();
+            if (selection.equals("1 day")) {
+                daysTillExpire = 1;
+            }
+            if (selection.equals("1 week")) {
+                daysTillExpire = 7;
+            }
+            if (selection.equals("1 Month")) {
+                daysTillExpire = 30;
+            }
+            if (selection.equals("6 Month")) {
+                daysTillExpire = 180;
+            }
+            if (selection.equals("12 Month")) {
+                daysTillExpire = 365;
+            }
+
+        }
+    }// end combo box listener
+
+
+
+}//end class
