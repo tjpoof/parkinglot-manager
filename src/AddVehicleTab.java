@@ -11,16 +11,15 @@ public class AddVehicleTab extends JPanel {
     private final JTextField firstNameTextField, lastNameTextField;
     private final JLabel addVehicleTitleLabel, addPlateNumLabel;
     private final JTextField licensePlateNumberTextField, lotAssignedTextField;
-    //private final JTextField lastNameTextField;
-
-    private final JLabel firstNameLabel;
-    private final JLabel lastNameLabel;
+    private final JTextField makeTextField, modelTextField;
+    private final JLabel firstNameLabel, lastNameLabel;
+    private final JLabel makeLabel, modelLabel;
     private final JLabel whenExpireLabel, lotAssignedLabel;
     private final JButton addButton;
     JComboBox expireComboBox;
     SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
     int daysTillExpire =1; // default to 1 day visitors pass
-    String dateString;
+    String dateString, make, model;
 
 
     public AddVehicleTab(ParkingDB DB){
@@ -58,17 +57,31 @@ public class AddVehicleTab extends JPanel {
         lotAssignedTextField.setBounds(10, 190, 136, 25);
         lotAssignedTextField.setColumns(10);
 
+        makeTextField = new JTextField();
+        makeTextField.setBounds(10, 245, 136, 25);
+        makeTextField.setColumns(10);
+
+        makeLabel = new JLabel("Make");
+        makeLabel.setBounds(10, 225, 136, 14);
+
+        modelLabel = new JLabel("Model");
+        modelLabel.setBounds(187, 225, 98, 14);
+
+        modelTextField = new JTextField();
+        modelTextField.setBounds(187, 245, 136, 25);
+        modelTextField.setColumns(10);
+
         whenExpireLabel = new JLabel("When will the pass expire");
-        whenExpireLabel.setBounds(83, 230, 293, 14);
+        whenExpireLabel.setBounds(83, 280, 293, 14);
 
         expireComboBox = new JComboBox();
         expireComboBox.setModel(new DefaultComboBoxModel(new String[] { "1 day", "1 week", "1 Month", "6 Month", "12 Month" }));
-        expireComboBox.setBounds(110, 255, 98, 22);
+        expireComboBox.setBounds(110, 300, 98, 22);
         expireComboBox.addActionListener(new expireComboBoxListener());
 
         addButton = new JButton("Add");
         addButton.addActionListener(new AddButtonListener()); // button adds car to data base
-        addButton.setBounds(89, 379, 89, 23);
+        addButton.setBounds(110, 379, 89, 23);
 
 
 
@@ -86,6 +99,10 @@ public class AddVehicleTab extends JPanel {
         this.add(lotAssignedTextField);
         this.add(addButton);
         this.add(expireComboBox);
+        this.add(makeLabel);
+        this.add(makeTextField);
+        this.add(modelLabel);
+        this.add(modelTextField);
 
         setVisible(true);
     }//end window
@@ -97,10 +114,14 @@ public class AddVehicleTab extends JPanel {
             String firstName = (String) firstNameTextField.getText();
             String lastName = (String) lastNameTextField.getText();
             String licensePlateNumber = (String) licensePlateNumberTextField.getText();
+            String model = (String) modelTextField.getText();
+            String make = (String) makeTextField.getText();
 
             Calendar cal = Calendar.getInstance();
             cal.add(Calendar.DAY_OF_MONTH, daysTillExpire);
             String dateString = sdformat.format(cal.getTime());// parses a calendar object to a string to be saved in database
+
+            //add database interactions here using above data
         }
 
     }// end add car button
