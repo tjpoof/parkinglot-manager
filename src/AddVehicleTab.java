@@ -91,7 +91,7 @@ public class AddVehicleTab extends JPanel {
                 display.setText("Vehicle NOT Added to Database (Error)");
             }
 
-            //add database interactions here using above data
+
         }
 
     }// end add car button
