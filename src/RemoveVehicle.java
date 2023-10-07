@@ -8,18 +8,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-import static java.lang.Integer.parseInt;
 
 public class RemoveVehicle extends JPanel {
     private final JLabel removeVehicleTitleLabel, removePlateNumLabel, removeLabelSubTitleLabel;
     private final JTextField licensePlateNumberTextField;
-
     private final JButton removeButton, locateButton;
     JTextPane display;
     JScrollPane jsp;
     private final ParkingDB DB;
-
-    String  make, model;
     String removePlateID ;
 
 
@@ -82,28 +78,28 @@ public class RemoveVehicle extends JPanel {
                 String search = "" + "SELECT * FROM VehicleInfo WHERE liscencePlate = '" +licensePlateNumber + "'";
                 Statement stmt = DB.conn.createStatement();
                 ResultSet rs = stmt.executeQuery(search);
-                //while(rs.next()) {
+
 
                     AssignedLot = rs.getString("lotPermitted");
                     licensePlateNumberSearch =rs.getString("liscencePlate");
                     makeSearch = rs.getString("make");
                     modelSearch = rs.getString("model");
+
                 if (licensePlateNumberSearch == null){
                     display.setText("Vehicle NOT found in Database\nPlease enter a different license plate");
                 }
                 else {
-                    String removePlateID = licensePlateNumberSearch;
+                    removePlateID = licensePlateNumberSearch;
                     display.setText("Vehicle Found\nLicense Plate: " + licensePlateNumberSearch + "\nMake: " + makeSearch + "\n Model: " + modelSearch + "\nLot Assigned to: " + AssignedLot);
                 }
                 stmt.close();
-                //}
+
 
 
             } catch (SQLException ex) {
                 display.setText("Search Error");
 
             }
-
 
         }
 
@@ -112,8 +108,6 @@ public class RemoveVehicle extends JPanel {
     private class RemoveButtonListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
 
-            String lotSelection = "unassigned";
-            String licensePlateNumber = (String) licensePlateNumberTextField.getText();
         if (removePlateID == "notFound"){
             display.setText("You must locate the vehicle first you wish to Delete\nPlease search above");
         }
