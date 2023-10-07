@@ -13,6 +13,8 @@ public class AddVehicleTab extends JPanel {
     private final JTextField makeTextField, modelTextField;
     private final JLabel makeLabel, modelLabel;
     private final JButton addButton;
+    private final JLabel addIDLabel;
+    private final JTextField IDTextField;
     JTextPane display;
     JScrollPane jsp;
     private final ParkingDB DB;
@@ -34,6 +36,13 @@ public class AddVehicleTab extends JPanel {
         licensePlateNumberTextField = new JTextField();
         licensePlateNumberTextField.setBounds(10, 81, 136, 25);
         licensePlateNumberTextField.setColumns(10);
+
+        addIDLabel = new JLabel("Enter ID Number:");
+        addIDLabel.setBounds(187, 56, 168, 14);
+
+        IDTextField = new JTextField();
+        IDTextField.setBounds(187, 81, 136, 25);
+        IDTextField.setColumns(10);
 
 
         makeTextField = new JTextField();
@@ -68,6 +77,8 @@ public class AddVehicleTab extends JPanel {
         this.add(makeTextField);
         this.add(modelLabel);
         this.add(modelTextField);
+        this.add(addIDLabel);
+        this.add(IDTextField);
         this.add(jsp);
 
         setVisible(true);
@@ -80,9 +91,10 @@ public class AddVehicleTab extends JPanel {
             String licensePlateNumber = (String) licensePlateNumberTextField.getText();
             String model = (String) modelTextField.getText();
             String make = (String) makeTextField.getText();
+            String idNumber = (String) IDTextField.getText();
 
             try {
-                DB.insertVehicle(lotSelection,licensePlateNumber,make, model);
+                DB.insertVehicle(lotSelection,licensePlateNumber,make, model, idNumber);
                 display.setText("Vehicle Added to Database");
                 licensePlateNumberTextField.setText("");
                 modelTextField.setText("");

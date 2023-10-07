@@ -33,6 +33,7 @@ public class DebugTab extends JPanel{
         public void actionPerformed(ActionEvent e) {
             try {
                 DB.displayLotTable();
+                DB.displayVehicleTable();
             } catch (SQLException ex) {
                 System.out.print("Table Creation Failed!");
             }
