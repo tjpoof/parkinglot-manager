@@ -50,7 +50,7 @@ public class SettingsTab extends JPanel{
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(450, 59, 229, 142);
-        display.setText(DB.getLotEntries());
+        display.setText(DB.getTotalLotEntries());
         display.setEditable(false);
 
 
@@ -74,7 +74,7 @@ public class SettingsTab extends JPanel{
                 String capacity = lotSizeField.getText();
                 DB.insertLot(name, capacity);
                 System.out.println("Lot Creation Successful!");
-                display.setText(DB.getLotEntries());
+                display.setText(DB.getTotalLotEntries());
             } catch (SQLException ex) {
                 System.out.print("Lot Creation Failed!");
             }
@@ -87,7 +87,7 @@ public class SettingsTab extends JPanel{
                 String name = deleteLotNameField.getText();
                 DB.deleteLotEntry(name);
                 System.out.println("Lot Deletion Successful!");
-                display.setText(DB.getLotEntries());
+                display.setText(DB.getTotalLotEntries());
             } catch (SQLException ex) {
                 System.out.print("Lot Deletion Failed!");
             }
