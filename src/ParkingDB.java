@@ -61,6 +61,7 @@ public class ParkingDB {
         pstmt.setString(1, lotName);
         pstmt.setString(2, capacity);
         pstmt.executeUpdate();
+        pstmt.close();
     }
 
 
@@ -97,6 +98,27 @@ public class ParkingDB {
         pstmt.executeUpdate();
     }
 
+    public String getAllPersonsEntries() throws SQLException {
+        String people = "";
+        int totalNum = 0;
+        String getEntries = "" + "SELECT * FROM Persons";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(getEntries);
+        while(rs.next()) {
+            people += "Name: " + rs.getString("name") + " | Vehicle Plate: "
+                    + rs.getString("licensePlate") + " | ID: " + rs.getString("idNumber") + '\n';
+
+            totalNum++;
+        }
+        return people + "Total Persons: " + totalNum + '\n';
+    }
+
+    public void deletePersonEntry(String idNumber) throws SQLException{
+        String delEntry = "" + "DELETE FROM Persons WHERE idNumber = '" + idNumber + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
+    }
+
     public void displayPersonTable() throws SQLException{
         String selectSQL = "SELECT * from Persons";
         Statement stmt = conn.createStatement();
@@ -104,8 +126,9 @@ public class ParkingDB {
 
         System.out.println("---------- Person DB TABLE ----------");
         while(rs.next()) {
-            String People = "Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
-            System.out.println();
+            String People = "Name: " + rs.getString("name") + " | Vehicle Plate: "
+                    + rs.getString("licensePlate") + " | ID: " + rs.getString("idNumber");
+            System.out.println(People);
         }
     }
 

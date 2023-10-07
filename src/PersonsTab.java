@@ -56,7 +56,7 @@ public class PersonsTab extends JPanel{
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(450, 60, 229, 250);
-        display.setText(DB.getTotalLotEntries());
+        display.setText(DB.getAllPersonsEntries());
         display.setEditable(false);
 
 
@@ -80,9 +80,13 @@ public class PersonsTab extends JPanel{
             try {
                 String name = personNameField.getText();
                 String lisence = licenseField.getText();
-                DB.insertLot(name, lisence);
+                String idNumber = idNumberField.getText();
+                DB.insertPerson(idNumber, lisence, name);
                 System.out.println("Person Adding Successful!");
-                display.setText(DB.getTotalLotEntries());
+                personNameField.setText("");
+                licenseField.setText("");
+                idNumberField.setText("");
+                display.setText(DB.getAllPersonsEntries());
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
             }
@@ -93,9 +97,10 @@ public class PersonsTab extends JPanel{
         public void actionPerformed(ActionEvent e) {
             try {
                 String name = deletePersonNameField.getText();
-                DB.deleteLotEntry(name);
+                DB.deletePersonEntry(name);
                 System.out.println("Person Deletion Successful!");
-                display.setText(DB.getTotalLotEntries());
+                display.setText(DB.getAllPersonsEntries());
+                deletePersonNameField.setText("");
             } catch (SQLException ex) {
                 System.out.print("Person Deletion Failed!");
             }
