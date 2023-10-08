@@ -99,6 +99,7 @@ public class AddVehicleTab extends JPanel {
                 licensePlateNumberTextField.setText("");
                 modelTextField.setText("");
                 makeTextField.setText("");
+                IDTextField.setText("");
             } catch (SQLException ex) {
                 display.setText("Vehicle NOT Added to Database (Error)");
             }
