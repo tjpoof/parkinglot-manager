@@ -28,6 +28,7 @@ public class PersonsTab extends JPanel{
         personNameField = new JTextField();
         personNameField.setBounds(10, 83, 180, 25);
 
+
         addIDLabel = new JLabel("Type Person Identifier Here");
         addIDLabel.setBounds(10, 75, 300, 100);
 
@@ -38,7 +39,7 @@ public class PersonsTab extends JPanel{
         licenseField.setBounds(200, 83, 180, 25);
 
 
-        deletePersonLabel = new JLabel("Remove Person Here");
+        deletePersonLabel = new JLabel("Enter ID of User to Be Removed");
         deletePersonLabel.setBounds(10, 220, 300, 100);
 
         deletePersonNameField = new JTextField();
@@ -97,10 +98,13 @@ public class PersonsTab extends JPanel{
         public void actionPerformed(ActionEvent e) {
             try {
                 String name = deletePersonNameField.getText();
-                DB.deletePersonEntry(name);
-                System.out.println("Person Deletion Successful!");
-                display.setText(DB.getAllPersonsEntries());
-                deletePersonNameField.setText("");
+                int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete user " + name + "?");
+                if (result == JOptionPane.YES_NO_OPTION) {
+                    DB.deletePersonEntry(name);
+                    System.out.println("Person Deletion Successful!");
+                    display.setText(DB.getAllPersonsEntries());
+                    deletePersonNameField.setText("");
+                }
             } catch (SQLException ex) {
                 System.out.print("Person Deletion Failed!");
             }

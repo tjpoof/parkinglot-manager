@@ -50,7 +50,7 @@ public class ParkingDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) , capacity integer(20)  );";
+                "( lotName VARCHAR(20) , capacity integer(20), status VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
@@ -64,7 +64,6 @@ public class ParkingDB {
         pstmt.close();
     }
 
-
     public void displayLotTable() throws SQLException{
         String selectSQL = "SELECT * from ParkingLots";
         Statement stmt = conn.createStatement();
@@ -75,6 +74,15 @@ public class ParkingDB {
             String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
             System.out.println(Lot);
         }
+    }
+
+    public void searchLotTable(String name) throws SQLException{
+        String selectSQL = "SELECT * FROM ParkingLots WHERE name = '" + name + "';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        System.out.println("---------- " + name + "  ----------");
+        String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
     }
 
     /**
