@@ -65,19 +65,20 @@ public class ParkingDB {
         pstmt.close();
     }
 
-    public void displayLotTable() throws SQLException{
+    public String displayLotTable() throws SQLException{
         String selectSQL = "SELECT * from ParkingLots";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
 
         System.out.println("---------- LOT DB TABLE ----------");
+        String lot = "";
         while(rs.next()) {
-            String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
-                    " | Status: " + rs.getString("status");
-            System.out.println(Lot);
+            lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+                    "\nStatus: " + rs.getString("status") + '\n';
         }
         stmt.close();
         rs.close();
+        return lot;
     }
 
     public String searchLotTable(String name) throws SQLException{

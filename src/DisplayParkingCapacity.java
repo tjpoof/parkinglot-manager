@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class DisplayParkingCapacity extends JPanel {
     private final ParkingDB DB;
     private final JTextField lotNameField;
-    private final JButton searchLot;
+    private final JButton searchLot, searchAllLots;
     private final JLabel searchLotLabel;
     private final JTextPane display;
     private final JScrollPane jsp;
@@ -24,9 +24,13 @@ public class DisplayParkingCapacity extends JPanel {
         lotNameField = new JTextField();
         lotNameField.setBounds(10, 63, 180, 25);
 
-        searchLot = new JButton("Search!");
+        searchLot = new JButton("Search Lot!");
         searchLot.addActionListener(new searchButton());
         searchLot.setBounds(10, 100, 180, 25);
+
+        searchAllLots = new JButton("Search All Lots!");
+        searchAllLots.addActionListener(new searchAllButton());
+        searchAllLots.setBounds(10, 135, 180, 25);
 
         display = new JTextPane();
         jsp = new JScrollPane(display);
@@ -41,6 +45,7 @@ public class DisplayParkingCapacity extends JPanel {
         this.add(searchLotLabel);
         this.add(lotNameField);
         this.add(searchLot);
+        this.add(searchAllLots);
         this.add(announcerJSP);
         this.add(jsp);
 
@@ -50,9 +55,23 @@ public class DisplayParkingCapacity extends JPanel {
     private class searchButton implements ActionListener{
         public void actionPerformed(ActionEvent e) {
             String lotName = lotNameField.getText();
-            System.out.println(lotName);
             try {
                 display.setText(DB.searchLotTable(lotName));
+                lotNameField.setText("");
+                announcerDisplay.setText(lotName + " found!");
+            } catch (SQLException ex) {
+                System.out.println("Error!");
+            }
+        }
+    }
+
+    private class searchAllButton implements ActionListener{
+        public void actionPerformed(ActionEvent e) {
+            String lotName = lotNameField.getText();
+            try {
+                display.setText(DB.displayLotTable());
+                lotNameField.setText("");
+                announcerDisplay.setText("All lots being shown!");
             } catch (SQLException ex) {
                 System.out.println("Error!");
             }
