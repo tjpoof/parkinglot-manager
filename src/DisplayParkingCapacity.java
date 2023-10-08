@@ -1,8 +1,8 @@
 package src;
-import javax.naming.directory.SearchControls;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 
 public class DisplayParkingCapacity extends JPanel {
     private final ParkingDB DB;
@@ -11,6 +11,8 @@ public class DisplayParkingCapacity extends JPanel {
     private final JLabel searchLotLabel;
     private final JTextPane display;
     private final JScrollPane jsp;
+    private final JTextPane announcerDisplay;
+    private final JScrollPane announcerJSP;
 
     public DisplayParkingCapacity(ParkingDB DB){
         this.DB = DB;
@@ -29,21 +31,31 @@ public class DisplayParkingCapacity extends JPanel {
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(350, 63, 229, 250);
-        display.setText("A");
         display.setEditable(false);
+
+        announcerDisplay = new JTextPane();
+        announcerJSP = new JScrollPane(announcerDisplay);
+        announcerJSP.setBounds(350, 31, 229, 30);
+        announcerDisplay.setEditable(false);
 
         this.add(searchLotLabel);
         this.add(lotNameField);
         this.add(searchLot);
+        this.add(announcerJSP);
         this.add(jsp);
 
 
     }
 
     private class searchButton implements ActionListener{
-        @Override
         public void actionPerformed(ActionEvent e) {
-
+            String lotName = lotNameField.getText();
+            System.out.println(lotName);
+            try {
+                display.setText(DB.searchLotTable(lotName));
+            } catch (SQLException ex) {
+                System.out.println("Error!");
+            }
         }
     }
 }

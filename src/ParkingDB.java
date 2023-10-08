@@ -55,11 +55,12 @@ public class ParkingDB {
         stat.execute(createLotTable);
     }
 
-    public void insertLot(String lotName, String capacity) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, capacity) VALUES (?, ?);"; // default account
+    public void insertLot(String lotName, String capacity, String status) throws SQLException{
+        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
         pstmt.setString(2, capacity);
+        pstmt.setString(3, status);
         pstmt.executeUpdate();
         pstmt.close();
     }
@@ -71,18 +72,25 @@ public class ParkingDB {
 
         System.out.println("---------- LOT DB TABLE ----------");
         while(rs.next()) {
-            String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
+            String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+                    " | Status: " + rs.getString("status");
             System.out.println(Lot);
         }
+        stmt.close();
+        rs.close();
     }
 
-    public void searchLotTable(String name) throws SQLException{
-        String selectSQL = "SELECT * FROM ParkingLots WHERE name = '" + name + "';";
+    public String searchLotTable(String name) throws SQLException{
+        String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
+        System.out.println(selectSQL);
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
-
-        System.out.println("---------- " + name + "  ----------");
-        String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
+        String Lot = "Empty";
+        while(rs.next()) {
+             Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+                     " | Status: " + rs.getString("status") + '\n';
+        }
+        return Lot;
     }
 
     /**

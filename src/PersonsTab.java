@@ -13,6 +13,8 @@ public class PersonsTab extends JPanel{
     private final JTextPane display;
     private final JScrollPane jsp;
     private final ParkingDB DB;
+    private final JTextPane announcerDisplay;
+    private final JScrollPane announcerJSP;
 
 
     public PersonsTab(ParkingDB DB) throws SQLException {
@@ -60,6 +62,11 @@ public class PersonsTab extends JPanel{
         display.setText(DB.getAllPersonsEntries());
         display.setEditable(false);
 
+        announcerDisplay = new JTextPane();
+        announcerJSP = new JScrollPane(announcerDisplay);
+        announcerJSP.setBounds(450, 28, 229, 30);
+        announcerDisplay.setEditable(false);
+
 
         this.add(createLPersonLabel);
         this.add(addLisenceLabel);
@@ -72,6 +79,7 @@ public class PersonsTab extends JPanel{
         this.add(deletePersonLabel);
         this.add(deletePersonNameField);
         this.add(jsp);
+        this.add(announcerJSP);
 
         setVisible(true);
     }
@@ -88,8 +96,10 @@ public class PersonsTab extends JPanel{
                 licenseField.setText("");
                 idNumberField.setText("");
                 display.setText(DB.getAllPersonsEntries());
+                announcerDisplay.setText("Person Adding Successful!");
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
+                announcerDisplay.setText("Person Adding Failed!");
             }
         }
     }

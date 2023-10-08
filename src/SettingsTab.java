@@ -9,6 +9,8 @@ import javax.swing.*;
 public class SettingsTab extends JPanel{
     private final JLabel lotSizeLabel;
     private final JLabel createLotLabel, deleteLotLabel, settingsTitleLabel;
+    private final JLabel createLotStatus;
+    private final JTextField lotStatusField;
     private JTextField lotSizeField, lotNameField, deleteLotNameField;
     private JButton saveButton, deleteButton;
     private JTextPane display;
@@ -35,17 +37,22 @@ public class SettingsTab extends JPanel{
         lotSizeField = new JTextField();
         lotSizeField.setBounds(200, 83, 180, 25);
 
-
         deleteLotLabel = new JLabel("Delete Lot Here");
         deleteLotLabel.setBounds(10, 220, 300, 100);
 
         deleteLotNameField = new JTextField();
         deleteLotNameField.setBounds(10, 283, 180, 25);
 
+        createLotStatus = new JLabel("Set Lot Status Here");
+        createLotStatus.setBounds(10, 94, 300, 100);
+
+        lotStatusField = new JTextField();
+        lotStatusField.setBounds(10, 157, 180, 25);
+
 
         saveButton = new JButton("Create New Lot");
         saveButton.addActionListener(new saveButton());
-        saveButton.setBounds(10, 120, 180, 25);
+        saveButton.setBounds(10, 194, 180, 25);
 
         deleteButton = new JButton("Delete Lot");
         deleteButton.addActionListener(new deleteButton());
@@ -67,6 +74,8 @@ public class SettingsTab extends JPanel{
         this.add(deleteButton);
         this.add(deleteLotLabel);
         this.add(deleteLotNameField);
+        this.add(lotStatusField);
+        this.add(createLotStatus);
         this.add(jsp);
 
         setVisible(true);
@@ -77,7 +86,11 @@ public class SettingsTab extends JPanel{
             try {
                 String name = lotNameField.getText();
                 String capacity = lotSizeField.getText();
-                DB.insertLot(name, capacity);
+                String status = lotStatusField.getText();
+                if (status.isEmpty()){
+                    status = "Working";
+                }
+                DB.insertLot(name, capacity, status);
                 System.out.println("Lot Creation Successful!");
                 display.setText(DB.getTotalLotEntries());
             } catch (SQLException ex) {
