@@ -66,36 +66,10 @@ public class RemoveVehicle extends JPanel {
     private class LocateButtonListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
 
-            removePlateID = "notFound";
-            String licensePlateNumber = (String) licensePlateNumberTextField.getText();
-            String makeSearch;
-            String modelSearch;
-            String AssignedLot;
-            String licensePlateNumberSearch;
-
             try {
-
-                String search = "" + "SELECT * FROM VehicleInfo WHERE liscencePlate = '" +licensePlateNumber + "'";
-                Statement stmt = DB.conn.createStatement();
-                ResultSet rs = stmt.executeQuery(search);
-
-
-                    AssignedLot = rs.getString("lotPermitted");
-                    licensePlateNumberSearch =rs.getString("liscencePlate");
-                    makeSearch = rs.getString("make");
-                    modelSearch = rs.getString("model");
-
-                if (licensePlateNumberSearch == null){
-                    display.setText("Vehicle NOT found in Database\nPlease enter a different license plate");
-                }
-                else {
-                    removePlateID = licensePlateNumberSearch;
-                    display.setText("Vehicle Found\nLicense Plate: " + licensePlateNumberSearch + "\nMake: " + makeSearch + "\n Model: " + modelSearch + "\nLot Assigned to: " + AssignedLot);
-                }
-                stmt.close();
-
-
-
+                String licensePlateNumber = (String) licensePlateNumberTextField.getText();
+                display.setText(DB.searchVehicleTable(licensePlateNumber));
+                removePlateID = DB.searchVehicleTable(licensePlateNumber);
             } catch (SQLException ex) {
                 display.setText("Search Error");
 
@@ -108,19 +82,17 @@ public class RemoveVehicle extends JPanel {
     private class RemoveButtonListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
 
-        if (removePlateID == "notFound"){
+        if (removePlateID == "Vehicle not found!"){
             display.setText("You must locate the vehicle first you wish to Delete\nPlease search above");
         }
         else {
             try {
-                String deleteVehicle = "" + "DELETE FROM VehicleInfo WHERE liscencePlate = '" + removePlateID + "'";
-                Statement stmt = DB.conn.createStatement();
-                stmt.execute(deleteVehicle);
-                stmt.close();
-                display.setText("Vehicle Removed from Database");
-
+                String licensePlateNumber = (String) licensePlateNumberTextField.getText();
+                DB.deleteVehicleEntry(licensePlateNumber);
+                JOptionPane.showMessageDialog(null, "Vehicle " + licensePlateNumber +
+                            " has been deleted!");
             } catch (SQLException ex) {
-                display.setText("Vehicle NOT Deleted from Database (Error)");
+                JOptionPane.showMessageDialog(null, "Vehicle NOT Deleted from Database (Error)");
             }
         }
 

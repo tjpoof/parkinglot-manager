@@ -185,6 +185,25 @@ public class ParkingDB {
         }
     }
 
+    public String searchVehicleTable(String plate) throws SQLException{
+        String selectSQL = "SELECT * FROM VehicleInfo WHERE licensePlate = '" + plate + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        String plateRet = "Vehicle not found!";
+        while(rs.next()) {
+            plateRet = "Vehicle Found\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
+                    + "\nModel: " + rs.getString("model") + "\nLot Assigned to: " + rs.getString("lotPermitted");
+        }
+
+        return plateRet;
+    }
+
+    public void deleteVehicleEntry(String licensePlate) throws SQLException{
+        String delEntry = "" + "DELETE FROM VehicleInfo WHERE licensePlate = '" + licensePlate + "';";
+        Statement stmt = conn.createStatement();
+    }
+
     /**
      *
      * CAR - OWNER RELATIONSHIP TABLE
