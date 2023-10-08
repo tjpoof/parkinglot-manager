@@ -87,8 +87,8 @@ public class ParkingDB {
         ResultSet rs = stmt.executeQuery(selectSQL);
         String Lot = "Empty";
         while(rs.next()) {
-             Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
-                     " | Status: " + rs.getString("status") + '\n';
+            Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+                    " | Status: " + rs.getString("status") + '\n';
         }
         return Lot;
     }
