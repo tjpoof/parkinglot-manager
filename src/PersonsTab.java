@@ -13,6 +13,8 @@ public class PersonsTab extends JPanel{
     private final JTextPane display;
     private final JScrollPane jsp;
     private final ParkingDB DB;
+    private final JTextPane announcerDisplay;
+    private final JScrollPane announcerJSP;
 
 
     public PersonsTab(ParkingDB DB) throws SQLException {
@@ -28,6 +30,7 @@ public class PersonsTab extends JPanel{
         personNameField = new JTextField();
         personNameField.setBounds(10, 83, 180, 25);
 
+
         addIDLabel = new JLabel("Type Person Identifier Here");
         addIDLabel.setBounds(10, 75, 300, 100);
 
@@ -38,7 +41,7 @@ public class PersonsTab extends JPanel{
         licenseField.setBounds(200, 83, 180, 25);
 
 
-        deletePersonLabel = new JLabel("Remove Person Here");
+        deletePersonLabel = new JLabel("Enter ID of User to Be Removed");
         deletePersonLabel.setBounds(10, 220, 300, 100);
 
         deletePersonNameField = new JTextField();
@@ -56,8 +59,13 @@ public class PersonsTab extends JPanel{
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(450, 60, 229, 250);
-        display.setText(DB.getTotalLotEntries());
+        display.setText(DB.getAllPersonsEntries());
         display.setEditable(false);
+
+        announcerDisplay = new JTextPane();
+        announcerJSP = new JScrollPane(announcerDisplay);
+        announcerJSP.setBounds(450, 28, 229, 30);
+        announcerDisplay.setEditable(false);
 
 
         this.add(createLPersonLabel);
@@ -71,6 +79,7 @@ public class PersonsTab extends JPanel{
         this.add(deletePersonLabel);
         this.add(deletePersonNameField);
         this.add(jsp);
+        this.add(announcerJSP);
 
         setVisible(true);
     }
@@ -80,11 +89,17 @@ public class PersonsTab extends JPanel{
             try {
                 String name = personNameField.getText();
                 String lisence = licenseField.getText();
-                DB.insertLot(name, lisence);
+                String idNumber = idNumberField.getText();
+                DB.insertPerson(idNumber, lisence, name);
                 System.out.println("Person Adding Successful!");
-                display.setText(DB.getTotalLotEntries());
+                personNameField.setText("");
+                licenseField.setText("");
+                idNumberField.setText("");
+                display.setText(DB.getAllPersonsEntries());
+                announcerDisplay.setText("Person Adding Successful!");
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
+                announcerDisplay.setText("Person Adding Failed!");
             }
         }
     }
@@ -93,9 +108,13 @@ public class PersonsTab extends JPanel{
         public void actionPerformed(ActionEvent e) {
             try {
                 String name = deletePersonNameField.getText();
-                DB.deleteLotEntry(name);
-                System.out.println("Person Deletion Successful!");
-                display.setText(DB.getTotalLotEntries());
+                int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete user " + name + "?");
+                if (result == JOptionPane.YES_NO_OPTION) {
+                    DB.deletePersonEntry(name);
+                    System.out.println("Person Deletion Successful!");
+                    display.setText(DB.getAllPersonsEntries());
+                    deletePersonNameField.setText("");
+                }
             } catch (SQLException ex) {
                 System.out.print("Person Deletion Failed!");
             }

@@ -50,30 +50,48 @@ public class ParkingDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) , capacity integer(20)  );";
+                "( lotName VARCHAR(20) , capacity integer(20), status VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
 
-    public void insertLot(String lotName, String capacity) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, capacity) VALUES (?, ?);"; // default account
+    public void insertLot(String lotName, String capacity, String status) throws SQLException{
+        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
         pstmt.setString(2, capacity);
+        pstmt.setString(3, status);
         pstmt.executeUpdate();
+        pstmt.close();
     }
 
-
-    public void displayLotTable() throws SQLException{
+    public String displayLotTable() throws SQLException{
         String selectSQL = "SELECT * from ParkingLots";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
 
         System.out.println("---------- LOT DB TABLE ----------");
+        String lot = "";
         while(rs.next()) {
-            String Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
-            System.out.println(Lot);
+            lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+                    "\nStatus: " + rs.getString("status") + '\n';
         }
+        stmt.close();
+        rs.close();
+        return lot;
+    }
+
+    public String searchLotTable(String name) throws SQLException{
+        String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        String Lot = "Empty";
+        while(rs.next()) {
+            Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+                    " | Status: " + rs.getString("status") + '\n';
+        }
+        return Lot;
     }
 
     /**
@@ -97,6 +115,27 @@ public class ParkingDB {
         pstmt.executeUpdate();
     }
 
+    public String getAllPersonsEntries() throws SQLException {
+        String people = "";
+        int totalNum = 0;
+        String getEntries = "" + "SELECT * FROM Persons";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(getEntries);
+        while(rs.next()) {
+            people += "Name: " + rs.getString("name") + " | Vehicle Plate: "
+                    + rs.getString("licensePlate") + " | ID: " + rs.getString("idNumber") + '\n';
+
+            totalNum++;
+        }
+        return people + "Total Persons: " + totalNum + '\n';
+    }
+
+    public void deletePersonEntry(String idNumber) throws SQLException{
+        String delEntry = "" + "DELETE FROM Persons WHERE idNumber = '" + idNumber + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
+    }
+
     public void displayPersonTable() throws SQLException{
         String selectSQL = "SELECT * from Persons";
         Statement stmt = conn.createStatement();
@@ -104,8 +143,9 @@ public class ParkingDB {
 
         System.out.println("---------- Person DB TABLE ----------");
         while(rs.next()) {
-            String People = "Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity");
-            System.out.println();
+            String People = "Name: " + rs.getString("name") + " | Vehicle Plate: "
+                    + rs.getString("licensePlate") + " | ID: " + rs.getString("idNumber");
+            System.out.println(People);
         }
     }
 
@@ -144,6 +184,25 @@ public class ParkingDB {
                     " | Make: " + rs.getString("make") + " | Model: " + rs.getString("model") + " | ID: " + rs.getString("idNumber");
             System.out.println(Lot);
         }
+    }
+
+    public String searchVehicleTable(String plate) throws SQLException{
+        String selectSQL = "SELECT * FROM VehicleInfo WHERE licensePlate = '" + plate + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        String plateRet = "Vehicle not found!";
+        while(rs.next()) {
+            plateRet = "Vehicle Found\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
+                    + "\nModel: " + rs.getString("model") + "\nLot Assigned to: " + rs.getString("lotPermitted");
+        }
+
+        return plateRet;
+    }
+
+    public void deleteVehicleEntry(String licensePlate) throws SQLException{
+        String delEntry = "" + "DELETE FROM VehicleInfo WHERE licensePlate = '" + licensePlate + "';";
+        Statement stmt = conn.createStatement();
     }
 
     /**

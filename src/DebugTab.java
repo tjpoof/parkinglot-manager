@@ -8,7 +8,7 @@ import javax.swing.*;
 
 public class DebugTab extends JPanel{
     JLabel label1;
-    JButton debugLotButton;
+    JButton debugButton;
     ParkingDB DB;
 
 
@@ -19,12 +19,12 @@ public class DebugTab extends JPanel{
         label1 = new JLabel("");
         label1.setBounds(10, 60, 300, 100);
 
-        debugLotButton = new JButton("Print Lot DB to console");
-        debugLotButton.addActionListener(new debugLotButton());
-        debugLotButton.setBounds(10, 10, 180, 25);
+        debugButton = new JButton("Print all tables to console");
+        debugButton.addActionListener(new debugLotButton());
+        debugButton.setBounds(10, 10, 180, 25);
 
         this.add(label1);
-        this.add(debugLotButton);
+        this.add(debugButton);
 
         setVisible(true);
     }
@@ -33,6 +33,8 @@ public class DebugTab extends JPanel{
         public void actionPerformed(ActionEvent e) {
             try {
                 DB.displayLotTable();
+                DB.displayVehicleTable();
+                DB.displayPersonTable();
             } catch (SQLException ex) {
                 System.out.print("Table Creation Failed!");
             }
