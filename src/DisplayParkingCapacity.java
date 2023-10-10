@@ -4,6 +4,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
+
+/**
+ * The class Display parking capacity extends J panel
+ */
 public class DisplayParkingCapacity extends JPanel {
     private final ParkingDB DB;
     private final JTextField lotNameField;
@@ -14,7 +18,16 @@ public class DisplayParkingCapacity extends JPanel {
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
 
+
+    /**
+     *
+     * Display parking capacity
+     *
+     * @param DB  the  DB.
+     * @return public
+     */
     public DisplayParkingCapacity(ParkingDB DB){
+
         this.DB = DB;
         this.setLayout(null);
 
@@ -53,7 +66,15 @@ public class DisplayParkingCapacity extends JPanel {
     }
 
     private class searchButton implements ActionListener{
+
+        /**
+         *
+         * Action performed
+         *
+         * @param e  the e.
+         */
         public void actionPerformed(ActionEvent e) {
+
             String lotName = lotNameField.getText();
             try {
                 display.setText(DB.searchLotTable(lotName));
@@ -66,7 +87,15 @@ public class DisplayParkingCapacity extends JPanel {
     }
 
     private class searchAllButton implements ActionListener{
+
+        /**
+         *
+         * Action performed
+         *
+         * @param e  the e.
+         */
         public void actionPerformed(ActionEvent e) {
+
             String lotName = lotNameField.getText();
             try {
                 display.setText(DB.displayLotTable());
