@@ -32,16 +32,28 @@ public class ParkingDBTest {
 
     @Test
     public void testDisplayPersonTable(){
-
+        willOfD.run();
+        try {
+            willOfD.createPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createPersonTable()");
+        }
+        try{
+            willOfD.displayPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: displayPersonTable()");
+        }
     }
 
     @Test
     public void testDisplayVehicleTable() {
-        //willOfD.run();
+        willOfD.run();
         try {
             willOfD.insertVehicle("unassigned", "Sh1760x", "Toyota", "Corolla", "2");
         } catch (SQLException e) {
-            fail("SQLException thrown: Insert Vehicle");
+            fail("SQLException thrown: insertVehicle");
         }
         try {
             //assertEquals(willOfD.displayVehicleTable(), "---------- VEHICLE DB TABLE ----------\nLot Permitted: unassigned | License Plate: Sh1760x | Make: Toyota | Model: Corolla | ID: 2");
