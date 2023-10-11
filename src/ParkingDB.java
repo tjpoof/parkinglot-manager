@@ -203,6 +203,7 @@ public class ParkingDB {
     public void deleteVehicleEntry(String licensePlate) throws SQLException{
         String delEntry = "" + "DELETE FROM VehicleInfo WHERE licensePlate = '" + licensePlate + "';";
         Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
     }
 
     /**
