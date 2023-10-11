@@ -16,7 +16,13 @@ public class ParkingDBTest {
 
     @Test
     public void testGetTotalLotEntries(){
-
+        willOfD.run();
+        try {
+            assertEquals(willOfD.getTotalLotEntries(), "Name: LotZero | Capacity: 6\nTotal Spots: 6\n");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: getTotalLotEntries");
+        }
     }
 
     @Test
