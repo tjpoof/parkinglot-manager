@@ -203,6 +203,7 @@ public class ParkingDB {
     public void deleteVehicleEntry(String licensePlate) throws SQLException{
         String delEntry = "" + "DELETE FROM VehicleInfo WHERE licensePlate = '" + licensePlate + "';";
         Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
     }
 
     /**
@@ -234,7 +235,7 @@ public class ParkingDB {
      */
     public void createPermitTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
-                "( lotName VARCHAR(20), lisencePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
+                "( lotName VARCHAR(20), licencePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
