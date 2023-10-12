@@ -8,7 +8,9 @@ public class ParkingDBTest {
     ParkingDB willOfD = new ParkingDB();
     //------------------------------------------------------------------------------------//
 
-    @Test
+    //Lot Code Tests
+
+    @Test //This one also tests createLotTable();
     public void testGetTotalLotEntries(){ //Tests createLotTable() and getTotalLotEntries()
         willOfD.run();
         try {
@@ -119,5 +121,36 @@ public class ParkingDBTest {
 
     }
 
+    //------------------------------------------------------------------------------------//
+
+    //Person Code tests
+
+    /* My beloved:
+
+    try {
+
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: ");
+        }
+
+     */
+
+    @Test //Also tests createPersonTable()
+    public void testGetAllPersonsEntries(){
+        willOfD.run();
+        try {
+            willOfD.createPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createPersonTable()");
+        }
+        try {
+            assertEquals("Total Persons: 0\n",willOfD.getAllPersonsEntries());
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: getAllPersonsEntries()");
+        }
+    }
 
 }
