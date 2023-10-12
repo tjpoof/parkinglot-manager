@@ -242,7 +242,7 @@ public class ParkingDBTest {
 
 
     //------------------------------------------------------------------------------------//
-
+    //
     //Vehicle Code tests
     //createVehicleTable() X
     //displayVehicleTable() X
