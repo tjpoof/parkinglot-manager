@@ -91,7 +91,6 @@ public class PermitManagement extends JPanel {
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(450, 60, 229, 250);
-        display.setText(DB.getAllPersonsEntries());
         display.setEditable(false);
 
         announcerDisplay = new JTextPane();
