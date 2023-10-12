@@ -6,11 +6,28 @@ import static junit.framework.TestCase.*;
 public class ParkingDBTest {
 
     ParkingDB willOfD = new ParkingDB();
+
     //------------------------------------------------------------------------------------//
 
     //Lot Code Tests
+    //getTotalLotEntries()
+    //displayLotTable()
+    //insertLot()
+    //deleteLot()
+    //searchLotTable()
 
-    @Test //This one also tests createLotTable();
+    @Test
+    public void testCreateLotTable(){
+        willOfD.run();
+        try {
+            willOfD.createLotTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createLotTable()");
+        }
+    }
+
+    @Test
     public void testGetTotalLotEntries(){ //Tests createLotTable() and getTotalLotEntries()
         willOfD.run();
         try {
@@ -91,6 +108,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: displayLotTable()");
         }
     }
+
     @Test
     public void testSearchLotTable(){
         willOfD.run();
@@ -124,24 +142,24 @@ public class ParkingDBTest {
     //------------------------------------------------------------------------------------//
 
     //Person Code tests
-    //getAllPersonsEntries() X
-    //createPersonTable() X
+    //getAllPersonsEntries()
+    //createPersonTable()
     //insertPerson()
     //deletePersonEntry()
-    //displayPersonTable() X
+    //displayPersonTable()
 
-    /* My beloved:
-
-    try {
-
+    @Test
+    public void testCreatePersonTable(){
+        willOfD.run();
+        try {
+            willOfD.createPersonTable();
         }
         catch(SQLException e){
-            fail("SQLException thrown: ");
+            fail("SQLException thrown: createPersonTable()");
         }
+    }
 
-     */
-
-    @Test //Also tests createPersonTable()
+    @Test
     public void testGetAllPersonsEntries(){
         willOfD.run();
         try {
@@ -158,6 +176,7 @@ public class ParkingDBTest {
         }
     }
     @Test
+
     public void testDisplayPersonTable(){
         willOfD.run();
         try {
@@ -184,11 +203,153 @@ public class ParkingDBTest {
             fail("SQLException thrown: createPersonTable()");
         }
         try {
-            willOfD.displayPersonTable();
+            willOfD.insertPerson("0","Sh1760x","Caesaaaaaaaaa");
         }
         catch(SQLException e){
             fail("SQLException thrown: insertPerson()");
         }
+        try {
+            assertEquals("Name: Caesaaaaaaaaa | Vehicle Plate: Sh1760x | ID: 0\nTotal Persons: 1\n",willOfD.getAllPersonsEntries());
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: getAllPersonsEntries()");
+        }
+
     }
+
+    @Test
+    public void testDeletePersonEntry(){
+        willOfD.run();
+        try {
+            willOfD.createPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createPersonTable()");
+        }
+        try{
+            willOfD.deletePersonEntry("0");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: deletePerson()");
+        }
+        try {
+            assertEquals("Total Persons: 0\n",willOfD.getAllPersonsEntries());
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: getAllPersonsEntries()");
+        }
+    }
+
+
+    //------------------------------------------------------------------------------------//
+
+    //Vehicle Code tests
+    //createVehicleTable() X
+    //displayVehicleTable() X
+    //searchVehicleTable()
+    //insertVehicle()
+    //deleteVehicleEntry()
+
+    @Test
+    public void testCreateVehicleTable(){
+        willOfD.run();
+        try {
+            willOfD.createVehicleTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createVehicleTable()");
+        }
+    }
+
+    @Test
+    public void testDisplayVehicleTable(){
+        willOfD.run();
+        try {
+            willOfD.createVehicleTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createVehicleTable()");
+        }
+        try {
+            willOfD.displayVehicleTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: displayVehicleTable()");
+        }
+    }
+
+
+
+
+    //------------------------------------------------------------------------------------//
+
+    //Car-Owner tests
+    //createCarOwnerTable()
+    //insertOwnerInfo()
+
+    @Test
+    public void testCreateCarOwnerTable(){
+        willOfD.run();
+        try {
+            willOfD.createCarOwnerTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createCarOwnerTable()");
+        }
+    }
+
+    @Test
+    public void insertOwnerInfo(){
+        willOfD.run();
+        try {
+            willOfD.createCarOwnerTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createCarOwnerTable()");
+        }
+        try {
+            willOfD.insertOwnerInfo("0","Munky","Sh1760x");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: insertOwnerInfo()");
+        }
+    }
+
+    //------------------------------------------------------------------------------------//
+
+    //Permit Code tests
+    //createPermitTable()
+
+    @Test
+    public void testCreatePermitTable(){
+        willOfD.run();
+        try {
+            willOfD.createPermitTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createPermitTable()");
+        }
+    }
+
+    //------------------------------------------------------------------------------------//
+
+    /*
+    willOfD.run();
+        try {
+            willOfD.createLotTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createLotTable()");
+        }
+        try {
+
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: ");
+        }
+
+
+
+     */
 
 }
