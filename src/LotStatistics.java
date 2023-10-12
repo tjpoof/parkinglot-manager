@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
-public class DisplayParkingCapacity extends JPanel {
+public class LotStatistics extends JPanel {
     private final ParkingDB DB;
     private final JTextField lotNameField;
     private final JButton searchLot, searchAllLots;
@@ -14,7 +14,7 @@ public class DisplayParkingCapacity extends JPanel {
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
 
-    public DisplayParkingCapacity(ParkingDB DB){
+    public LotStatistics(ParkingDB DB){
         this.DB = DB;
         this.setLayout(null);
 
