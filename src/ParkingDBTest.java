@@ -124,6 +124,11 @@ public class ParkingDBTest {
     //------------------------------------------------------------------------------------//
 
     //Person Code tests
+    //getAllPersonsEntries() X
+    //createPersonTable() X
+    //insertPerson()
+    //deletePersonEntry()
+    //displayPersonTable() X
 
     /* My beloved:
 
@@ -150,6 +155,39 @@ public class ParkingDBTest {
         }
         catch(SQLException e){
             fail("SQLException thrown: getAllPersonsEntries()");
+        }
+    }
+    @Test
+    public void testDisplayPersonTable(){
+        willOfD.run();
+        try {
+            willOfD.createPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createPersonTable()");
+        }
+        try {
+            willOfD.displayPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: displayPersonTable()");
+        }
+    }
+
+    @Test
+    public void testInsertPerson(){
+        willOfD.run();
+        try {
+            willOfD.createPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createPersonTable()");
+        }
+        try {
+            willOfD.displayPersonTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: insertPerson()");
         }
     }
 
