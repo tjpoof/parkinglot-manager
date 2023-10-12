@@ -278,7 +278,64 @@ public class ParkingDBTest {
         }
     }
 
+    @Test
+    public void testInsertVehicle() {
+        willOfD.run();
+        try {
+            willOfD.createVehicleTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createVehicleTable()");
+        }
+        try {
+            willOfD.insertVehicle("LotZero","Sh1760x","Toyota","Corolla","0");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: ");
+        }
+    }
 
+    @Test
+    public void testSearchVehicleTable() {
+        willOfD.run();
+        try {
+            willOfD.createVehicleTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createVehicleTable()");
+        }
+        try {
+            assertEquals("Vehicle Found\nLicense Plate: Sh1760x\nMake: Toyota\nModel: Corolla\nLot Assigned to: LotZero",willOfD.searchVehicleTable("Sh1760x"));
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: searchVehicleTable");
+        }
+    }
+
+
+
+    @Test
+    public void testDeleteVehicle(){
+        willOfD.run();
+        try {
+            willOfD.createVehicleTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createVehicleTable()");
+        }
+        try {
+            willOfD.deleteVehicleEntry("Sh1760x");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: deleteVehicle()");
+        }
+        try {
+            assertEquals("Vehicle not found!",willOfD.searchVehicleTable("Sh1760x"));
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: searchVehicleTable");
+        }
+    }
 
 
     //------------------------------------------------------------------------------------//
@@ -332,24 +389,5 @@ public class ParkingDBTest {
     }
 
     //------------------------------------------------------------------------------------//
-
-    /*
-    willOfD.run();
-        try {
-            willOfD.createLotTable();
-        }
-        catch(SQLException e) {
-            fail("SQLException thrown: createLotTable()");
-        }
-        try {
-
-        }
-        catch(SQLException e){
-            fail("SQLException thrown: ");
-        }
-
-
-
-     */
 
 }
