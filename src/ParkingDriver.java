@@ -25,7 +25,7 @@ public class ParkingDriver {
         JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
         tabbedPane.setBounds(10, 50, 935, 478);
         JPanel tab1 = new DashboardTab(DB);
-        JPanel tab2 = new JPanel();
+        JPanel tab2 = new PermitManagement(DB);
         JPanel tab3 = new AddVehicleTab(DB);
         JPanel tab4 = new RemoveVehicle(DB);
         JPanel tab5 = new DisplayParkingCapacity(DB);
@@ -35,7 +35,7 @@ public class ParkingDriver {
 
 
         tabbedPane.addTab("Dashboard", tab1);
-        tabbedPane.addTab("Pass Management", tab2);
+        tabbedPane.addTab("Permit Management", tab2);
         tabbedPane.addTab("Add Vehicle", tab3);
         tabbedPane.addTab("Remove Vehicle", tab4);
         tabbedPane.addTab("Display Parking Capacity", tab5);
