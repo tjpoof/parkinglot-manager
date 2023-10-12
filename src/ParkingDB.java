@@ -50,13 +50,13 @@ public class ParkingDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) , capacity integer(20), status VARCHAR(20) );";
+                "( lotName VARCHAR(20) UNIQUE, capacity integer(20), status VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
 
     public void insertLot(String lotName, String capacity, String status) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?);"; // default account
+        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?)"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
         pstmt.setString(2, capacity);
@@ -76,6 +76,7 @@ public class ParkingDB {
             lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
                     "\nStatus: " + rs.getString("status") + '\n';
         }
+        System.out.println(lot);
         stmt.close();
         rs.close();
         return lot;
@@ -101,7 +102,7 @@ public class ParkingDB {
      */
     public void createPersonTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS Persons " +
-                "( idNumber VARCHAR(10), licensePlate VARCHAR(7), name VARCHAR(20) );";
+                "( idNumber VARCHAR(10) UNIQUE, licensePlate VARCHAR(7), name VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
     }
@@ -157,7 +158,7 @@ public class ParkingDB {
      */
     public void createVehicleTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS VehicleInfo " +
-                "( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7), make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10));";
+                "( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7) UNIQUE, make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10));";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
     }
@@ -203,6 +204,7 @@ public class ParkingDB {
     public void deleteVehicleEntry(String licensePlate) throws SQLException{
         String delEntry = "" + "DELETE FROM VehicleInfo WHERE licensePlate = '" + licensePlate + "';";
         Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
     }
 
     /**
