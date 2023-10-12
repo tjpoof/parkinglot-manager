@@ -1,24 +1,25 @@
 package src;
 import org.junit.*;
-
 import java.sql.SQLException;
-
 import static junit.framework.TestCase.*;
 
 public class ParkingDBTest {
 
     ParkingDB willOfD = new ParkingDB();
     //------------------------------------------------------------------------------------//
-    @Test
-    public void testRun(){
-        willOfD.run();
-    }
 
     @Test
-    public void testGetTotalLotEntries(){
+    public void testGetTotalLotEntries(){ //Tests createLotTable() and getTotalLotEntries()
         willOfD.run();
         try {
-            assertEquals(willOfD.getTotalLotEntries(), "Name: LotZero | Capacity: 6\nTotal Spots: 6\n");
+            willOfD.createLotTable();
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: createLotTable()");
+        }
+
+        try {
+            assertEquals(willOfD.getTotalLotEntries(), "Total Spots: 0\n");
         }
         catch(SQLException e){
             fail("SQLException thrown: getTotalLotEntries");
@@ -27,59 +28,96 @@ public class ParkingDBTest {
 
     @Test
     public void testDisplayLotTable(){
-
-
-    }
-
-    @Test
-    public void testGetAllPersonsEntries(){
-
-    }
-
-    @Test
-    public void testDisplayPersonTable(){
         willOfD.run();
-        try {
-            willOfD.createPersonTable();
-        }
-        catch(SQLException e){
-            fail("SQLException thrown: createPersonTable()");
-        }
         try{
-            willOfD.displayPersonTable();
+            willOfD.createLotTable();
         }
         catch(SQLException e){
-            fail("SQLException thrown: displayPersonTable()");
+            fail("SQLException thrown: createLotTable()");
+        }
+
+        try {
+            assertEquals("", willOfD.displayLotTable());
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: displayLotTable()");
         }
     }
 
     @Test
-    public void testDisplayVehicleTable() {
+    public void testInsertLot() {
         willOfD.run();
-        try {
-            willOfD.insertVehicle("unassigned", "Sh1760x", "Toyota", "Corolla", "2");
-        } catch (SQLException e) {
-            fail("SQLException thrown: insertVehicle");
-        }
-        try {
-            //assertEquals(willOfD.displayVehicleTable(), "---------- VEHICLE DB TABLE ----------\nLot Permitted: unassigned | License Plate: Sh1760x | Make: Toyota | Model: Corolla | ID: 2");
-            willOfD.displayVehicleTable();
+        try{
+            willOfD.createLotTable();
         }
         catch(SQLException e){
-            fail("SQLException thrown: displayVehicleTable()");
+            fail("SQLException thrown: createLotTable()");
+        }
+        try {
+            willOfD.insertLot("Lot Zero", "10", "TEST");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: insertLot()");
+        }
+        try {
+            assertEquals("Lot Name: Lot Zero | Capacity: 10\nStatus: TEST\n", willOfD.displayLotTable());
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: displayLotTable()");
         }
     }
 
-
-
-
-    //------------------------------------------------------------------------------------//
-
-
-
-
     @Test
-    public void testDeleteLotEntry(){
+    public void testDeleteLot(){
+        willOfD.run();
+        try{
+            willOfD.createLotTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createLotTable()");
+        }
+        try {
+            willOfD.deleteLotEntry("Lot Zero");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: deleteLot()");
+        }
+        try {
+            assertEquals("", willOfD.displayLotTable());
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: displayLotTable()");
+        }
+    }
+    @Test
+    public void testSearchLotTable(){
+        willOfD.run();
+        try{
+            willOfD.createLotTable();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: createLotTable()");
+        }
+        try {
+            willOfD.insertLot("Lot Zero", "10", "TEST");
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: insertLot()");
+        }
+        try {
+            assertEquals("Lot Name: Lot Zero | Capacity: 10 | Status: TEST\n", willOfD.searchLotTable("Lot Zero"));
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: searchLotTable()");
+        }
+        try {
+            willOfD.deleteLotEntry("Lot Zero");
+        }
+        catch(SQLException e) {
+            fail("SQLException thrown: deleteLotEntry()");
+        }
 
     }
+
+
 }

@@ -21,7 +21,7 @@ public class ParkingDB {
         } catch (SQLException e) {
             System.out.println("Error: ParkingDB run() failed!");
         }
-    }
+    } //TauDuelz: does not need to be tested
 
     /**
      *
@@ -210,6 +210,11 @@ public class ParkingDB {
      * CAR - OWNER RELATIONSHIP TABLE
      *
      */
+
+    //Note from the greater dwarf Tau:
+    // I don't think I can test these for output at this stage, not without a display/accessor method
+    // I can, however, test for exceptions
+
     public void createCarOwnerTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS CarOwner " +
                 "( idNumber VARCHAR(10), name VARCHAR(20), licensePlate(7));";
@@ -232,6 +237,9 @@ public class ParkingDB {
      * PERMIT TABLE CODE
      *
      */
+
+    //Another glorious note from the almighty dwarf Tau:
+    //I will also test this for SQLExceptions
     public void createPermitTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
                 "( lotName VARCHAR(20), lisencePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
