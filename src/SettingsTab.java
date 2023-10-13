@@ -83,10 +83,10 @@ public class SettingsTab extends JPanel{
 
     private class saveButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+            String name = lotNameField.getText();
+            String capacity = lotSizeField.getText();
+            String status = lotStatusField.getText();
             try {
-                String name = lotNameField.getText();
-                String capacity = lotSizeField.getText();
-                String status = lotStatusField.getText();
                 if (status.isEmpty()){
                     status = "Working";
                 }
@@ -94,6 +94,7 @@ public class SettingsTab extends JPanel{
                 System.out.println("Lot Creation Successful!");
                 display.setText(DB.getTotalLotEntries());
             } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null, name + " already exists or input information is incorrect!");
                 System.out.print("Lot Creation Failed!");
             }
         }

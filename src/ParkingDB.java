@@ -74,7 +74,7 @@ public class ParkingDB {
         String lot = "";
         while(rs.next()) {
             lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
-                    "\nStatus: " + rs.getString("status") + '\n';
+                    "\nStatus: " + rs.getString("status") +'\n';
         }
         System.out.println(lot);
         stmt.close();
@@ -137,7 +137,17 @@ public class ParkingDB {
         stmt.execute(delEntry);
     }
 
-    public void displayPersonTable() throws SQLException{
+    public String searchPersonName(String idNumber) throws SQLException {
+        String selectSQL = "SELECT * FROM Persons WHERE idNumber = '" + idNumber + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        String name = rs.getString("name");
+        return name;
+    }
+
+        public void displayPersonTable() throws SQLException{
         String selectSQL = "SELECT * from Persons";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
@@ -189,12 +199,16 @@ public class ParkingDB {
 
     public String searchVehicleTable(String plate) throws SQLException{
         String selectSQL = "SELECT * FROM VehicleInfo WHERE licensePlate = '" + plate + "';";
-        System.out.println(selectSQL);
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
+
         String plateRet = "Vehicle not found!";
+        String ownerID = rs.getString("idNumber");
+
+        String ownerName = searchPersonName(ownerID);
+
         while(rs.next()) {
-            plateRet = "Vehicle Found\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
+            plateRet = "Vehicle Found!\nOwner Name: " + ownerName + "\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
                     + "\nModel: " + rs.getString("model") + "\nLot Assigned to: " + rs.getString("lotPermitted");
         }
 

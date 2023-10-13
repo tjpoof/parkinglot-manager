@@ -28,7 +28,7 @@ public class ParkingDriver {
         JPanel tab2 = new JPanel();
         JPanel tab3 = new AddVehicleTab(DB);
         JPanel tab4 = new RemoveVehicle(DB);
-        JPanel tab5 = new DisplayParkingCapacity(DB);
+        JPanel tab5 = new ParkingStatistics(DB);
         JPanel tab6 = new SettingsTab(DB);
         JPanel tab7 = new PersonsTab(DB);
         JPanel tab8 = new DebugTab(DB);

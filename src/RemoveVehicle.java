@@ -84,15 +84,25 @@ public class RemoveVehicle extends JPanel {
 
         if (removePlateID == "Vehicle not found!"){
             display.setText("You must locate the vehicle first you wish to Delete\nPlease search above");
-        }
-        else {
+        } else {
             try {
                 String licensePlateNumber = (String) licensePlateNumberTextField.getText();
-                DB.deleteVehicleEntry(licensePlateNumber);
-                JOptionPane.showMessageDialog(null, "Vehicle " + licensePlateNumber +
+                int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete vehicle " + licensePlateNumber + "?");
+                if (result == JOptionPane.YES_NO_OPTION) {
+                    DB.deleteVehicleEntry(licensePlateNumber);
+                    System.out.println("Vehicle Deletion Successful!");
+                    display.setText(DB.getAllPersonsEntries());
+                    licensePlateNumberTextField.setText("");
+                    JOptionPane.showMessageDialog(null, "Vehicle " + licensePlateNumber +
                             " has been deleted!");
+                    display.setText("");
+                } else {
+                    JOptionPane.showMessageDialog(null, "Vehicle " + licensePlateNumber +
+                            " deletion has been aborted!");
+                }
+
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Vehicle NOT Deleted from Database (Error)");
+                JOptionPane.showMessageDialog(null, "Vehicle NOT deleted from database: (Error)");
             }
         }
 
