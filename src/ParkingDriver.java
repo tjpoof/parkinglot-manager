@@ -10,7 +10,7 @@ public class ParkingDriver {
         ParkingDB DB = new ParkingDB();
         DB.run();
 
-        // Create the main frame
+        // Create the main frames
         JFrame frame = new JFrame("Parking Management Software"); // Set the title here
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setBounds(100, 100, 975, 580);
