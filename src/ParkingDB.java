@@ -50,13 +50,13 @@ public class ParkingDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) , capacity integer(20), status VARCHAR(20) );";
+                "( lotName VARCHAR(20) UNIQUE, capacity integer(20), status VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
 
     public void insertLot(String lotName, String capacity, String status) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?);"; // default account
+        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?)"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
         pstmt.setString(2, capacity);
@@ -74,13 +74,13 @@ public class ParkingDB {
         String lot = "";
         while(rs.next()) {
             lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
-                    "\nStatus: " + rs.getString("status") + '\n';
+                    "\nStatus: " + rs.getString("status") +'\n';
         }
+        System.out.println(lot);
         stmt.close();
         rs.close();
         return lot;
     }
-
     public String searchLotTable(String name) throws SQLException{
         String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
         System.out.println(selectSQL);
@@ -101,7 +101,7 @@ public class ParkingDB {
      */
     public void createPersonTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS Persons " +
-                "( idNumber VARCHAR(10), licensePlate VARCHAR(7), name VARCHAR(20) );";
+                "( idNumber VARCHAR(10) UNIQUE, licensePlate VARCHAR(7), name VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
     }
@@ -136,7 +136,17 @@ public class ParkingDB {
         stmt.execute(delEntry);
     }
 
-    public void displayPersonTable() throws SQLException{
+    public String searchPersonName(String idNumber) throws SQLException {
+        String selectSQL = "SELECT * FROM Persons WHERE idNumber = '" + idNumber + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        String name = rs.getString("name");
+        return name;
+    }
+
+        public void displayPersonTable() throws SQLException{
         String selectSQL = "SELECT * from Persons";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
@@ -157,7 +167,7 @@ public class ParkingDB {
      */
     public void createVehicleTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS VehicleInfo " +
-                "( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7), make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10));";
+                "( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7) UNIQUE, make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10));";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
     }
@@ -188,12 +198,16 @@ public class ParkingDB {
 
     public String searchVehicleTable(String plate) throws SQLException{
         String selectSQL = "SELECT * FROM VehicleInfo WHERE licensePlate = '" + plate + "';";
-        System.out.println(selectSQL);
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
+
         String plateRet = "Vehicle not found!";
+        String ownerID = rs.getString("idNumber");
+
+        String ownerName = searchPersonName(ownerID);
+
         while(rs.next()) {
-            plateRet = "Vehicle Found\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
+            plateRet = "Vehicle Found!\nOwner Name: " + ownerName + "\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
                     + "\nModel: " + rs.getString("model") + "\nLot Assigned to: " + rs.getString("lotPermitted");
         }
 
