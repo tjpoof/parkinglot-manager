@@ -249,7 +249,7 @@ public class ParkingDB {
      */
     public void createPermitTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
-                "( lotName VARCHAR(20), lisencePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
+                "( lotName VARCHAR(20), licensePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }

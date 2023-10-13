@@ -7,7 +7,7 @@ import java.sql.SQLException;
 
 public class PersonsTab extends JPanel{
     private final JLabel addIDLabel;
-    private final JLabel createLPersonLabel, addLisenceLabel, deletePersonLabel;
+    private final JLabel createLPersonLabel, addLicenseLabel, deletePersonLabel;
     private final JTextField licenseField, personNameField, idNumberField, deletePersonNameField;
     private final JButton saveButton, deleteButton;
     private final JTextPane display;
@@ -24,8 +24,8 @@ public class PersonsTab extends JPanel{
         createLPersonLabel = new JLabel("Add Person Here");
         createLPersonLabel.setBounds(10, 20, 300, 100);
 
-        addLisenceLabel = new JLabel("Add Plate Number Here");
-        addLisenceLabel.setBounds(200, 20, 300, 100);
+        addLicenseLabel = new JLabel("Add Plate Number Here");
+        addLicenseLabel.setBounds(200, 20, 300, 100);
 
         personNameField = new JTextField();
         personNameField.setBounds(10, 83, 180, 25);
@@ -69,7 +69,7 @@ public class PersonsTab extends JPanel{
 
 
         this.add(createLPersonLabel);
-        this.add(addLisenceLabel);
+        this.add(addLicenseLabel);
         this.add(personNameField);
         this.add(addIDLabel);
         this.add(idNumberField);
