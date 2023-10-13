@@ -81,7 +81,6 @@ public class ParkingDB {
         rs.close();
         return lot;
     }
-
     public String searchLotTable(String name) throws SQLException{
         String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
         System.out.println(selectSQL);
