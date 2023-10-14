@@ -17,6 +17,8 @@ public class ParkingDB {
             System.out.println("Person Table Created");
             createVehicleTable();
             System.out.println("Vehicle Table Created");
+            createPermitTable();
+            System.out.println("Permit Table Created");
 
         } catch (SQLException e) {
             System.out.println("Error: ParkingDB run() failed!");
@@ -172,14 +174,13 @@ public class ParkingDB {
         stat.execute(createTable);
     }
 
-    public void insertVehicle(String lotPermitted , String licensePlate, String make , String model, String idNumber) throws SQLException{
-        String insertVehicle = "INSERT INTO VehicleInfo (lotPermitted, licensePlate, make, model, idNumber) VALUES (?, ?, ?, ?, ?);"; // default account
+    public void insertVehicle(String licensePlate, String make , String model, String idNumber) throws SQLException{
+        String insertVehicle = "INSERT INTO VehicleInfo (licensePlate, make, model, idNumber) VALUES (?, ?, ?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertVehicle);
-        pstmt.setString(1, lotPermitted);
-        pstmt.setString(2, licensePlate);
-        pstmt.setString(3, make);
-        pstmt.setString(4, model);
-        pstmt.setString(5, idNumber);
+        pstmt.setString(1, licensePlate);
+        pstmt.setString(2, make);
+        pstmt.setString(3, model);
+        pstmt.setString(4, idNumber);
         pstmt.executeUpdate();
     }
 
@@ -248,11 +249,71 @@ public class ParkingDB {
      *
      */
     public void createPermitTable() throws SQLException {
-        String createLotTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
-                "( lotName VARCHAR(20), licensePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
+        String createTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
+                "(lotName VARCHAR(20), licensePlate VARCHAR(7), idNumber VARCHAR(10), permitID INTEGER(10), duration INTEGER(20), dateCreated VARCHAR(20));";
         Statement stat = conn.createStatement();
-        stat.execute(createLotTable);
+        stat.execute(createTable);
     }
+
+
+
+
+    public void insertPermitTable(String lotName, String licensePlate, String idNumber, int permitID, int duration, String dateCreated) throws SQLException{
+        String query = "INSERT INTO Permits(lotName, licensePlate, idNumber, permitID, duration, dateCreated) VALUES (?, ?, ?, ?, ?, ?);"; // default account
+        PreparedStatement pstmt = conn.prepareStatement(query);
+        pstmt.setString(1, lotName);
+        pstmt.setString(2, licensePlate);
+        pstmt.setString(3, idNumber);
+        pstmt.setInt(4, permitID);
+        pstmt.setInt(5, duration);
+        pstmt.setString(6, dateCreated);
+        pstmt.executeUpdate();
+    }
+
+    public void displayPermitTable() throws SQLException{
+        String selectSQL = "SELECT * from Permits";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        System.out.println("---------- VEHICLE DB TABLE ----------");
+        while(rs.next()) {
+            String Lot = "Lot Permitted: " + rs.getString("lotName") + " | License Plate: " + rs.getString("licensePlate") +
+                    " | ID: " + rs.getString("idNumber") + " | Permit ID: " + rs.getInt("permitID") + " | Duration: " + rs.getInt("duration")
+                    + " | Date Created: " + rs.getString("dateCreated");
+            System.out.println(Lot);
+        }
+    }
+
+    public void removePermitFromTable(String licensePlate) throws SQLException{
+        String query = "" + "DELETE FROM Permits WHERE licensePlate = '" + licensePlate + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
+    }
+
+    public String searchPermitTable(String plate) throws SQLException{
+        String query = "SELECT * FROM Permits WHERE licensePlate = '" + plate + "';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(query);
+
+        String plateReturn = "Permit not found!";
+        String ownerID = rs.getString("idNumber");
+        String ownerName = searchPersonName(ownerID);
+
+        while(rs.next()) {
+            plateReturn = "Vehicle Found!\n" + "Owner Name: " + ownerName + "\nDate Created: " + rs.getString("dateCreated") + "\nPermit ID: "
+                    + rs.getInt("permitID") + "\nDuration: " + rs.getInt("duration") + " days";
+        }
+
+        return plateReturn;
+    }
+
+    public void renewPermit(String plate) throws SQLException{
+        String query = "UPDATE Permits SET duration =  duration + 30 WHERE licensePlate = '" + plate + "';";
+        Statement pstmt = conn.createStatement();
+        pstmt.execute(query);
+    }
+
+
 
 
 

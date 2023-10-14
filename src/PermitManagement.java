@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
+import java.util.Calendar;
+import java.util.Random;
 
 public class PermitManagement extends JPanel {
     private final JLabel addLicenseLabel, deleteLicenseLabel, renewLicenseLabel;
@@ -122,15 +124,27 @@ public class PermitManagement extends JPanel {
     }
     private class addPermitButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+            String plate = addLicenseField.getText();
+            String idNumber = idNumberField.getText();
+            String lotName = lotNameField.getText();
+
+            int permitID = 4000;
+            int permitDuration = 30; // In days
+
+            Calendar cal = Calendar.getInstance();
+            int day = cal.get(Calendar.DAY_OF_MONTH);
+            int month = cal.get(Calendar.MONTH) + 1; // 0-indexed
+            int year = cal.get(Calendar.YEAR);
+            String date = day + "/" + month + "/" + year;
+
             try {
-                String plate = addLicenseField.getText();
-                String idNumber = idNumberField.getText();
-                String lotName = lotNameField.getText();
-                // add permit to vehicle based on plate/id/lot name
+                System.out.println(lotName + ' ' + plate + ' ' + idNumber + ' ' + permitID + ' ' + permitDuration + ' ' + date);
+                DB.insertPermitTable(lotName, plate, idNumber, permitID, permitDuration, date);
+                permitID++;
                 System.out.println("Permit Adding Successful!");
                 addLicenseField.setText("");
                 renewLicenseField.setText("");
-                display.setText(DB.searchVehicleTable(plate));
+                display.setText(DB.searchPermitTable(plate));
                 announcerDisplay.setText("Permit Adding Successful!");
             } catch (SQLException ex) {
                 System.out.print("Permit Adding Failed!");
@@ -143,13 +157,15 @@ public class PermitManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = renewLicenseField.getText();
-                // renew permit for vehicle based on plate
+                DB.renewPermit(plate);
                 System.out.println("Permit Renewal Successful!");
                 renewLicenseField.setText("");
-                display.setText(DB.searchVehicleTable(plate));
+                display.setText(DB.searchPermitTable(plate));
                 announcerDisplay.setText("Permit Renewal Successful!");
+
+
             } catch (SQLException ex) {
-                System.out.print("Permit Adding Failed!");
+                System.out.print("Permit Renewing Failed!");
                 announcerDisplay.setText("Permit Renewal Failed!");
             }
         }
@@ -161,13 +177,13 @@ public class PermitManagement extends JPanel {
                 String plate = deleteLicenseField.getText();
                 int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove permit for plate " + plate + "?");
                 if (result == JOptionPane.YES_NO_OPTION) {
-                    // remove permit from vehicle
+                    DB.removePermitFromTable(plate);
                     System.out.println("Permit Deletion Successful!");
-                    display.setText(DB.searchVehicleTable(plate));
+                    display.setText("Permit Deleted!");
                     deleteLicenseField.setText("");
                 }
             } catch (SQLException ex) {
-                System.out.print("Permit Deletion Failed!");
+                System.out.println("Permit Deletion Failed!");
             }
         }
     }
@@ -176,7 +192,7 @@ public class PermitManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = searchVehicleField.getText();
-                String vehicleInfo = DB.searchVehicleTable(plate);
+                String vehicleInfo = DB.searchPermitTable(plate);
                 System.out.println(vehicleInfo);
                 display.setText(vehicleInfo);
                 searchVehicleField.setText("");
