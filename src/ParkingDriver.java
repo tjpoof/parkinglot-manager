@@ -32,6 +32,7 @@ public class ParkingDriver {
         JPanel tab6 = new SettingsTab(DB);
         JPanel tab7 = new PersonsTab(DB);
         JPanel tab8 = new DebugTab(DB);
+        JPanel tab9 = new ViolationManagement(DB);
 
 
         tabbedPane.addTab("Dashboard", tab1);
@@ -42,6 +43,7 @@ public class ParkingDriver {
         tabbedPane.addTab("Settings", tab6);
         tabbedPane.addTab("People", tab7);
         tabbedPane.addTab("Debug", tab8);
+        tabbedPane.addTab("Violation Management", tab9);
 
 
         JPanel mainPanel = new JPanel(null);
