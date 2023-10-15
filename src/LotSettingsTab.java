@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to add a lot and other lot information.
+ */
 package src;
 
 import java.awt.event.ActionEvent;
@@ -6,19 +10,24 @@ import java.sql.SQLException;
 
 import javax.swing.*;
 
-public class SettingsTab extends JPanel{
+public class LotSettingsTab extends JPanel{
     private final JLabel lotSizeLabel;
-    private final JLabel createLotLabel, deleteLotLabel, settingsTitleLabel;
+    private final JLabel createLotLabel;
+    private final JLabel deleteLotLabel;
+    private final JLabel settingsTitleLabel;
     private final JLabel createLotStatus;
     private final JTextField lotStatusField;
-    private JTextField lotSizeField, lotNameField, deleteLotNameField;
-    private JButton saveButton, deleteButton;
+    private JTextField lotSizeField;
+    private JTextField lotNameField;
+    private JTextField deleteLotNameField;
+    private JButton saveButton;
+    private JButton deleteButton;
     private JTextPane display;
     private JScrollPane jsp;
     private ParkingDB DB;
 
 
-    public SettingsTab(ParkingDB DB) throws SQLException {
+    public LotSettingsTab(ParkingDB DB) throws SQLException {
         this.DB = DB;
         this.setLayout(null);
 
@@ -64,7 +73,6 @@ public class SettingsTab extends JPanel{
         display.setText(DB.getTotalLotEntries());
         display.setEditable(false);
 
-
         this.add(settingsTitleLabel);
         this.add(createLotLabel);
         this.add(lotSizeField);
@@ -83,10 +91,10 @@ public class SettingsTab extends JPanel{
 
     private class saveButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+            String name = lotNameField.getText();
+            String capacity = lotSizeField.getText();
+            String status = lotStatusField.getText();
             try {
-                String name = lotNameField.getText();
-                String capacity = lotSizeField.getText();
-                String status = lotStatusField.getText();
                 if (status.isEmpty()){
                     status = "Working";
                 }
@@ -94,6 +102,7 @@ public class SettingsTab extends JPanel{
                 System.out.println("Lot Creation Successful!");
                 display.setText(DB.getTotalLotEntries());
             } catch (SQLException ex) {
+                JOptionPane.showMessageDialog(null, name + " already exists or input information is incorrect!");
                 System.out.print("Lot Creation Failed!");
             }
         }

@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides user with a welcome screen!
+ */
 package src;
 
 import java.awt.*;

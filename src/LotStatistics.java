@@ -1,17 +1,21 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to see lot statistics
+ */
 package src;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
-
 /**
  * The class Display parking capacity extends J panel
  */
-public class DisplayParkingCapacity extends JPanel {
+public class LotStatistics extends JPanel {
     private final ParkingDB DB;
     private final JTextField lotNameField;
-    private final JButton searchLot, searchAllLots;
+    private final JButton searchAllLotsButton;
+    private final JButton searchLotButton;
     private final JLabel searchLotLabel;
     private final JTextPane display;
     private final JScrollPane jsp;
@@ -23,10 +27,9 @@ public class DisplayParkingCapacity extends JPanel {
      *
      * Display parking capacity
      *
-     * @param DB  the  DB.
-     * @return public
      */
-    public DisplayParkingCapacity(ParkingDB DB){
+    public LotStatistics(ParkingDB DB){
+
 
         this.DB = DB;
         this.setLayout(null);
@@ -37,13 +40,13 @@ public class DisplayParkingCapacity extends JPanel {
         lotNameField = new JTextField();
         lotNameField.setBounds(10, 63, 180, 25);
 
-        searchLot = new JButton("Search Lot!");
-        searchLot.addActionListener(new searchButton());
-        searchLot.setBounds(10, 100, 180, 25);
+        searchLotButton = new JButton("Search Lot!");
+        searchLotButton.addActionListener(new searchButton());
+        searchLotButton.setBounds(10, 100, 180, 25);
 
-        searchAllLots = new JButton("Search All Lots!");
-        searchAllLots.addActionListener(new searchAllButton());
-        searchAllLots.setBounds(10, 135, 180, 25);
+        searchAllLotsButton = new JButton("Search All Lots!");
+        searchAllLotsButton.addActionListener(new searchAllButton());
+        searchAllLotsButton.setBounds(10, 135, 180, 25);
 
         display = new JTextPane();
         jsp = new JScrollPane(display);
@@ -57,8 +60,8 @@ public class DisplayParkingCapacity extends JPanel {
 
         this.add(searchLotLabel);
         this.add(lotNameField);
-        this.add(searchLot);
-        this.add(searchAllLots);
+        this.add(searchLotButton);
+        this.add(searchAllLotsButton);
         this.add(announcerJSP);
         this.add(jsp);
 
@@ -66,13 +69,6 @@ public class DisplayParkingCapacity extends JPanel {
     }
 
     private class searchButton implements ActionListener{
-
-        /**
-         *
-         * Action performed
-         *
-         * @param e  the e.
-         */
         public void actionPerformed(ActionEvent e) {
 
             String lotName = lotNameField.getText();
@@ -87,16 +83,7 @@ public class DisplayParkingCapacity extends JPanel {
     }
 
     private class searchAllButton implements ActionListener{
-
-        /**
-         *
-         * Action performed
-         *
-         * @param e  the e.
-         */
         public void actionPerformed(ActionEvent e) {
-
-            String lotName = lotNameField.getText();
             try {
                 display.setText(DB.displayLotTable());
                 lotNameField.setText("");

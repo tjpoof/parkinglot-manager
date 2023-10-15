@@ -1,5 +1,8 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to add a vehicle.
+ */
 package src;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,10 +11,13 @@ import java.sql.SQLException;
 
 
 public class AddVehicleTab extends JPanel {
-    private final JLabel addVehicleTitleLabel, addPlateNumLabel;
+    private final JLabel addVehicleTitleLabel;
+    private final JLabel  addPlateNumLabel;
     private final JTextField licensePlateNumberTextField;
-    private final JTextField makeTextField, modelTextField;
-    private final JLabel makeLabel, modelLabel;
+    private final JTextField makeTextField;
+    private final JTextField modelTextField;
+    private final JLabel makeLabel;
+    private final JLabel modelLabel;
     private final JButton addButton;
     private final JLabel addIDLabel;
     private final JTextField IDTextField;
@@ -86,15 +92,13 @@ public class AddVehicleTab extends JPanel {
 
     private class AddButtonListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-
-            String lotSelection = "unassigned";
             String licensePlateNumber = (String) licensePlateNumberTextField.getText();
             String model = (String) modelTextField.getText();
             String make = (String) makeTextField.getText();
             String idNumber = (String) IDTextField.getText();
 
             try {
-                DB.insertVehicle(lotSelection,licensePlateNumber,make, model, idNumber);
+                DB.insertVehicle(licensePlateNumber,make, model, idNumber);
                 display.setText("Vehicle Added to Database");
                 licensePlateNumberTextField.setText("");
                 modelTextField.setText("");
@@ -103,8 +107,6 @@ public class AddVehicleTab extends JPanel {
             } catch (SQLException ex) {
                 display.setText("Vehicle NOT Added to Database (Error)");
             }
-
-            //add database interactions here using above data
         }
 
     }// end add car button
