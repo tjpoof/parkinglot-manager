@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to the entire app!
+ */
 package src;
 
 import javax.swing.*;
@@ -10,7 +14,6 @@ public class ParkingDriver {
         ParkingDB DB = new ParkingDB();
         DB.run();
 
-        // Create the main frames
         JFrame frame = new JFrame("Parking Management Software"); // Set the title here
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setBounds(100, 100, 975, 580);
@@ -29,7 +32,7 @@ public class ParkingDriver {
         JPanel tab3 = new AddVehicleTab(DB);
         JPanel tab4 = new RemoveVehicle(DB);
         JPanel tab5 = new LotStatistics(DB);
-        JPanel tab6 = new SettingsTab(DB);
+        JPanel tab6 = new LotSettingsTab(DB);
         JPanel tab7 = new PersonsTab(DB);
         JPanel tab8 = new DebugTab(DB);
 

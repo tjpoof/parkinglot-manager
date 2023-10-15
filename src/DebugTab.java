@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison/
+ * @description Provides developers with a debugging tab!
+ */
 package src;
 
 import java.awt.event.ActionEvent;

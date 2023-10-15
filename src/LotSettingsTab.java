@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to add a lot and other lot information.
+ */
 package src;
 
 import java.awt.event.ActionEvent;
@@ -6,19 +10,24 @@ import java.sql.SQLException;
 
 import javax.swing.*;
 
-public class SettingsTab extends JPanel{
+public class LotSettingsTab extends JPanel{
     private final JLabel lotSizeLabel;
-    private final JLabel createLotLabel, deleteLotLabel, settingsTitleLabel;
+    private final JLabel createLotLabel;
+    private final JLabel deleteLotLabel;
+    private final JLabel settingsTitleLabel;
     private final JLabel createLotStatus;
     private final JTextField lotStatusField;
-    private JTextField lotSizeField, lotNameField, deleteLotNameField;
-    private JButton saveButton, deleteButton;
+    private JTextField lotSizeField;
+    private JTextField lotNameField;
+    private JTextField deleteLotNameField;
+    private JButton saveButton;
+    private JButton deleteButton;
     private JTextPane display;
     private JScrollPane jsp;
     private ParkingDB DB;
 
 
-    public SettingsTab(ParkingDB DB) throws SQLException {
+    public LotSettingsTab(ParkingDB DB) throws SQLException {
         this.DB = DB;
         this.setLayout(null);
 
@@ -63,7 +72,6 @@ public class SettingsTab extends JPanel{
         jsp.setBounds(450, 59, 229, 142);
         display.setText(DB.getTotalLotEntries());
         display.setEditable(false);
-
 
         this.add(settingsTitleLabel);
         this.add(createLotLabel);

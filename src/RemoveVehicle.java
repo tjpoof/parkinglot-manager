@@ -1,23 +1,26 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to search for and remove a vehicle.
+ */
 package src;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-
 
 public class RemoveVehicle extends JPanel {
-    private final JLabel removeVehicleTitleLabel, removePlateNumLabel, removeLabelSubTitleLabel;
+    private final JLabel removeVehicleTitleLabel;
+    private final JLabel removePlateNumLabel;
+    private final JLabel removeLabelSubTitleLabel;
     private final JTextField licensePlateNumberTextField;
-    private final JButton removeButton, locateButton;
-    JTextPane display;
-    JScrollPane jsp;
+    private final JButton removeButton;
+    private final JButton locateButton;
+    private final JTextPane displayPanel;
+    private final JScrollPane jsp;
     private final ParkingDB DB;
-    String removePlateID ;
-
+    private String removePlateID ;
 
     public RemoveVehicle(ParkingDB DB){
         this.DB = DB;
@@ -45,11 +48,10 @@ public class RemoveVehicle extends JPanel {
         removeButton.addActionListener(new RemoveVehicle.RemoveButtonListener()); // button adds car to data base
         removeButton.setBounds(40, 300, 89, 23);
 
-
-        display = new JTextPane();
-        jsp = new JScrollPane(display);
+        displayPanel = new JTextPane();
+        jsp = new JScrollPane(displayPanel);
         jsp.setBounds(10, 160, 229, 80);
-        display.setEditable(false);
+        displayPanel.setEditable(false);
 
 
         this.add(removeVehicleTitleLabel);
@@ -68,22 +70,19 @@ public class RemoveVehicle extends JPanel {
 
             try {
                 String licensePlateNumber = (String) licensePlateNumberTextField.getText();
-                display.setText(DB.searchVehicleTable(licensePlateNumber));
+                displayPanel.setText(DB.searchVehicleTable(licensePlateNumber));
                 removePlateID = DB.searchVehicleTable(licensePlateNumber);
             } catch (SQLException ex) {
-                display.setText("Search Error");
-
+                displayPanel.setText("Search Error");
             }
-
         }
-
     }// end locate button
 
     private class RemoveButtonListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
 
         if (removePlateID == "Vehicle not found!"){
-            display.setText("You must locate the vehicle first you wish to Delete\nPlease search above");
+            displayPanel.setText("You must locate the vehicle first you wish to Delete\nPlease search above");
         } else {
             try {
                 String licensePlateNumber = (String) licensePlateNumberTextField.getText();
@@ -91,11 +90,11 @@ public class RemoveVehicle extends JPanel {
                 if (result == JOptionPane.YES_NO_OPTION) {
                     DB.deleteVehicleEntry(licensePlateNumber);
                     System.out.println("Vehicle Deletion Successful!");
-                    display.setText(DB.getAllPersonsEntries());
+                    displayPanel.setText(DB.getAllPersonsEntries());
                     licensePlateNumberTextField.setText("");
                     JOptionPane.showMessageDialog(null, "Vehicle " + licensePlateNumber +
                             " has been deleted!");
-                    display.setText("");
+                    displayPanel.setText("");
                 } else {
                     JOptionPane.showMessageDialog(null, "Vehicle " + licensePlateNumber +
                             " deletion has been aborted!");
@@ -105,10 +104,6 @@ public class RemoveVehicle extends JPanel {
                 JOptionPane.showMessageDialog(null, "Vehicle NOT deleted from database: (Error)");
             }
         }
-
         }
-
     }// end remove button
-
-
 }//end class

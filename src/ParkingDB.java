@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description The database
+ */
 package src;
 
 import java.sql.*;
@@ -238,7 +242,7 @@ public class ParkingDB {
      */
 
     //Note from the greater dwarf Tau:
-    // I don't think I can test these for output at this stage, not without a display/accessor method
+    // I don't think I can test these for output at this stage, not without a displayPanel/accessor method
     // I can, however, test for exceptions
 
     public void createCarOwnerTable() throws SQLException {

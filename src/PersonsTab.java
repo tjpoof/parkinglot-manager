@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to add people and their information.
+ */
 package src;
 
 import javax.swing.*;
@@ -7,9 +11,15 @@ import java.sql.SQLException;
 
 public class PersonsTab extends JPanel{
     private final JLabel addIDLabel;
-    private final JLabel createLPersonLabel, addLicenseLabel, deletePersonLabel;
-    private final JTextField licenseField, personNameField, idNumberField, deletePersonNameField;
-    private final JButton saveButton, deleteButton;
+    private final JLabel createLPersonLabel;
+    private final JLabel addLicenseLabel;
+    private final JLabel deletePersonLabel;
+    private final JTextField licenseField;
+    private final JTextField personNameField;
+    private final JTextField idNumberField;
+    private final JTextField deletePersonNameField;
+    private final JButton saveButton;
+    private final JButton deleteButton;
     private final JTextPane display;
     private final JScrollPane jsp;
     private final ParkingDB DB;
@@ -30,7 +40,6 @@ public class PersonsTab extends JPanel{
         personNameField = new JTextField();
         personNameField.setBounds(10, 83, 180, 25);
 
-
         addIDLabel = new JLabel("Type Person Identifier Here");
         addIDLabel.setBounds(10, 75, 300, 100);
 
@@ -40,13 +49,11 @@ public class PersonsTab extends JPanel{
         licenseField = new JTextField();
         licenseField.setBounds(200, 83, 180, 25);
 
-
         deletePersonLabel = new JLabel("Enter ID of User to Be Removed");
         deletePersonLabel.setBounds(10, 220, 300, 100);
 
         deletePersonNameField = new JTextField();
         deletePersonNameField.setBounds(10, 283, 180, 25);
-
 
         saveButton = new JButton("Add Person");
         saveButton.addActionListener(new saveButton());
@@ -66,7 +73,6 @@ public class PersonsTab extends JPanel{
         announcerJSP = new JScrollPane(announcerDisplay);
         announcerJSP.setBounds(450, 28, 229, 30);
         announcerDisplay.setEditable(false);
-
 
         this.add(createLPersonLabel);
         this.add(addLicenseLabel);

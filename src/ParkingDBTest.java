@@ -73,14 +73,13 @@ public class ParkingDBTest {
             fail("SQLException thrown: createLotTable()");
         }
         try {
-            willOfD.deleteLotEntry("Lot Zero");
-            willOfD.insertLot("Lot Zero", "10", "TEST");
+            willOfD.insertLot("Lot Zero", "100", "test");
         }
         catch(SQLException e){
             fail("SQLException thrown: insertLot()");
         }
         try {
-            assertEquals("Lot Name: Lot Zero | Capacity: 10\nStatus: TEST\n", willOfD.displayLotTable());
+            assertEquals("Lot Name: Lot Zero | Capacity: 100\nStatus: test\n", willOfD.searchLotTable("Lot Zero"));
         }
         catch(SQLException e){
             fail("SQLException thrown: displayLotTable()");
@@ -90,6 +89,12 @@ public class ParkingDBTest {
     @Test
     public void testDeleteLot(){
         willOfD.run();
+        try{
+            willOfD.delete();
+        }
+        catch(SQLException e){
+            fail("SQLException thrown: deleteTable()");
+        }
         try{
             willOfD.createLotTable();
         }
@@ -206,6 +211,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createPersonTable()");
         }
         try {
+            willOfD.deletePersonEntry("0");
             willOfD.insertPerson("0","Sh1760x","Caesaaaaaaaaa");
         }
         catch(SQLException e){

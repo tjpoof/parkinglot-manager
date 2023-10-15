@@ -1,3 +1,7 @@
+/**
+ * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
+ * @description Provides functionality to add permits and manage them.
+ */
 package src;
 
 import javax.swing.*;
@@ -8,18 +12,26 @@ import java.util.Calendar;
 import java.util.Random;
 
 public class PermitManagement extends JPanel {
-    private final JLabel addLicenseLabel, deleteLicenseLabel, renewLicenseLabel;
-    private final JTextField addLicenseField, renewLicenseField, deleteLicenseField;
+    private final JLabel addLicenseLabel;
+    private final JLabel deleteLicenseLabel;
+    private final JLabel renewLicenseLabel;
+    private final JTextField addLicenseField;
+    private final JTextField renewLicenseField;
+    private final JTextField deleteLicenseField;
 
-    private final JLabel idNumberLabel, lotNameLabel;
+    private final JLabel idNumberLabel;
+    private final JLabel lotNameLabel;
 
-    private final JTextField idNumberField, lotNameField;
+    private final JTextField idNumberField;
+    private final JTextField lotNameField;
 
     private final JLabel searchVehicleLabel;
 
     private final JTextField searchVehicleField;
 
-    private final JButton addPermitButton, deletePermitButton, renewPermitButton;
+    private final JButton addPermitButton;
+    private final JButton deletePermitButton;
+    private final JButton renewPermitButton;
 
     private final JButton searchVehicleButton;
     private final JTextPane display;
@@ -51,13 +63,11 @@ public class PermitManagement extends JPanel {
         lotNameField = new JTextField();
         lotNameField.setBounds(10, 135, 180, 25);
 
-
         renewLicenseLabel = new JLabel("Renew Permit by Plate Number");
         renewLicenseLabel.setBounds(200, 180, 300, 100);
 
         renewLicenseField = new JTextField();
         renewLicenseField.setBounds(200, 243, 180, 25);
-
 
         deleteLicenseLabel = new JLabel("Remove Permit by Plate Number");
         deleteLicenseLabel.setBounds(10, 180, 300, 100);
@@ -65,13 +75,11 @@ public class PermitManagement extends JPanel {
         deleteLicenseField = new JTextField();
         deleteLicenseField.setBounds(10, 243, 180, 25);
 
-
         searchVehicleLabel = new JLabel("Search Permit by Plate");
         searchVehicleLabel.setBounds(10, 280, 300, 100);
 
         searchVehicleField = new JTextField();
         searchVehicleField.setBounds(10, 343, 180, 25);
-
 
         addPermitButton = new JButton("Add Permit");
         addPermitButton.addActionListener(new addPermitButton());
@@ -89,8 +97,6 @@ public class PermitManagement extends JPanel {
         searchVehicleButton.addActionListener(new searchVehicleButton());
         searchVehicleButton.setBounds(10, 375, 180, 25);
 
-
-
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(450, 60, 229, 250);
@@ -100,7 +106,6 @@ public class PermitManagement extends JPanel {
         announcerJSP = new JScrollPane(announcerDisplay);
         announcerJSP.setBounds(450, 28, 229, 30);
         announcerDisplay.setEditable(false);
-
 
         this.add(addLicenseLabel);
         this.add(renewLicenseLabel);
