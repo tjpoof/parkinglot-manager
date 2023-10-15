@@ -10,7 +10,7 @@ public class ParkingDriver {
         ParkingDB DB = new ParkingDB();
         DB.run();
 
-        // Create the main frame
+        // Create the main frames
         JFrame frame = new JFrame("Parking Management Software"); // Set the title here
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setBounds(100, 100, 975, 580);
@@ -28,7 +28,7 @@ public class ParkingDriver {
         JPanel tab2 = new PermitManagement(DB);
         JPanel tab3 = new AddVehicleTab(DB);
         JPanel tab4 = new RemoveVehicle(DB);
-        JPanel tab5 = new DisplayParkingCapacity(DB);
+        JPanel tab5 = new LotStatistics(DB);
         JPanel tab6 = new SettingsTab(DB);
         JPanel tab7 = new PersonsTab(DB);
         JPanel tab8 = new DebugTab(DB);
@@ -38,8 +38,8 @@ public class ParkingDriver {
         tabbedPane.addTab("Permit Management", tab2);
         tabbedPane.addTab("Add Vehicle", tab3);
         tabbedPane.addTab("Remove Vehicle", tab4);
-        tabbedPane.addTab("Display Parking Capacity", tab5);
-        tabbedPane.addTab("Settings", tab6);
+        tabbedPane.addTab("Lot Statistics", tab5);
+        tabbedPane.addTab("Lot Settings", tab6);
         tabbedPane.addTab("People", tab7);
         tabbedPane.addTab("Debug", tab8);
 

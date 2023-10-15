@@ -35,6 +35,7 @@ public class DebugTab extends JPanel{
                 DB.displayLotTable();
                 DB.displayVehicleTable();
                 DB.displayPersonTable();
+                DB.displayPermitTable();
             } catch (SQLException ex) {
                 System.out.print("Table Creation Failed!");
             }

@@ -17,6 +17,8 @@ public class ParkingDB {
             System.out.println("Person Table Created");
             createVehicleTable();
             System.out.println("Vehicle Table Created");
+            createPermitTable();
+            System.out.println("Permit Table Created");
 
         } catch (SQLException e) {
             System.out.println("Error: ParkingDB run() failed!");
@@ -50,13 +52,13 @@ public class ParkingDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) , capacity integer(20), status VARCHAR(20) );";
+                "( lotName VARCHAR(20) UNIQUE, capacity integer(20), status VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
 
     public void insertLot(String lotName, String capacity, String status) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?);"; // default account
+        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?)"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
         pstmt.setString(2, capacity);
@@ -74,13 +76,13 @@ public class ParkingDB {
         String lot = "";
         while(rs.next()) {
             lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
-                    "\nStatus: " + rs.getString("status") + '\n';
+                    "\nStatus: " + rs.getString("status") +'\n';
         }
+        System.out.println(lot);
         stmt.close();
         rs.close();
         return lot;
     }
-
     public String searchLotTable(String name) throws SQLException{
         String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
         System.out.println(selectSQL);
@@ -101,7 +103,7 @@ public class ParkingDB {
      */
     public void createPersonTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS Persons " +
-                "( idNumber VARCHAR(10), licensePlate VARCHAR(7), name VARCHAR(20) );";
+                "( idNumber VARCHAR(10) UNIQUE, licensePlate VARCHAR(7), name VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
     }
@@ -136,7 +138,17 @@ public class ParkingDB {
         stmt.execute(delEntry);
     }
 
-    public void displayPersonTable() throws SQLException{
+    public String searchPersonName(String idNumber) throws SQLException {
+        String selectSQL = "SELECT * FROM Persons WHERE idNumber = '" + idNumber + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        String name = rs.getString("name");
+        return name;
+    }
+
+        public void displayPersonTable() throws SQLException{
         String selectSQL = "SELECT * from Persons";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
@@ -157,19 +169,18 @@ public class ParkingDB {
      */
     public void createVehicleTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS VehicleInfo " +
-                "( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7), make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10));";
+                "( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7) UNIQUE, make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10));";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
     }
 
-    public void insertVehicle(String lotPermitted , String licensePlate, String make , String model, String idNumber) throws SQLException{
-        String insertVehicle = "INSERT INTO VehicleInfo (lotPermitted, licensePlate, make, model, idNumber) VALUES (?, ?, ?, ?, ?);"; // default account
+    public void insertVehicle(String licensePlate, String make , String model, String idNumber) throws SQLException{
+        String insertVehicle = "INSERT INTO VehicleInfo (licensePlate, make, model, idNumber) VALUES (?, ?, ?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertVehicle);
-        pstmt.setString(1, lotPermitted);
-        pstmt.setString(2, licensePlate);
-        pstmt.setString(3, make);
-        pstmt.setString(4, model);
-        pstmt.setString(5, idNumber);
+        pstmt.setString(1, licensePlate);
+        pstmt.setString(2, make);
+        pstmt.setString(3, model);
+        pstmt.setString(4, idNumber);
         pstmt.executeUpdate();
     }
 
@@ -188,12 +199,16 @@ public class ParkingDB {
 
     public String searchVehicleTable(String plate) throws SQLException{
         String selectSQL = "SELECT * FROM VehicleInfo WHERE licensePlate = '" + plate + "';";
-        System.out.println(selectSQL);
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
+
         String plateRet = "Vehicle not found!";
+        String ownerID = rs.getString("idNumber");
+
+        String ownerName = searchPersonName(ownerID);
+
         while(rs.next()) {
-            plateRet = "Vehicle Found\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
+            plateRet = "Vehicle Found!\nOwner Name: " + ownerName + "\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
                     + "\nModel: " + rs.getString("model") + "\nLot Assigned to: " + rs.getString("lotPermitted");
         }
 
@@ -242,11 +257,71 @@ public class ParkingDB {
     //Another glorious note from the almighty dwarf Tau:
     //I will also test this for SQLExceptions
     public void createPermitTable() throws SQLException {
-        String createLotTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
-                "( lotName VARCHAR(20), licensePlate VARCHAR(7), idNumber VARCHAR(10), duration VARCHAR(20);";
+        String createTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
+                "(lotName VARCHAR(20), licensePlate VARCHAR(7), idNumber VARCHAR(10), permitID INTEGER(10), duration INTEGER(20), dateCreated VARCHAR(20));";
         Statement stat = conn.createStatement();
-        stat.execute(createLotTable);
+        stat.execute(createTable);
     }
+
+
+
+
+    public void insertPermitTable(String lotName, String licensePlate, String idNumber, int permitID, int duration, String dateCreated) throws SQLException{
+        String query = "INSERT INTO Permits(lotName, licensePlate, idNumber, permitID, duration, dateCreated) VALUES (?, ?, ?, ?, ?, ?);"; // default account
+        PreparedStatement pstmt = conn.prepareStatement(query);
+        pstmt.setString(1, lotName);
+        pstmt.setString(2, licensePlate);
+        pstmt.setString(3, idNumber);
+        pstmt.setInt(4, permitID);
+        pstmt.setInt(5, duration);
+        pstmt.setString(6, dateCreated);
+        pstmt.executeUpdate();
+    }
+
+    public void displayPermitTable() throws SQLException{
+        String selectSQL = "SELECT * from Permits";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        System.out.println("---------- PERMIT DB TABLE ----------");
+        while(rs.next()) {
+            String Lot = "Lot Permitted: " + rs.getString("lotName") + " | License Plate: " + rs.getString("licensePlate") +
+                    " | ID: " + rs.getString("idNumber") + " | Permit ID: " + rs.getInt("permitID") + " | Duration: " + rs.getInt("duration")
+                    + " | Date Created: " + rs.getString("dateCreated");
+            System.out.println(Lot);
+        }
+    }
+
+    public void removePermitFromTable(String licensePlate) throws SQLException{
+        String query = "" + "DELETE FROM Permits WHERE licensePlate = '" + licensePlate + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
+    }
+
+    public String searchPermitTable(String plate) throws SQLException{
+        String query = "SELECT * FROM Permits WHERE licensePlate = '" + plate + "';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(query);
+
+        String plateReturn = "Permit not found!";
+        String ownerID = rs.getString("idNumber");
+        String ownerName = searchPersonName(ownerID);
+
+        while(rs.next()) {
+            plateReturn = "Vehicle Found!\n" + "Owner Name: " + ownerName + "\nDate Created: " + rs.getString("dateCreated") + "\nPermit ID: "
+                    + rs.getInt("permitID") + "\nDuration: " + rs.getInt("duration") + " days";
+        }
+
+        return plateReturn;
+    }
+
+    public void renewPermit(String plate) throws SQLException{
+        String query = "UPDATE Permits SET duration =  duration + 30 WHERE licensePlate = '" + plate + "';";
+        Statement pstmt = conn.createStatement();
+        pstmt.execute(query);
+    }
+
+
 
 
 

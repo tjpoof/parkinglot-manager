@@ -86,15 +86,13 @@ public class AddVehicleTab extends JPanel {
 
     private class AddButtonListener implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-
-            String lotSelection = "unassigned";
             String licensePlateNumber = (String) licensePlateNumberTextField.getText();
             String model = (String) modelTextField.getText();
             String make = (String) makeTextField.getText();
             String idNumber = (String) IDTextField.getText();
 
             try {
-                DB.insertVehicle(lotSelection,licensePlateNumber,make, model, idNumber);
+                DB.insertVehicle(licensePlateNumber,make, model, idNumber);
                 display.setText("Vehicle Added to Database");
                 licensePlateNumberTextField.setText("");
                 modelTextField.setText("");
