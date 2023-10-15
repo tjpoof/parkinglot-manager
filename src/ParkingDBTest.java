@@ -288,7 +288,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createVehicleTable()");
         }
         try {
-            willOfD.insertVehicle("LotZero","Sh1760x","Toyota","Corolla","0");
+            willOfD.insertVehicle("Sh1760x","Toyota","Corolla","0");
         }
         catch(SQLException e){
             fail("SQLException thrown: insertVehicle()");
@@ -305,7 +305,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createVehicleTable()");
         }
         try {
-            willOfD.insertVehicle("LotZero","Sh1760x","Toyota","Corolla","0");
+            willOfD.insertVehicle("Sh1760x","Toyota","Corolla","0");
         }
         catch(SQLException e){
             fail("SQLException thrown: insertVehicle()");
@@ -330,7 +330,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createVehicleTable()");
         }
         try {
-            willOfD.insertVehicle("LotZero","Sh1760x","Toyota","Corolla","0");
+            willOfD.insertVehicle("Sh1760x","Toyota","Corolla","0");
         }
         catch(SQLException e){
             fail("SQLException thrown: insertVehicle()");
