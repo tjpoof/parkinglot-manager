@@ -27,45 +27,46 @@ public class PermitManagement extends JPanel {
     private final ParkingDB DB;
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
+    private int permitID = 4000;
 
     public PermitManagement(ParkingDB DB) throws SQLException {
         this.DB = DB;
         this.setLayout(null);
 
-        addLicenseLabel = new JLabel("Add Plate Number Here");
+        addLicenseLabel = new JLabel("Add License Plate Number");
         addLicenseLabel.setBounds(10, 20, 300, 100);
 
         addLicenseField = new JTextField();
         addLicenseField.setBounds(10, 83, 180, 25);
 
-        idNumberLabel = new JLabel("Add ID Number Here");
+        idNumberLabel = new JLabel("Add User ID Number");
         idNumberLabel.setBounds(200, 20, 300, 100);
 
         idNumberField = new JTextField();
         idNumberField.setBounds(200, 83, 180, 25);
 
-        lotNameLabel = new JLabel("Add Lot Name Here");
+        lotNameLabel = new JLabel("Add Lot Permitted");
         lotNameLabel.setBounds(10, 75, 300, 100);
 
         lotNameField = new JTextField();
         lotNameField.setBounds(10, 135, 180, 25);
 
 
-        renewLicenseLabel = new JLabel("Renew Plate Number Here");
+        renewLicenseLabel = new JLabel("Renew Permit by Plate Number");
         renewLicenseLabel.setBounds(200, 180, 300, 100);
 
         renewLicenseField = new JTextField();
         renewLicenseField.setBounds(200, 243, 180, 25);
 
 
-        deleteLicenseLabel = new JLabel("Remove Plate Number Here");
+        deleteLicenseLabel = new JLabel("Remove Permit by Plate Number");
         deleteLicenseLabel.setBounds(10, 180, 300, 100);
 
         deleteLicenseField = new JTextField();
         deleteLicenseField.setBounds(10, 243, 180, 25);
 
 
-        searchVehicleLabel = new JLabel("Search by Plate Here");
+        searchVehicleLabel = new JLabel("Search Permit by Plate");
         searchVehicleLabel.setBounds(10, 280, 300, 100);
 
         searchVehicleField = new JTextField();
@@ -128,7 +129,6 @@ public class PermitManagement extends JPanel {
             String idNumber = idNumberField.getText();
             String lotName = lotNameField.getText();
 
-            int permitID = 4000;
             int permitDuration = 30; // In days
 
             Calendar cal = Calendar.getInstance();
@@ -140,12 +140,12 @@ public class PermitManagement extends JPanel {
             try {
                 System.out.println(lotName + ' ' + plate + ' ' + idNumber + ' ' + permitID + ' ' + permitDuration + ' ' + date);
                 DB.insertPermitTable(lotName, plate, idNumber, permitID, permitDuration, date);
-                permitID++;
                 System.out.println("Permit Adding Successful!");
                 addLicenseField.setText("");
                 renewLicenseField.setText("");
                 display.setText(DB.searchPermitTable(plate));
                 announcerDisplay.setText("Permit Adding Successful!");
+                permitID++;
             } catch (SQLException ex) {
                 System.out.print("Permit Adding Failed!");
                 announcerDisplay.setText("Permit Adding Failed!");

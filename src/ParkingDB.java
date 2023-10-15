@@ -275,7 +275,7 @@ public class ParkingDB {
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
 
-        System.out.println("---------- VEHICLE DB TABLE ----------");
+        System.out.println("---------- PERMIT DB TABLE ----------");
         while(rs.next()) {
             String Lot = "Lot Permitted: " + rs.getString("lotName") + " | License Plate: " + rs.getString("licensePlate") +
                     " | ID: " + rs.getString("idNumber") + " | Permit ID: " + rs.getInt("permitID") + " | Duration: " + rs.getInt("duration")
