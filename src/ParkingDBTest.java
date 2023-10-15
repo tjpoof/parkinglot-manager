@@ -5,8 +5,10 @@ import static junit.framework.TestCase.*;
 
 public class ParkingDBTest {
 
-    ParkingDB willOfD = new ParkingDB();
-
+    public static ParkingDB willOfD = new ParkingDB();
+@BeforeClass
+    public static void start(){
+    willOfD.run();}
     //------------------------------------------------------------------------------------//
 
     //Lot Code Tests
@@ -18,7 +20,7 @@ public class ParkingDBTest {
 
     @Test
     public void testCreateLotTable(){
-        willOfD.run();
+
         try {
             willOfD.createLotTable();
         }
@@ -29,7 +31,7 @@ public class ParkingDBTest {
 
     @Test
     public void testGetTotalLotEntries(){ //Tests createLotTable() and getTotalLotEntries()
-        willOfD.run();
+
         try {
             willOfD.createLotTable();
         }
@@ -47,7 +49,7 @@ public class ParkingDBTest {
 
     @Test
     public void testDisplayLotTable(){
-        willOfD.run();
+
         try{
             willOfD.createLotTable();
         }
@@ -65,7 +67,7 @@ public class ParkingDBTest {
 
     @Test
     public void testInsertLot() {
-        willOfD.run();
+
         try{
             willOfD.createLotTable();
         }
@@ -89,7 +91,7 @@ public class ParkingDBTest {
 
     @Test
     public void testDeleteLot(){
-        willOfD.run();
+
         try{
             willOfD.createLotTable();
         }
@@ -112,7 +114,7 @@ public class ParkingDBTest {
 
     @Test
     public void testSearchLotTable(){
-        willOfD.run();
+
         try{
             willOfD.createLotTable();
         }
@@ -152,7 +154,7 @@ public class ParkingDBTest {
 
     @Test
     public void testCreatePersonTable(){
-        willOfD.run();
+
         try {
             willOfD.createPersonTable();
         }
@@ -163,7 +165,7 @@ public class ParkingDBTest {
 
     @Test
     public void testGetAllPersonsEntries(){
-        willOfD.run();
+       // willOfD.run();
         try {
             willOfD.createPersonTable();
             willOfD.deletePersonEntry("0");
@@ -181,7 +183,7 @@ public class ParkingDBTest {
     @Test
 
     public void testDisplayPersonTable(){
-        willOfD.run();
+
         try {
             willOfD.createPersonTable();
         }
@@ -198,7 +200,7 @@ public class ParkingDBTest {
 
     @Test
     public void testInsertPerson(){
-        willOfD.run();
+
         try {
             willOfD.createPersonTable();
         }
@@ -222,7 +224,7 @@ public class ParkingDBTest {
 
     @Test
     public void testDeletePersonEntry(){
-        willOfD.run();
+
         try {
             willOfD.createPersonTable();
         }
@@ -255,7 +257,7 @@ public class ParkingDBTest {
 
     @Test
     public void testCreateVehicleTable(){
-        willOfD.run();
+
         try {
             willOfD.createVehicleTable();
         }
@@ -266,7 +268,7 @@ public class ParkingDBTest {
 
     @Test
     public void testDisplayVehicleTable(){
-        willOfD.run();
+
         try {
             willOfD.createVehicleTable();
         }
@@ -283,7 +285,7 @@ public class ParkingDBTest {
 
     @Test
     public void testInsertVehicle() {
-        willOfD.run();
+
         try {
             willOfD.createVehicleTable();
         }
@@ -301,7 +303,7 @@ public class ParkingDBTest {
 
     @Test
     public void testSearchVehicleTable() {
-        willOfD.run();
+
         try {
             willOfD.createVehicleTable();
         }
@@ -329,7 +331,7 @@ public class ParkingDBTest {
 
     @Test
     public void testDeleteVehicle(){
-        willOfD.run();
+
         try {
             willOfD.createVehicleTable();
         }
@@ -367,7 +369,7 @@ public class ParkingDBTest {
     /*
     @Test
     public void testCreateCarOwnerTable(){
-        willOfD.run();
+
         try {
             willOfD.createCarOwnerTable();
         }
@@ -379,7 +381,7 @@ public class ParkingDBTest {
 /*
     @Test
     public void insertOwnerInfo(){
-        willOfD.run();
+
         try {
             willOfD.createCarOwnerTable();
         }
@@ -402,7 +404,7 @@ public class ParkingDBTest {
 
     @Test
     public void testCreatePermitTable(){
-        willOfD.run();
+
         try {
             willOfD.createPermitTable();
         }
