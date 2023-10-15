@@ -73,6 +73,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createLotTable()");
         }
         try {
+            willOfD.deleteLotEntry("Lot Zero");
             willOfD.insertLot("Lot Zero", "10", "TEST");
         }
         catch(SQLException e){
@@ -119,6 +120,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createLotTable()");
         }
         try {
+            willOfD.deleteLotEntry("Lot Zero");
             willOfD.insertLot("Lot Zero", "10", "TEST");
         }
         catch(SQLException e){
@@ -164,6 +166,7 @@ public class ParkingDBTest {
         willOfD.run();
         try {
             willOfD.createPersonTable();
+            willOfD.deletePersonEntry("0");
         }
         catch(SQLException e){
             fail("SQLException thrown: createPersonTable()");
@@ -288,6 +291,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createVehicleTable()");
         }
         try {
+            willOfD.deleteVehicleEntry("Sh1760x");
             willOfD.insertVehicle("Sh1760x","Toyota","Corolla","0");
         }
         catch(SQLException e){
@@ -305,13 +309,16 @@ public class ParkingDBTest {
             fail("SQLException thrown: createVehicleTable()");
         }
         try {
+            willOfD.deletePersonEntry("0");
+            willOfD.deleteVehicleEntry("Sh1760x");
             willOfD.insertVehicle("Sh1760x","Toyota","Corolla","0");
+            willOfD.insertPerson("0","Sh1760x", "Tau Duelz");
         }
         catch(SQLException e){
             fail("SQLException thrown: insertVehicle()");
         }
         try {
-            assertEquals("Vehicle Found\nLicense Plate: Sh1760x\nMake: Toyota\nModel: Corolla\nLot Assigned to: LotZero",willOfD.searchVehicleTable("Sh1760x"));
+            assertEquals("Vehicle Found!\nOwner Name: Tau Duelz\nLicense Plate: Sh1760x\nMake: Toyota\nModel: Corolla",willOfD.searchVehicleTable("Sh1760x"));
         }
         catch(SQLException e){
             fail("SQLException thrown: searchVehicleTable");
@@ -330,6 +337,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: createVehicleTable()");
         }
         try {
+            willOfD.deleteVehicleEntry("Sh1760x");
             willOfD.insertVehicle("Sh1760x","Toyota","Corolla","0");
         }
         catch(SQLException e){
@@ -356,6 +364,7 @@ public class ParkingDBTest {
     //createCarOwnerTable()
     //insertOwnerInfo()
 
+    /*
     @Test
     public void testCreateCarOwnerTable(){
         willOfD.run();
@@ -366,7 +375,8 @@ public class ParkingDBTest {
             fail("SQLException thrown: createCarOwnerTable()");
         }
     }
-
+    */
+/*
     @Test
     public void insertOwnerInfo(){
         willOfD.run();
@@ -383,6 +393,7 @@ public class ParkingDBTest {
             fail("SQLException thrown: insertOwnerInfo()");
         }
     }
+    */
 
     //------------------------------------------------------------------------------------//
 

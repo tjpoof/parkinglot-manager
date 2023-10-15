@@ -25,6 +25,16 @@ public class ParkingDB {
         }
     } //TauDuelz: does not need to be tested
 
+    public void delete() throws SQLException{
+        try {
+            String query = "DROP TABLE IF EXISTS ParkingLots, Persons, VehicleInfo, Permits;";
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate(query);
+        } catch (SQLException e) {
+            System.out.println("Delete failed");
+        }
+    }
+
     /**
      *
      * LOT CODE
@@ -209,7 +219,7 @@ public class ParkingDB {
 
         while(rs.next()) {
             plateRet = "Vehicle Found!\nOwner Name: " + ownerName + "\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
-                    + "\nModel: " + rs.getString("model") + "\nLot Assigned to: " + rs.getString("lotPermitted");
+                    + "\nModel: " + rs.getString("model");
         }
 
         return plateRet;
