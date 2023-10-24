@@ -7,112 +7,213 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableCellRenderer;
+import java.awt.event.MouseAdapter;
+
+public class AddVehicleTab extends JPanel  {
+
+    private final JLabel createLPersonLabel;
+    private final JTextField personNameField;
+    private final JButton saveButton;
 
 
-public class AddVehicleTab extends JPanel {
-    private final JLabel addVehicleTitleLabel;
-    private final JLabel  addPlateNumLabel;
-    private final JTextField licensePlateNumberTextField;
-    private final JTextField makeTextField;
-    private final JTextField modelTextField;
-    private final JLabel makeLabel;
-    private final JLabel modelLabel;
-    private final JButton addButton;
-    private final JLabel addIDLabel;
-    private final JTextField IDTextField;
-    JTextPane display;
-    JScrollPane jsp;
-    private final ParkingDB DB;
-
-    String  make, model;
+   JScrollPane jsp;
+   ResultSet rs;
+    JTable table;
+    private static ParkingDB DB;
+    JButton button = new JButton();
+    int modifycol = 3; // modify column index
+    int deleteCol =1;
+    String idNumber;
+    static String personId;
 
 
-    public AddVehicleTab(ParkingDB DB){
+    public AddVehicleTab(ParkingDB DB)  {
         this.DB = DB;
         setLayout(null);
 
-        addVehicleTitleLabel = new JLabel("Add a New Vehicle here");
-        addVehicleTitleLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        addVehicleTitleLabel.setBounds(10, 11, 304, 34);
+        createLPersonLabel = new JLabel("Add Person Here");
+        createLPersonLabel.setBounds(700, 20, 300, 100);
 
-        addPlateNumLabel = new JLabel("Enter license plate number"); // keep as string because plate numbers are
-        addPlateNumLabel.setBounds(10, 56, 168, 14);
+        personNameField = new JTextField();
+        personNameField.setBounds(700, 83, 180, 25);
 
-        licensePlateNumberTextField = new JTextField();
-        licensePlateNumberTextField.setBounds(10, 81, 136, 25);
-        licensePlateNumberTextField.setColumns(10);
+        createTable();
 
-        addIDLabel = new JLabel("Enter ID Number:");
-        addIDLabel.setBounds(187, 56, 168, 14);
+        saveButton = new JButton("Add Person");
+        saveButton.addActionListener(new saveButton());
+        saveButton.setBounds(700, 167, 180, 25);
 
-        IDTextField = new JTextField();
-        IDTextField.setBounds(187, 81, 136, 25);
-        IDTextField.setColumns(10);
-
-
-        makeTextField = new JTextField();
-        makeTextField.setBounds(10, 137, 136, 25);
-        makeTextField.setColumns(10);
-
-        makeLabel = new JLabel("Make");
-        makeLabel.setBounds(10, 112, 136, 14);
-
-        modelLabel = new JLabel("Model");
-        modelLabel.setBounds(187, 112, 98, 14);
-
-        modelTextField = new JTextField();
-        modelTextField.setBounds(187, 137, 136, 25);
-        modelTextField.setColumns(10);
-
-        addButton = new JButton("Add");
-        addButton.addActionListener(new AddButtonListener()); // button adds car to data base
-        addButton.setBounds(110, 379, 89, 23);
-
-        display = new JTextPane();
-        jsp = new JScrollPane(display);
-        jsp.setBounds(450, 59, 229, 30);
-        display.setEditable(false);
-
-
-        this.add(addVehicleTitleLabel);
-        this.add(addPlateNumLabel);
-        this.add(licensePlateNumberTextField);
-        this.add(addButton);
-        this.add(makeLabel);
-        this.add(makeTextField);
-        this.add(modelLabel);
-        this.add(modelTextField);
-        this.add(addIDLabel);
-        this.add(IDTextField);
-        this.add(jsp);
+        //this.add(jsp);
+        this.add(createLPersonLabel);
+        //this.add(addLicenseLabel);
+        this.add(personNameField);
+        //this.add(licenseField);
+        this.add(saveButton);
 
         setVisible(true);
+
+
     }//end window
+private void createTable(){
+    Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
+    // array to hold column names
+    Object columnNames[] = {"Name", "delete Person", "Permit Number","Modify Vehicles"};
 
-    private class AddButtonListener implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            String licensePlateNumber = (String) licensePlateNumberTextField.getText();
-            String model = (String) modelTextField.getText();
-            String make = (String) makeTextField.getText();
-            String idNumber = (String) IDTextField.getText();
+    // create a table model and table based on it
+    DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
 
-            try {
-                DB.insertVehicle(licensePlateNumber,make, model, idNumber);
-                display.setText("Vehicle Added to Database");
-                licensePlateNumberTextField.setText("");
-                modelTextField.setText("");
-                makeTextField.setText("");
-                IDTextField.setText("");
-            } catch (SQLException ex) {
-                display.setText("Vehicle NOT Added to Database (Error)");
+    mTableModel.removeRow(0);
+
+    Object[] rows;
+    try {
+        rs = DB.getPeople();
+
+        while (rs.next()) {
+            // add the values to the temporary row
+            String toss = rs.getString("licensePlate"); //throw away not used in this table
+            rows = new Object[]{rs.getString("name"), /*rs.getString("licensePlate"),*/"Delete" , rs.getString("idNumber" ), "Vehicles"};
+            // add the temp row to the table
+            mTableModel.addRow(rows);
+        }
+    }
+    catch (SQLException ex) {System.out.print("Person Adding Failed!");}
+
+    table = new JTable(mTableModel);
+    table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
+    jsp = new JScrollPane(table);
+    jsp.setBounds(10, 60, 650, 300);
+    int A = this.getWidth();
+    int B = this.getHeight();
+    table.setSize(A, B);
+
+    table.getColumnModel().getColumn(0).setPreferredWidth(130);
+    table.getColumnModel().getColumn(1).setPreferredWidth(130);
+    table.getColumnModel().getColumn(2).setPreferredWidth(130);
+    table.getColumnModel().getColumn(modifycol).setPreferredWidth(130);
+    this.add(jsp);
+    table.addMouseListener(new MouseAdapter() {
+        public void mouseClicked(MouseEvent me) {
+            int row = table.rowAtPoint(me.getPoint());
+            int col = table.columnAtPoint(me.getPoint());
+            if (row >= 0 && col >= 0) {
+                System.out.println(row + "  " + col);
+            }
+            if (col == modifycol) {
+
+                personId = table.getModel().getValueAt(row, 2).toString() ;
+                //System.out.println(personId );
+                popup.modPopUp(personId);
+            }
+            if (col == deleteCol) {
+
+                int remove=0;
+                try {
+                    remove = Integer.parseInt(table.getModel().getValueAt(row, 2).toString());
+                }catch ( NumberFormatException e){
+                    System.out.println("Parse Error");}
+                try {
+                    DB.deletePersonByID(remove);
+                    createTable();
+                } catch (SQLException e) {
+                    System.out.println("Person not deleted");
+                }
             }
         }
+    });
+}
 
-    }// end add car button
+    class ButtonRenderer extends JButton implements TableCellRenderer {
+
+        public ButtonRenderer() {
+
+            setOpaque(true);
+
+        }
+
+        public Component getTableCellRendererComponent(JTable table, Object value,
+
+                                                       boolean isSelected, boolean hasFocus, int row, int column) {
+
+            setText((value == null) ? "" : value.toString());
+
+            return this;
+
+        }
+
+    }
+
+    class ButtonEditor extends DefaultCellEditor {
+
+        private String label;
+
+        public ButtonEditor(JCheckBox checkBox) {
+
+            super(checkBox);
+
+        }
+        public Component getTableCellEditorComponent(JTable table, Object value,
+
+                                                     boolean isSelected, int row, int column) {
+
+            label = (value == null) ? "" : value.toString();
+
+            button.setText(label);
+
+            return button;
+
+        }
+
+        public Object getCellEditorValue() {
+
+            return new String(label);
+
+        }
+
+    }
+    public static class popup{
+        public static void modPopUp(String permitNum){
+
+            // create a dialog Box
+            JDialog d = new JDialog();
+
+            d.add(new RemoveVehicle(DB, permitNum));
+            // setsize of dialog
+            d.setSize(800, 600);
+            d.setLocation(200, 200);
+            // set visibility of dialog
+            d.setVisible(true);
+
+    }
+}
+
+    private class saveButton implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            try {
+                String name = personNameField.getText();
+                System.out.println("got ");
+                //String lisence = licenseField.getText();
+                int idNumberint = DB.getIdNumber();
+                System.out.println("got int");
+                idNumber = Integer.toString(idNumberint);
+                DB.insertPerson(idNumber, null, name);
+                System.out.println("Person Adding Successful!");
+                personNameField.setText("");
+                createTable(); // update table
+            } catch (SQLException ex) {
+                System.out.print("Person Adding Failed!");
+
+            }
+        }
+    }
 
 
+}
+//end class
 
-
-
-}//end class

@@ -23,6 +23,9 @@ public class ParkingDB {
             System.out.println("Vehicle Table Created");
             createPermitTable();
             System.out.println("Permit Table Created");
+            if (checkId() < 1000){
+            createIdNumberTable();}
+            System.out.println("increment IdNumber Table Created");
 
         } catch (SQLException e) {
             System.out.println("Error: ParkingDB run() failed!");
@@ -110,6 +113,20 @@ public class ParkingDB {
         return Lot;
     }
 
+    public ResultSet getLotNames() throws SQLException {
+        String selectSQL = "SELECT lotName from ParkingLots";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        return rs;
+    }
+
+    public ResultSet getPeople() throws SQLException {
+        String selectSQL = "SELECT * from Persons";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        return rs;
+    }
+
     /**
      *
      * PERSONTABLE CODE
@@ -175,6 +192,12 @@ public class ParkingDB {
         }
     }
 
+    public void deletePersonByID(int permitNum) throws SQLException{
+        String delEntry = "" + "DELETE FROM Persons WHERE idNumber = '" + permitNum + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
+    }
+
 
     /**
      *
@@ -227,6 +250,14 @@ public class ParkingDB {
         }
 
         return plateRet;
+    }
+
+    public ResultSet searchVehicleTableById(String idNum) throws SQLException {
+        String selectSQL = "SELECT * FROM VehicleInfo WHERE idNumber = '" + idNum + "';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        return rs;
+
     }
 
     public void deleteVehicleEntry(String licensePlate) throws SQLException{
@@ -337,6 +368,58 @@ public class ParkingDB {
 
 
 
+    /**
+     *
+     * idNumber counter CODE
+     *
+     */
+    public void createIdNumberTable() throws SQLException {
+        String createTable = "" + "CREATE TABLE IF NOT EXISTS idCounter " +
+                "( nextPermitID INTEGER(10), idNumber INTEGER(5));";
+        Statement stat = conn.createStatement();
+        stat.execute(createTable);
+        stat.close();
+
+        PreparedStatement ps =  conn.prepareStatement("insert into idCounter values(?, ?);");
+
+            ps.setInt(1, 1000); // id should be an int
+            ps.setInt(2, 1);
+        ps.executeUpdate();
+
+    }
+    public int getIdNumber() throws SQLException {
+        String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
+        Statement stat = conn.createStatement();
+        ResultSet rs = stat.executeQuery(query);
+        int permit=1;
+        while (rs.next()) {
+            permit = rs.getInt("nextPermitID");
+        }
+        String query2 = "" + "UPDATE idCounter SET nextPermitID = nextPermitID +1 WHERE idNumber =1;";
+        Statement stat2 = conn.createStatement();
+        stat2.execute(query2);
+        stat2.close();
+        return permit;
+    }
+
+    public int checkId() throws SQLException{
+
+       try {
+
+           String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
+           Statement stat = conn.createStatement();
+           ResultSet rs = stat.executeQuery(query);
+           int permit = 1;
+           while (rs.next()) {
+               permit = rs.getInt("nextPermitID");
+           }
+           return permit;
+       }
+       catch (SQLException ex){
+           return -1;
+        }
+
+    }
 
 
 }
