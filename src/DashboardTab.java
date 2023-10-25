@@ -17,10 +17,10 @@ public class DashboardTab extends JPanel{
         setLayout(null);
 
         homePanelTitleLabel = new JLabel(
-                "Welcome to the premium vechicle manegment software. \r\nServing valued customers since 1993"); // ***home page***
+                "Welcome to the premium vehicle management software. Serving valued customers since 1993"); // ***home page***
 
         homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-        homePanelTitleLabel.setBounds(10, 11, 627, 42);
+        homePanelTitleLabel.setBounds(10, 11, 750, 42);
 
         this.add(homePanelTitleLabel);
 

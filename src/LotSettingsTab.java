@@ -6,6 +6,7 @@ package src;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import javax.swing.*;
@@ -25,6 +26,10 @@ public class LotSettingsTab extends JPanel{
     private JTextPane display;
     private JScrollPane jsp;
     private ParkingDB DB;
+    private DefaultComboBoxModel list;
+    JComboBox lotsSelector;
+    String lotSelection;
+    String lotNames;
 
 
     public LotSettingsTab(ParkingDB DB) throws SQLException {
@@ -49,8 +54,6 @@ public class LotSettingsTab extends JPanel{
         deleteLotLabel = new JLabel("Delete Lot Here");
         deleteLotLabel.setBounds(10, 220, 300, 100);
 
-        deleteLotNameField = new JTextField();
-        deleteLotNameField.setBounds(10, 283, 180, 25);
 
         createLotStatus = new JLabel("Set Lot Status Here");
         createLotStatus.setBounds(10, 94, 300, 100);
@@ -73,6 +76,15 @@ public class LotSettingsTab extends JPanel{
         display.setText(DB.getTotalLotEntries());
         display.setEditable(false);
 
+         list = new DefaultComboBoxModel();
+
+         updateComboBox();// set up the list for the first time
+
+        lotsSelector = new JComboBox(list);
+        lotsSelector.setBounds(10, 283, 180, 25);
+        lotsSelector.addActionListener(new lotsSelectorListener());
+
+
         this.add(settingsTitleLabel);
         this.add(createLotLabel);
         this.add(lotSizeField);
@@ -81,10 +93,10 @@ public class LotSettingsTab extends JPanel{
         this.add(saveButton);
         this.add(deleteButton);
         this.add(deleteLotLabel);
-        this.add(deleteLotNameField);
         this.add(lotStatusField);
         this.add(createLotStatus);
         this.add(jsp);
+        this.add(lotsSelector);
 
         setVisible(true);
     }
@@ -101,18 +113,23 @@ public class LotSettingsTab extends JPanel{
                 DB.insertLot(name, capacity, status);
                 System.out.println("Lot Creation Successful!");
                 display.setText(DB.getTotalLotEntries());
+                updateComboBox();//update list after adding a new lot
             } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(null, name + " already exists or input information is incorrect!");
                 System.out.print("Lot Creation Failed!");
             }
+            lotNameField.setText("");//empty the boxes
+            lotSizeField.setText("");
+            lotStatusField.setText("");
         }
     }
 
     private class deleteButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             try {
-                String name = deleteLotNameField.getText();
+                String name = (String) lotsSelector.getSelectedItem();
                 DB.deleteLotEntry(name);
+                updateComboBox();//update list after deleting a lot
                 System.out.println("Lot Deletion Successful!");
                 display.setText(DB.getTotalLotEntries());
             } catch (SQLException ex) {
@@ -120,4 +137,32 @@ public class LotSettingsTab extends JPanel{
             }
         }
     }
+
+    private class lotsSelectorListener implements ActionListener {
+        public void actionPerformed(ActionEvent e)
+        {
+            lotSelection = (String) lotsSelector.getSelectedItem();
+        }
+    }
+
+private void updateComboBox() {
+
+    //update list after adding a new lot
+    ResultSet rs = null;
+            try {
+        list.removeAllElements();
+
+        rs = DB.getLotNames();
+                list.addElement(" ");
+        while(rs.next()) {
+            lotNames = rs.getString("lotName");
+            list.addElement(lotNames);
+        }
+
+    } catch (SQLException ex) {
+        System.out.print("Lot name combo box Failed!");
+    }
+
+}//end update
+
 }
