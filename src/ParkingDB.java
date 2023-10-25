@@ -24,7 +24,7 @@ public class ParkingDB {
             createPermitTable();
             System.out.println("Permit Table Created");
             if (checkId() < 1000){
-            createIdNumberTable();}
+            createIdNumberTable();} //holds next id num
             System.out.println("increment IdNumber Table Created");
 
         } catch (SQLException e) {
@@ -192,11 +192,6 @@ public class ParkingDB {
         }
     }
 
-    public void deletePersonByID(int permitNum) throws SQLException{
-        String delEntry = "" + "DELETE FROM Persons WHERE idNumber = '" + permitNum + "';";
-        Statement stmt = conn.createStatement();
-        stmt.execute(delEntry);
-    }
 
 
     /**
@@ -266,6 +261,12 @@ public class ParkingDB {
         stmt.execute(delEntry);
     }
 
+    public void deleteAllVehiclesForPerson(String idNum) throws SQLException{//deletes all cars registered to a person when person is deleted from system
+        String delEntry = "" + "DELETE FROM VehicleInfo WHERE idNumber = '" + idNum + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(delEntry);
+    }
+
     /**
      *
      * CAR - OWNER RELATIONSHIP TABLE
@@ -276,6 +277,8 @@ public class ParkingDB {
     // I don't think I can test these for output at this stage, not without a displayPanel/accessor method
     // I can, however, test for exceptions
 
+
+    //im not sure if these will be needed anymore since vehicles are added directly to a person *mattie
     public void createCarOwnerTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS CarOwner " +
                 "( idNumber VARCHAR(10), name VARCHAR(20), licensePlate(7));";
@@ -372,6 +375,7 @@ public class ParkingDB {
      *
      * idNumber counter CODE
      *
+     * Starts table and sets default start to 1000 then never runs again
      */
     public void createIdNumberTable() throws SQLException {
         String createTable = "" + "CREATE TABLE IF NOT EXISTS idCounter " +
@@ -387,6 +391,7 @@ public class ParkingDB {
         ps.executeUpdate();
 
     }
+    // gets the next permit number then increments the number so it never duplicates
     public int getIdNumber() throws SQLException {
         String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
         Statement stat = conn.createStatement();

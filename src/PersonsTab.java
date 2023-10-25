@@ -9,7 +9,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
 
+//this file is not currently used
+
 public class PersonsTab extends JPanel{
+    /*
     private final JLabel addIDLabel;
     private final JLabel createLPersonLabel;
     private final JLabel addLicenseLabel;
@@ -28,6 +31,7 @@ public class PersonsTab extends JPanel{
 
 
     public PersonsTab(ParkingDB DB) throws SQLException {
+
         this.DB = DB;
         this.setLayout(null);
 
@@ -125,5 +129,6 @@ public class PersonsTab extends JPanel{
                 System.out.print("Person Deletion Failed!");
             }
         }
-    }
+    }*/
 }
+
