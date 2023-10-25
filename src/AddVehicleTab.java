@@ -84,7 +84,6 @@ private void createTable(){
         }
     }
     catch (SQLException ex) {System.out.print("Person Adding Failed!");}
-
     table = new JTable(mTableModel);
     table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
     jsp = new JScrollPane(table);
@@ -110,6 +109,8 @@ private void createTable(){
                 personId = table.getModel().getValueAt(row, 2).toString() ;
                 //System.out.println(personId );
                 popup.modPopUp(personId);
+                updateTable();
+                createTable();
             }
             if (col == deleteCol) {
 
@@ -120,6 +121,7 @@ private void createTable(){
                     System.out.println("Parse Error");}
                 try {
                     DB.deletePersonByID(remove);
+                    updateTable();
                     createTable();
                 } catch (SQLException e) {
                     System.out.println("Person not deleted");
@@ -127,6 +129,15 @@ private void createTable(){
             }
         }
     });
+}
+
+private void updateTable() {
+    this.removeAll();
+    this.add(createLPersonLabel);
+    this.add(personNameField);
+    this.add(saveButton);
+    jsp = new JScrollPane(table);
+    this.add(jsp);
 }
 
     class ButtonRenderer extends JButton implements TableCellRenderer {
@@ -205,6 +216,7 @@ private void createTable(){
                 DB.insertPerson(idNumber, null, name);
                 System.out.println("Person Adding Successful!");
                 personNameField.setText("");
+                updateTable();
                 createTable(); // update table
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
