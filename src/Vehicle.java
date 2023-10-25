@@ -1,6 +1,6 @@
 /**
  * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
- * @description Provides functionality to search for and remove a vehicle.
+ * @description Provides functionality to Add and remove a vehicles.
  */
 package src;
 
@@ -30,7 +30,6 @@ public class Vehicle extends JPanel {
 
     ResultSet rs;
     JTable table;
-    //String  make, model;
     int deleteCol =3;
     String idNumber;
 
@@ -41,10 +40,6 @@ public class Vehicle extends JPanel {
         setLayout(null);
 
         idNumber = idNumberIn;
-
-
-
-
 
         removeVehicleTitleLabel = new JLabel("Modify Vehicle's here");
         removeVehicleTitleLabel.setFont(new Font("Arial", Font.BOLD, 18));
@@ -73,9 +68,6 @@ public class Vehicle extends JPanel {
 
         createTable();
 
-
-        //jsp = new JScrollPane();
-        //jsp.setBounds(10, 100, 220, 300);
         addButton = new JButton("Add Vehicle");
         addButton.addActionListener(new addButton());
         addButton.setBounds(250, 500, 180, 25);
@@ -105,11 +97,11 @@ public class Vehicle extends JPanel {
         Object[] rows;
         try {
             rs = DB.searchVehicleTableById(idNumber);
-//( lotPermitted VARCHAR(20) , licensePlate VARCHAR(7) UNIQUE, make VARCHAR(20), model VARCHAR(20), idNumber VARCHAR(10))
+
             while (rs.next()) {
                 // add the values to the temporary row
-                String toss = rs.getString("idNumber");
-                String toss2 = rs.getString("lotPermitted");
+                String toss = rs.getString("idNumber"); // not used in this table
+                String toss2 = rs.getString("lotPermitted"); // not used in this table
                 rows = new Object[]{rs.getString("make"), rs.getString("model"), rs.getString("licensePlate" ), "Delete"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
@@ -139,7 +131,6 @@ public class Vehicle extends JPanel {
                 }
 
                 if (col == deleteCol) {
-                    // change text of button after click
 
                   String remove =  table.getModel().getValueAt(row, 2).toString() ;
                   if (remove == null){remove ="";

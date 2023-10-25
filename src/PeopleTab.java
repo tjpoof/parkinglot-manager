@@ -79,7 +79,7 @@ private void createTable(){
             mTableModel.addRow(rows);
         }
     }
-    catch (SQLException ex) {System.out.print("Person Adding Failed!");}
+    catch (SQLException ex) {System.out.print("table making Failed!");}
     table = new JTable(mTableModel);
     table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
     jsp = new JScrollPane(table);
@@ -161,7 +161,7 @@ private void updateTable() {
                 int idNumberint = DB.getIdNumber();
                 idNumber = Integer.toString(idNumberint);
                 DB.insertPerson(idNumber, null, name);
-                System.out.println("Person Adding Successful!");
+                //System.out.println("Person Adding Successful!"); //debug test
                 personNameField.setText("");
                 updateTable();
                 createTable(); // update table
