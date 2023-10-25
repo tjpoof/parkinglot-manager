@@ -25,12 +25,12 @@ public class PersonsTab extends JPanel{
     private final JButton deleteButton;
     private final JTextPane display;
     private final JScrollPane jsp;
-    private final ParkingDB DB;
+    private final PermitDB DB;
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
 
 
-    public PersonsTab(ParkingDB DB) throws SQLException {
+    public PersonsTab(PermitDB DB) throws SQLException {
 
         this.DB = DB;
         this.setLayout(null);

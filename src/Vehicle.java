@@ -18,7 +18,7 @@ public class Vehicle extends JPanel {
 
 
     private final JLabel removeVehicleTitleLabel;
-    private static ParkingDB DB;
+    private static VehicleDB DB;
     private static JScrollPane jsp;
     private final JButton addButton;
     private final JLabel  addPlateNumLabel;
@@ -35,8 +35,8 @@ public class Vehicle extends JPanel {
 
 
 
-    public Vehicle(ParkingDB DB, String idNumberIn){
-        this.DB = DB;
+    public Vehicle(VehicleDB vehicleDB, String idNumberIn){
+        this.DB = vehicleDB;
         setLayout(null);
 
         idNumber = idNumberIn;

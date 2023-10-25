@@ -11,8 +11,10 @@ import java.sql.SQLException;
 public class ParkingDriver {
     public static void main(String[] args) throws SQLException {
 
-        ParkingDB DB = new ParkingDB();
-        DB.run();
+        PersonDB PersonDB = new PersonDB();
+        PermitDB PermitDB = new PermitDB(PersonDB);
+        LotDB LotDB = new LotDB();
+        VehicleDB VehicleDB = new VehicleDB();
 
         JFrame frame = new JFrame("Parking Management Software"); // Set the title here
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -27,12 +29,12 @@ public class ParkingDriver {
 
         JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
         tabbedPane.setBounds(10, 50, 935, 478);
-        JPanel tab1 = new DashboardTab(DB);
-        JPanel tab2 = new PermitManagement(DB);
-        JPanel tab3 = new PeopleTab(DB);
-        JPanel tab5 = new LotStatistics(DB);
-        JPanel tab6 = new LotSettingsTab(DB);
-        JPanel tab8 = new DebugTab(DB);
+        JPanel tab1 = new DashboardTab(PermitDB);
+        JPanel tab2 = new PermitManagement(PermitDB, PersonDB, VehicleDB);
+        JPanel tab3 = new PeopleTab(PermitDB, PersonDB, VehicleDB);
+        JPanel tab5 = new LotStatistics(LotDB);
+        JPanel tab6 = new LotSettingsTab(LotDB);
+        //JPanel tab8 = new DebugTab(PermitDB);
 
 
         tabbedPane.addTab("Dashboard", tab1);
@@ -40,7 +42,7 @@ public class ParkingDriver {
         tabbedPane.addTab("People", tab3);
         tabbedPane.addTab("Lot Statistics", tab5);
         tabbedPane.addTab("Lot Settings", tab6);
-        tabbedPane.addTab("Debug", tab8);
+        //tabbedPane.addTab("Debug", tab8);
 
 
         JPanel mainPanel = new JPanel(null);

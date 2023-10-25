@@ -9,7 +9,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
 import java.util.Calendar;
-import java.util.Random;
 
 public class PermitManagement extends JPanel {
     private final JLabel addLicenseLabel;
@@ -36,13 +35,18 @@ public class PermitManagement extends JPanel {
     private final JButton searchVehicleButton;
     private final JTextPane display;
     private final JScrollPane jsp;
-    private final ParkingDB DB;
+    private final PermitDB permitDB;
+    private final VehicleDB vehicleDB;
+    private final PersonDB personDB;
+
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
     private int permitID = 4000;
 
-    public PermitManagement(ParkingDB DB) throws SQLException {
-        this.DB = DB;
+    public PermitManagement(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB) throws SQLException {
+        this.permitDB = permitDB;
+        this.vehicleDB = vehicleDB;
+        this.personDB = personDB;
         this.setLayout(null);
 
         addLicenseLabel = new JLabel("Add License Plate Number");
@@ -144,11 +148,11 @@ public class PermitManagement extends JPanel {
 
             try {
                 System.out.println(lotName + ' ' + plate + ' ' + idNumber + ' ' + permitID + ' ' + permitDuration + ' ' + date);
-                DB.insertPermitTable(lotName, plate, idNumber, permitID, permitDuration, date);
+                permitDB.insertPermitTable(lotName, plate, idNumber, permitID, permitDuration, date);
                 System.out.println("Permit Adding Successful!");
                 addLicenseField.setText("");
                 renewLicenseField.setText("");
-                display.setText(DB.searchPermitTable(plate));
+                display.setText(permitDB.searchPermitTable(plate));
                 announcerDisplay.setText("Permit Adding Successful!");
                 permitID++;
             } catch (SQLException ex) {
@@ -162,10 +166,10 @@ public class PermitManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = renewLicenseField.getText();
-                DB.renewPermit(plate);
+                permitDB.renewPermit(plate);
                 System.out.println("Permit Renewal Successful!");
                 renewLicenseField.setText("");
-                display.setText(DB.searchPermitTable(plate));
+                display.setText(permitDB.searchPermitTable(plate));
                 announcerDisplay.setText("Permit Renewal Successful!");
 
 
@@ -182,7 +186,7 @@ public class PermitManagement extends JPanel {
                 String plate = deleteLicenseField.getText();
                 int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove permit for plate " + plate + "?");
                 if (result == JOptionPane.YES_NO_OPTION) {
-                    DB.removePermitFromTable(plate);
+                    permitDB.removePermitFromTable(plate);
                     System.out.println("Permit Deletion Successful!");
                     display.setText("Permit Deleted!");
                     deleteLicenseField.setText("");
@@ -197,7 +201,7 @@ public class PermitManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = searchVehicleField.getText();
-                String vehicleInfo = DB.searchPermitTable(plate);
+                String vehicleInfo = permitDB.searchPermitTable(plate);
                 System.out.println(vehicleInfo);
                 display.setText(vehicleInfo);
                 searchVehicleField.setText("");

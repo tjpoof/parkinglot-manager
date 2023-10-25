@@ -2,7 +2,7 @@
  * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison/
  * @description Provides developers with a debugging tab!
  */
-package src;
+/*package src;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,10 +13,10 @@ import javax.swing.*;
 public class DebugTab extends JPanel{
     JLabel label1;
     JButton debugButton;
-    ParkingDB DB;
+    PermitDB DB;
 
 
-    public DebugTab(ParkingDB DB) {
+    public DebugTab(PermitDB DB) {
         this.DB = DB;
         this.setLayout(null);
 
@@ -36,7 +36,7 @@ public class DebugTab extends JPanel{
     private class debugLotButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             try {
-                DB.displayLotTable();
+                //DB.displayLotTable();
                 DB.displayVehicleTable();
                 DB.displayPersonTable();
                 DB.displayPermitTable();
@@ -46,3 +46,5 @@ public class DebugTab extends JPanel{
         }
     }
 }
+
+ */
