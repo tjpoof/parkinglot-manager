@@ -32,16 +32,14 @@ public class ParkingDriver {
         JPanel tab1 = new DashboardTab(PermitDB);
         JPanel tab2 = new PermitManagement(PermitDB, PersonDB, VehicleDB);
         JPanel tab3 = new PeopleTab(PermitDB, PersonDB, VehicleDB);
-        JPanel tab5 = new LotStatistics(LotDB);
-        JPanel tab6 = new LotSettingsTab(LotDB);
+        JPanel tab4 = new LotStatistics(LotDB);
         //JPanel tab8 = new DebugTab(PermitDB);
 
 
         tabbedPane.addTab("Dashboard", tab1);
         tabbedPane.addTab("Permit Management", tab2);
         tabbedPane.addTab("People", tab3);
-        tabbedPane.addTab("Lot Statistics", tab5);
-        tabbedPane.addTab("Lot Settings", tab6);
+        tabbedPane.addTab("Lots", tab4);
         //tabbedPane.addTab("Debug", tab8);
 
 
