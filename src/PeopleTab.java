@@ -23,15 +23,20 @@ public class PeopleTab extends JPanel  {
    JScrollPane jsp;
    ResultSet rs;
     JTable table;
-    private static ParkingDB DB;
+    private static PersonDB personDB;
+    private static PermitDB permitDB;
+    private static VehicleDB vehicleDB;
     int modifycol = 3; // modify column index
     int deleteCol =1; // delete column index
     String idNumber;
     static String personId;
 
 
-    public PeopleTab(ParkingDB DB)  {
-        this.DB = DB;
+    public PeopleTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB)  {
+        this.permitDB = permitDB;
+        this.personDB = personDB;
+        this.vehicleDB = vehicleDB;
+
         setLayout(null);
 
         createLPersonLabel = new JLabel("Add Person Here");
@@ -60,7 +65,7 @@ public class PeopleTab extends JPanel  {
 private void createTable(){
     Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
     // array to hold column names
-    Object columnNames[] = {"Name", "delete Person", "Permit Number","Modify Vehicles"};
+    Object columnNames[] = {"Name", "Delete Person", "Permit Number","Modify Vehicles"};
 
     // create a table model and table based on it
     DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
@@ -69,12 +74,12 @@ private void createTable(){
 
     Object[] rows;
     try {
-        rs = DB.getPeople();
+        rs = personDB.getPeople();
 
         while (rs.next()) {
             // add the values to the temporary row
-            String toss = rs.getString("licensePlate"); //throw away not used in this table
-            rows = new Object[]{rs.getString("name"), /*rs.getString("licensePlate"),*/"Delete" , rs.getString("idNumber" ), "Vehicles"};
+            //String toss = rs.getString("licensePlate"); //throw away not used in this table
+            rows = new Object[]{rs.getString("name"), "Delete" , rs.getString("idNumber" ), "Vehicles"};
             // add the temp row to the table
             mTableModel.addRow(rows);
         }
@@ -82,6 +87,7 @@ private void createTable(){
     catch (SQLException ex) {System.out.print("table making Failed!");}
     table = new JTable(mTableModel);
     table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
+
     jsp = new JScrollPane(table);
     jsp.setBounds(10, 60, 650, 300);
     int A = this.getWidth();
@@ -117,8 +123,8 @@ private void createTable(){
                 }catch ( NumberFormatException e){
                     System.out.println("Parse Error");}
                 try {
-                    DB.deleteAllVehiclesForPerson(remove);
-                    DB.deletePersonEntry(remove);
+                    vehicleDB.deleteAllVehiclesForPerson(remove);
+                    personDB.deletePersonEntry(remove);
                     updateTable();
                     createTable();
                 } catch (SQLException e) {
@@ -143,7 +149,7 @@ private void updateTable() {
             // create a dialog Box
             JDialog d = new JDialog();
 
-            d.add(new Vehicle(DB, permitNum));
+            d.add(new Vehicle(vehicleDB, permitNum));
             // setsize of dialog
             d.setSize(800, 600);
             d.setLocation(200, 200);
@@ -158,9 +164,9 @@ private void updateTable() {
             try {
                 String name = personNameField.getText();
                 System.out.println("got ");
-                int idNumberint = DB.getIdNumber();
+                int idNumberint = permitDB.getIdNumber();
                 idNumber = Integer.toString(idNumberint);
-                DB.insertPerson(idNumber, null, name);
+                personDB.insertPerson(idNumber, null, name);
                 //System.out.println("Person Adding Successful!"); //debug test
                 personNameField.setText("");
                 updateTable();

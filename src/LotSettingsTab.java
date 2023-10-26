@@ -25,15 +25,15 @@ public class LotSettingsTab extends JPanel{
     private JButton deleteButton;
     private JTextPane display;
     private JScrollPane jsp;
-    private ParkingDB DB;
+    private LotDB DB;
     private DefaultComboBoxModel list;
     JComboBox lotsSelector;
     String lotSelection;
     String lotNames;
 
 
-    public LotSettingsTab(ParkingDB DB) throws SQLException {
-        this.DB = DB;
+    public LotSettingsTab(LotDB LotDB) throws SQLException {
+        this.DB = LotDB;
         this.setLayout(null);
 
         settingsTitleLabel = new JLabel("Change parking lot size and permits here "); // settings page

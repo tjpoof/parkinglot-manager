@@ -7,13 +7,12 @@ package src;
 import java.awt.*;
 
 import javax.swing.*;
-import javax.swing.border.Border;
 
 public class DashboardTab extends JPanel{
 
     JLabel homePanelTitleLabel;
 
-    public DashboardTab(ParkingDB DB) {
+    public DashboardTab(PermitDB DB) {
         setLayout(null);
 
         homePanelTitleLabel = new JLabel(
