@@ -11,7 +11,10 @@ import java.sql.SQLException;
 
 import javax.swing.*;
 
+// no longer used Lot tabs have been combined
+
 public class LotSettingsTab extends JPanel{
+    /*
     private final JLabel lotSizeLabel;
     private final JLabel createLotLabel;
     private final JLabel deleteLotLabel;
@@ -30,9 +33,10 @@ public class LotSettingsTab extends JPanel{
     JComboBox lotsSelector;
     String lotSelection;
     String lotNames;
-
+*/
 
     public LotSettingsTab(LotDB LotDB) throws SQLException {
+      /*
         this.DB = LotDB;
         this.setLayout(null);
 
@@ -99,8 +103,10 @@ public class LotSettingsTab extends JPanel{
         this.add(lotsSelector);
 
         setVisible(true);
-    }
 
+ */
+    }
+/*
     private class saveButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
             String name = lotNameField.getText();
@@ -165,4 +171,6 @@ private void updateComboBox() {
 
 }//end update
 
+
+ */
 }

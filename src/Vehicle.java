@@ -41,7 +41,7 @@ public class Vehicle extends JPanel {
 
         idNumber = idNumberIn;
 
-        removeVehicleTitleLabel = new JLabel("Modify Vehicle's here");
+        removeVehicleTitleLabel = new JLabel("Modify Vehicles here");
         removeVehicleTitleLabel.setFont(new Font("Arial", Font.BOLD, 18));
         removeVehicleTitleLabel.setBounds(200, 11, 304, 34);
 

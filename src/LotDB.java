@@ -16,17 +16,20 @@ public class LotDB {
         }
     }
 
-    public String getTotalLotEntries() throws SQLException {
+    public ResultSet getTotalLotEntries() throws SQLException {
         String lots = "";
         int totalNum = 0;
         String getEntries = "" + "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(getEntries);
+
+        return rs;
+        /*
         while(rs.next()) {
             lots += "Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") + '\n';
             totalNum += parseInt(rs.getString("capacity"));
         }
-        return lots + "Total Spots: " + totalNum + '\n';
+        return lots + "Total Spots: " + totalNum + '\n';*/
     }
 
 
@@ -43,11 +46,11 @@ public class LotDB {
         stat.execute(createLotTable);
     }
 
-    public void insertLot(String lotName, String capacity, String status) throws SQLException{
+    public void insertLot(String lotName, int capacity, String status) throws SQLException{
         String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?)"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
-        pstmt.setString(2, capacity);
+        pstmt.setInt(2, capacity);
         pstmt.setString(3, status);
         pstmt.executeUpdate();
         pstmt.close();
@@ -61,7 +64,7 @@ public class LotDB {
         System.out.println("---------- LOT DB TABLE ----------");
         String lot = "";
         while(rs.next()) {
-            lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+            lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getInt("capacity") +
                     "\nStatus: " + rs.getString("status") +'\n';
         }
         System.out.println(lot);
@@ -76,7 +79,7 @@ public class LotDB {
         ResultSet rs = stmt.executeQuery(selectSQL);
         String Lot = "Empty";
         while(rs.next()) {
-            Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") +
+            Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getInt("capacity") +
                     " | Status: " + rs.getString("status") + '\n';
         }
         return Lot;
