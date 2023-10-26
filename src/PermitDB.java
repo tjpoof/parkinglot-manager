@@ -18,6 +18,8 @@ public class PermitDB {
             this.personDB = personDB;
             conn = DriverManager.getConnection("jdbc:sqlite:csc205.db");
             System.out.println("Opened database connection!");
+            if (checkId() < 1000){createIdNumberTable();} //holds next id num
+            System.out.println("increment IdNumber Table Created");
         } catch (SQLException e) {
             System.out.println("Error: PermitDB run() failed!");
         }
