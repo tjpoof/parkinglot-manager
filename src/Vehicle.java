@@ -102,7 +102,7 @@ public class Vehicle extends JPanel {
                 // add the values to the temporary row
                 String toss = rs.getString("idNumber"); // not used in this table
                 String toss2 = rs.getString("lotPermitted"); // not used in this table
-                rows = new Object[]{rs.getString("make"), rs.getString("model"), rs.getString("licensePlate" ), "Delete"};
+                rows = new Object[]{rs.getString("make"), rs.getString("model"), rs.getString("licensePlate" ), "     Delete"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
             }
