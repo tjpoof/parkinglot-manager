@@ -65,14 +65,14 @@ public static void testSetup(){
             cardinalPerson.insertPerson("testID", "ZeroCool", "TestPerson");
             assertEquals("TestPerson", cardinalPerson.searchPersonName("testID"));
         } catch (SQLException e) {
-            System.out.println("Lot add test fail");
+            System.out.println("Add person test fail");
         }
 
         try {
             cardinalPerson.deletePersonEntry("testID");
             assertEquals( null, cardinalPerson.searchPersonName("testID"));
         } catch (SQLException e) {
-            System.out.println("Lot Person test fail");
+            System.out.println("Delete Person test fail");
         }
     }
 
