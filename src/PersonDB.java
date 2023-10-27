@@ -84,4 +84,11 @@ public class PersonDB {
         return rs;
     }
 
+    public ResultSet getPeopleSearch(String searchKey) throws SQLException {
+        String selectSQL = "SELECT * from Persons WHERE name LIKE '%" + searchKey + "%';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        return rs;
+    }
+
 }

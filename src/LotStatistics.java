@@ -104,7 +104,10 @@ public class LotStatistics extends JPanel {
 
             while (rs.next()) {
                 // add the values to the temporary row
-                rows = new Object[]{rs.getString("lotName"), rs.getInt("capacity") ,"0", " ", rs.getString("status" ), "[X]"};
+                int cap = rs.getInt("capacity");
+                int assigned = 0; // Add DB command get count of cars assigned to each lot once cars are assigned
+                int spotsRemain = cap - assigned;
+                rows = new Object[]{rs.getString("lotName"), cap ,assigned, spotsRemain, rs.getString("status" ), "         [X]"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
             }

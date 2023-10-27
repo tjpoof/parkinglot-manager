@@ -16,21 +16,27 @@ import java.awt.event.MouseAdapter;
 
 public class PeopleTab extends JPanel  {
 
-    private final JLabel createLPersonLabel;
+    private final JLabel createPersonLabel;
     private final JTextField personNameField;
     private final JButton saveButton;
-
+    private final JLabel searchPersonLabel;
+    private final JTextField searchpersonNameField;
+    private final JButton searchButton;
+    private final JButton resetTableButton;
    JScrollPane jsp;
    ResultSet rs;
+   ResultSet SearchRS;
     JTable table;
     private static PersonDB personDB;
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
-    int modifycol = 3; // modify column index
-    int deleteCol =1; // delete column index
+    static JComboBox personStatusComboBox;
+    int modifycol = 1; // modify column index
+    int deleteCol =3; // delete column index
     String idNumber;
     static String personId;
-
+    boolean search = false;
+    static String searchKey;
 
     public PeopleTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB)  {
         this.permitDB = permitDB;
@@ -39,22 +45,45 @@ public class PeopleTab extends JPanel  {
 
         setLayout(null);
 
-        createLPersonLabel = new JLabel("Add Person Here");
-        createLPersonLabel.setBounds(700, 20, 300, 100);
+        createPersonLabel = new JLabel("Add Person Here");
+        createPersonLabel.setBounds(700, 40, 300, 25);
 
         personNameField = new JTextField();
         personNameField.setBounds(700, 83, 180, 25);
+
+        String personStatus[] = {"Visitor", "Student", "Employee"};
+        personStatusComboBox = new JComboBox(personStatus);
+        personStatusComboBox.setBounds(700, 120, 100, 25);
+
+        searchPersonLabel = new JLabel("Search Person Here");
+        searchPersonLabel.setBounds(700, 255, 300, 50);
+
+        searchpersonNameField = new JTextField();
+        searchpersonNameField.setBounds(700, 300, 180, 25);
 
         createTable();
 
         saveButton = new JButton("Add Person");
         saveButton.addActionListener(new saveButton());
-        saveButton.setBounds(700, 167, 180, 25);
+        saveButton.setBounds(700, 160, 180, 25);
+
+        searchButton = new JButton("Search for Person");
+        searchButton.addActionListener(new searchButton());
+        searchButton.setBounds(700, 350, 180, 25);
+
+        resetTableButton = new JButton("Reset Table");
+        resetTableButton.addActionListener(new resetTableButton());
+        resetTableButton.setBounds(700, 390, 180, 25);
 
 
-        this.add(createLPersonLabel);
+        this.add(createPersonLabel);
         this.add(personNameField);
         this.add(saveButton);
+        this.add(searchButton);
+        this.add(searchpersonNameField);
+        this.add(searchPersonLabel);
+        this.add(resetTableButton);
+        this.add(personStatusComboBox);
 
         setVisible(true);
 
@@ -65,7 +94,7 @@ public class PeopleTab extends JPanel  {
 private void createTable(){
     Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
     // array to hold column names
-    Object columnNames[] = {"Name", "Delete Person", "Permit Number","Modify Vehicles"};
+    Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number","Delete Person"};
 
     // create a table model and table based on it
     DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
@@ -73,18 +102,38 @@ private void createTable(){
     mTableModel.removeRow(0);
 
     Object[] rows;
-    try {
-        rs = personDB.getPeople();
 
-        while (rs.next()) {
-            // add the values to the temporary row
-            //String toss = rs.getString("licensePlate"); //throw away not used in this table
-            rows = new Object[]{rs.getString("name"), "Delete" , rs.getString("idNumber" ), "Vehicles"};
-            // add the temp row to the table
-            mTableModel.addRow(rows);
+    if (search == true) {
+
+        try {
+            rs = personDB.getPeopleSearch(searchKey);
+
+            while (rs.next()) {
+                // add the values to the temporary row
+                //String toss = rs.getString("licensePlate"); //throw away not used in this table
+                rows = new Object[]{rs.getString("name"), "Vehicles", rs.getString("idNumber"), "             [X]"};
+                // add the temp row to the table
+                mTableModel.addRow(rows);
+            }
+        } catch (SQLException ex) {
+            System.out.print("table making Failed!");
         }
     }
-    catch (SQLException ex) {System.out.print("table making Failed!");}
+    else {
+        try {
+            rs = personDB.getPeople();
+
+            while (rs.next()) {
+                // add the values to the temporary row
+                //String toss = rs.getString("licensePlate"); //throw away not used in this table
+                rows = new Object[]{rs.getString("name"), "Vehicles", rs.getString("idNumber"), "             [X]"};
+                // add the temp row to the table
+                mTableModel.addRow(rows);
+            }
+        } catch (SQLException ex) {
+            System.out.print("table making Failed!");
+        }
+    }
     table = new JTable(mTableModel);
     table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
 
@@ -97,7 +146,7 @@ private void createTable(){
     table.getColumnModel().getColumn(0).setPreferredWidth(130);
     table.getColumnModel().getColumn(1).setPreferredWidth(130);
     table.getColumnModel().getColumn(2).setPreferredWidth(130);
-    table.getColumnModel().getColumn(modifycol).setPreferredWidth(130);
+    table.getColumnModel().getColumn(deleteCol).setPreferredWidth(110);
     this.add(jsp);
 
     table.addMouseListener(new MouseAdapter() {
@@ -137,10 +186,14 @@ private void createTable(){
 
 private void updateTable() {
     this.removeAll();
-    this.add(createLPersonLabel);
+    this.add(createPersonLabel);
     this.add(personNameField);
     this.add(saveButton);
-
+    this.add(searchButton);
+    this.add(searchpersonNameField);
+    this.add(searchPersonLabel);
+    this.add(resetTableButton);
+    this.add(personStatusComboBox);
 }
 
     public static class popup{
@@ -161,11 +214,22 @@ private void updateTable() {
 
     private class saveButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
+
+        String startLetter = "";
+            String status ="";
+             status = (String) personStatusComboBox.getSelectedItem();
+            if (status == "Employee"){startLetter ="E";}
+            else if (status == "Student"){startLetter ="S";}
+            else {startLetter ="V";}
+
             try {
+                search = false;
                 String name = personNameField.getText();
-                System.out.println("got ");
+
                 int idNumberint = permitDB.getIdNumber();
-                idNumber = Integer.toString(idNumberint);
+                //Integer.toString(idNumberint);
+                idNumber = startLetter + idNumberint;
+
                 personDB.insertPerson(idNumber, null, name);
                 //System.out.println("Person Adding Successful!"); //debug test
                 personNameField.setText("");
@@ -178,6 +242,34 @@ private void updateTable() {
         }
     }
 
+    private class searchButton implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+
+                searchKey = searchpersonNameField.getText();
+                search = true;
+                searchpersonNameField.setText("");
+                updateTable();
+                createTable(); // update table
+
+
+
+
+        }
+    }
+
+
+    private class resetTableButton implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+
+            search = false;
+            updateTable();
+            createTable(); // update table
+
+
+
+
+        }
+    }
 
 }
 //end class
