@@ -31,6 +31,7 @@ public class PersonDB {
         pstmt.setString(2, licensePlate);
         pstmt.setString(3, name);
         pstmt.executeUpdate();
+        pstmt.close();
     }
 
     public String getAllPersonsEntries() throws SQLException {
