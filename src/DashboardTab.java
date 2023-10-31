@@ -6,9 +6,9 @@ package src;
 
 import javax.swing.*;
 import java.awt.*;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 
 public class DashboardTab extends JPanel{
 
@@ -19,7 +19,13 @@ public class DashboardTab extends JPanel{
     JButton addButton;
     JButton removeButton;
     JButton editButton;
+    JTextField searchField;  // Add the search field
+    JButton searchButton;    // Add the search button
+    JTextArea searchResults; // Add the area for search results
+    PermitDB permitDB;
     public DashboardTab(PermitDB DB) {
+        this.permitDB = DB;
+
         setLayout(null);
 
         homePanelTitleLabel = new JLabel(
@@ -27,27 +33,41 @@ public class DashboardTab extends JPanel{
 
         homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         homePanelTitleLabel.setBounds(10, 11, 750, 42);
-
         this.add(homePanelTitleLabel);
 
+        // Create a JTextField for entering the search query
+        searchField = new JTextField();
+        searchField.setBounds(10, 370, 170, 30);
+        this.add(searchField);
+
+        // Create a JButton for performing the search
+        searchButton = new JButton("Search");
+        searchButton.setBounds(187, 370, 80, 30);
+        this.add(searchButton);
+
+        // Create a JTextArea to display the search results
+        searchResults = new JTextArea();
+        searchResults.setEditable(false);
+        searchResults.setBounds(10, 410, 250, 200);
+        this.add(searchResults);
 
         // Create a JTextPane for displaying violations
         textPane = new JTextPane();
-        textPane.setEditable(false); // Make it non-editable
-        textPane.setBounds(10, 60, 500, 300);
+        textPane.setEditable(false);
+        textPane.setBounds(10, 60, 250, 300);
 
         // Create buttons for adding, removing, and editing violations
         addButton = new JButton("Add Violation");
-        addButton.setBounds(520, 60, 120, 30);
+        addButton.setBounds(270, 60, 120, 30);
 
         removeButton = new JButton("Remove Violation");
-        removeButton.setBounds(520, 100, 120, 30);
+        removeButton.setBounds(270, 100, 120, 30);
 
         editButton = new JButton("Edit Violation");
-        editButton.setBounds(520, 140, 120, 30);
+        editButton.setBounds(270, 140, 120, 30);
 
         // Set the text for the JTextPane (you can load actual violation data here)
-        String text = "List of Violations:\n- Violation 1\n- Violation 2\n- Violation 3";
+        String text = "Tester";
         textPane.setText(text);
 
         // ActionListener for the add button
@@ -88,5 +108,22 @@ public class DashboardTab extends JPanel{
         this.add(editButton);
         this.add(violationsPanel);
         setVisible(true);
+
+        // ActionListener for the search button
+        searchButton.addActionListener(new SearchVehicleButton());
+    }
+    private class SearchVehicleButton implements ActionListener {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+                String plate = searchField.getText();
+                String vehicleInfo = permitDB.searchPermitTable(plate);
+                System.out.println(vehicleInfo);
+                searchResults.setText(vehicleInfo);
+                searchField.setText("");
+            } catch (SQLException ex) {
+                System.out.print("Vehicle Search Failed!");
+            }
+        }
     }
 }
