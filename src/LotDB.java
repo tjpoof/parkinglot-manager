@@ -11,6 +11,8 @@ public class LotDB {
             conn = DriverManager.getConnection("jdbc:sqlite:csc205.db");
             createLotTable();
             System.out.println("Lot Table Created");
+            createLotPermitTable();;
+            System.out.println("LotPermit Table Created");
         } catch (SQLException e) {
             System.out.println("Error: LotDB run() failed!");
         }
@@ -42,6 +44,13 @@ public class LotDB {
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
                 "( lotName VARCHAR(20) UNIQUE, capacity integer(20), status VARCHAR(20) );";
+        Statement stat = conn.createStatement();
+        stat.execute(createLotTable);
+    }
+
+    public void createLotPermitTable() throws SQLException {
+        String createLotTable = "" + "CREATE TABLE IF NOT EXISTS LotPermit " +
+                "(permitID VARCHAR(7), LotName VARCHAR(20));";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }

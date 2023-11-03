@@ -11,7 +11,7 @@ public class VehicleDB extends PersonDB {
         try {
             conn = DriverManager.getConnection("jdbc:sqlite:csc205.db");
             createVehicleTable();
-            System.out.println("Vehicle Table Created");
+            System.out.println("Vehicle Table Created'");
         } catch (SQLException e) {
             System.out.println("Error: VehicleDB run() failed!");
         }
