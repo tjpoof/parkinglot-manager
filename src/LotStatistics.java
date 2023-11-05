@@ -29,27 +29,17 @@ public class LotStatistics extends JPanel {
     JScrollPane jsp;
     ResultSet rs;
     JTable table;
-    int deleteCol = 5; // delete column index
+    int deleteCol = 8; // delete column index
 
-
-
-
-    /**
-     *
-     * Display parking lots
-     *
-     */
     public LotStatistics(LotDB DB){
-
-
         this.DB = DB;
         this.setLayout(null);
 
         String lotStatus[] = {"Open", "Closed"};
-       lotStatusComboBox = new JComboBox(lotStatus);
+        lotStatusComboBox = new JComboBox(lotStatus);
         lotStatusComboBox .setBounds(500, 330, 100, 25);
 
-       comboBoxLabel = new JLabel("select Lot Status");
+        comboBoxLabel = new JLabel("select Lot Status");
         comboBoxLabel.setBounds(500, 270, 200, 100);
 
         nameLabel = new JLabel("Lot Name");
@@ -73,7 +63,6 @@ public class LotStatistics extends JPanel {
         saveButton.addActionListener(new saveButton());
         saveButton.setBounds(650, 330, 180, 25);
 
-
         this.add(createLotLabel);
         this.add(lotNameField);
         this.add(lotSizeLabel);
@@ -84,17 +73,19 @@ public class LotStatistics extends JPanel {
         this.add(nameLabel);
 
         setVisible(true);
-
     }// end window
 
 
     private void createTable(){
-        Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4","Row1-Column5","Row1-Column6"}};
-        // array to hold column names
-        Object columnNames[] = {"Lot Name", "Capacity", "Vehicles Assigned","Spots remaining", "Status", "Delete Lot"};
+        Object[][] rowData = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4","Row1-Column5","Row1-Column6","Row1-Column7","Row1-Column8","Row1-Column9"}};
+        Object[] columnNames = {"Lot Name", "Total Capacity", "Commuter Capacity", "Employee Capacity", "Student Capacity", "Vehicles Assigned","Spots remaining", "Status", "Delete Lot"};
 
-        // create a table model and table based on it
-        DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
+        DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
         mTableModel.removeRow(0);
 
@@ -104,29 +95,37 @@ public class LotStatistics extends JPanel {
 
             while (rs.next()) {
                 // add the values to the temporary row
-                int cap = rs.getInt("capacity");
-                int assigned = 0; // Add DB command get count of cars assigned to each lot once cars are assigned
-                int spotsRemain = cap - assigned;
-                rows = new Object[]{rs.getString("lotName"), cap ,assigned, spotsRemain, rs.getString("status" ), "         [X]"};
-                // add the temp row to the table
+                int commuterCapacity = rs.getInt("commuterCapacity");
+                int employeeCapacity = rs.getInt("employeeCapacity");
+                int studentCapacity = rs.getInt("studentCapacity");
+                int totalCap = commuterCapacity + employeeCapacity + studentCapacity;
+                int assigned = 0;
+                int spotsRemain = totalCap - assigned;
+                rows = new Object[]{rs.getString("lotName"), totalCap, commuterCapacity, employeeCapacity, studentCapacity, assigned, spotsRemain, rs.getString("status" ), "         [X]"};
+
                 mTableModel.addRow(rows);
             }
+        } catch (SQLException ex) {
+            System.out.print("Lot table making Failed!");
         }
-        catch (SQLException ex) {System.out.print("Lot table making Failed!");}
+
         table = new JTable(mTableModel);
         table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
 
         jsp = new JScrollPane(table);
-        jsp.setBounds(10, 40, 650, 200);
+        jsp.setBounds(10, 40, 973, 200);
         int A = this.getWidth();
         int B = this.getHeight();
         table.setSize(A, B);
 
-        table.getColumnModel().getColumn(0).setPreferredWidth(150);
+        table.getColumnModel().getColumn(0).setPreferredWidth(100);
         table.getColumnModel().getColumn(1).setPreferredWidth(100);
-        table.getColumnModel().getColumn(2).setPreferredWidth(110);
-        table.getColumnModel().getColumn(3).setPreferredWidth(100);
-        table.getColumnModel().getColumn(4).setPreferredWidth(80);
+        table.getColumnModel().getColumn(2).setPreferredWidth(120);
+        table.getColumnModel().getColumn(3).setPreferredWidth(125);
+        table.getColumnModel().getColumn(4).setPreferredWidth(125);
+        table.getColumnModel().getColumn(5).setPreferredWidth(125);
+        table.getColumnModel().getColumn(6).setPreferredWidth(125);
+        table.getColumnModel().getColumn(7).setPreferredWidth(80);
         table.getColumnModel().getColumn(deleteCol).setPreferredWidth(70);
         this.add(jsp);
 
@@ -143,10 +142,9 @@ public class LotStatistics extends JPanel {
                     String remove="";
                     try {
                         remove = table.getModel().getValueAt(row, 0).toString();
-
-                    }catch ( NumberFormatException e){
-                        System.out.println("Parse Error");}
-                    try {
+                    }catch ( NumberFormatException e) {
+                        System.out.println("Parse Error");
+                    } try {
                         DB.deleteLotEntry(remove);
                         updateTable();
                         createTable();
@@ -179,7 +177,12 @@ public class LotStatistics extends JPanel {
                 String status = (String) lotStatusComboBox.getSelectedItem();
                 int capacity = Integer.parseInt(capicityString);
 
-                DB.insertLot(name, capacity, status);
+                // FIXME: 10% Employee, 80% Student, 10% Commuter,
+                int employeeCapacity = (int)(capacity * .10);
+                int studentCapacity = (int)(capacity * .80);
+                int commuterCapacity = (int)(capacity * .10);
+
+                DB.insertLot(name, commuterCapacity, employeeCapacity, studentCapacity, status);
                 lotNameField.setText("");
                 lotSizeField.setText("");
                 updateTable();
@@ -190,8 +193,6 @@ public class LotStatistics extends JPanel {
             }
         }
     }
-
-
 }//end class
 
 

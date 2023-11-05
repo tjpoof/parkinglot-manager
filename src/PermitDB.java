@@ -25,30 +25,10 @@ public class PermitDB {
         }
     }
 
-    public void delete() throws SQLException{
-        try {
-            String query = "DROP TABLE IF EXISTS ParkingLots, Persons, VehicleInfo, Permits;";
-            Statement stmt = conn.createStatement();
-            stmt.executeUpdate(query);
-        } catch (SQLException e) {
-            System.out.println("Delete failed");
-        }
-    }
-
-
-    /**
-     *
-     * PERMIT TABLE CODE
-     *
-     */
-
-    //Another glorious note from the almighty dwarf Tau:
-    //I will also test this for SQLExceptions
-
-    public void insertPermitTable(String lotName, String licensePlate, String idNumber, int permitID, int duration, String dateCreated) throws SQLException{
-        String query = "INSERT INTO Permits(lotName, licensePlate, idNumber, permitID, duration, dateCreated) VALUES (?, ?, ?, ?, ?, ?);"; // default account
+    public void insertPermitTable(String parkingLot, String licensePlate, String idNumber, int permitID, int duration, String dateCreated) throws SQLException{
+        String query = "INSERT INTO Permits(parkingLot, licensePlate, idNumber, permitID, duration, dateCreated) VALUES (?, ?, ?, ?, ?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(query);
-        pstmt.setString(1, lotName);
+        pstmt.setString(1, parkingLot);
         pstmt.setString(2, licensePlate);
         pstmt.setString(3, idNumber);
         pstmt.setInt(4, permitID);

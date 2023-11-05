@@ -19,19 +19,10 @@ public class LotDB {
     }
 
     public ResultSet getTotalLotEntries() throws SQLException {
-        String lots = "";
-        int totalNum = 0;
         String getEntries = "" + "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(getEntries);
-
         return rs;
-        /*
-        while(rs.next()) {
-            lots += "Name: " + rs.getString("lotName") + " | Capacity: " + rs.getString("capacity") + '\n';
-            totalNum += parseInt(rs.getString("capacity"));
-        }
-        return lots + "Total Spots: " + totalNum + '\n';*/
     }
 
 
@@ -41,26 +32,23 @@ public class LotDB {
         stmt.execute(delLotTable);
     }
 
+
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) UNIQUE, capacity integer(20), status VARCHAR(20) );";
+                "( lotName VARCHAR(20) UNIQUE, commuterCapacity INTEGER(20), employeeCapacity INTEGER(20), studentCapacity INTEGER(20) , status VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
 
-    public void createLotPermitTable() throws SQLException {
-        String createLotTable = "" + "CREATE TABLE IF NOT EXISTS LotPermit " +
-                "(permitID VARCHAR(7), LotName VARCHAR(20));";
-        Statement stat = conn.createStatement();
-        stat.execute(createLotTable);
-    }
-
-    public void insertLot(String lotName, int capacity, String status) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, capacity, status) VALUES (?, ?, ?)"; // default account
+    // FIXME: 10% Employee, 80% Student, 10% Commuter
+    public void insertLot(String lotName, int commuterCapacity, int employeeCapacity, int studentCapacity, String status) throws SQLException{
+        String insertLot = "INSERT INTO ParkingLots (lotName, commuterCapacity, employeeCapacity, studentCapacity, status) VALUES (?, ?, ?, ?, ?)"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
-        pstmt.setInt(2, capacity);
-        pstmt.setString(3, status);
+        pstmt.setInt(2, commuterCapacity);
+        pstmt.setInt(3, employeeCapacity);
+        pstmt.setInt(4, studentCapacity);
+        pstmt.setString(5, status);
         pstmt.executeUpdate();
         pstmt.close();
     }
@@ -99,5 +87,19 @@ public class LotDB {
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
         return rs;
+    }
+
+    public void createLotPermitTable() throws SQLException {
+        String createLotTable = "" + "CREATE TABLE IF NOT EXISTS LotPermit " +
+                "(permitID VARCHAR(7), LotName VARCHAR(20));";
+        Statement stat = conn.createStatement();
+        stat.execute(createLotTable);
+    }
+
+    public int vehiclePermitLookup(String permit) throws SQLException {
+        String selectSQL = "SELECT COUNT(licensePlate) FROM VehicleInfo WHERE idNumber = '" + permit + "';";
+        Statement stat = conn.createStatement();
+        ResultSet rs = stat.executeQuery(selectSQL);
+        return rs.getInt(1);
     }
 }
