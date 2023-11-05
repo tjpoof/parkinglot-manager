@@ -128,7 +128,12 @@ public class Permit extends JPanel {
                         formattedDate += "12/";
                         break;
                 }
-                formattedDate += (expirationDay + "/");
+                if (Integer.valueOf(expirationDay) < 10) {
+                    formattedDate += ("0" + expirationDay + "/");
+                } else {
+                    formattedDate += (expirationDay + "/");
+                }
+
                 formattedDate += expirationYear;
                 try {
                     permitDB.setPermitExpiration(permitID, formattedDate);
