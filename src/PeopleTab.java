@@ -111,7 +111,7 @@ String spacer = "               ";
             while (rs.next()) {
                 // add the values to the temporary row
                 //String toss = rs.getString("licensePlate"); //throw away not used in this table
-                rows = new Object[]{rs.getString("name"), spacer+"\u270F", rs.getString("idNumber"), spacer+"[X]"};
+                rows = new Object[]{rs.getString("name"), spacer+"\u270E", rs.getString("idNumber"), spacer+"[X]"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
             }
@@ -126,7 +126,7 @@ String spacer = "               ";
             while (rs.next()) {
                 // add the values to the temporary row
                 //String toss = rs.getString("licensePlate"); //throw away not used in this table
-                rows = new Object[]{rs.getString("name"), spacer+"\u270F", rs.getString("idNumber"), spacer+"[X]"};
+                rows = new Object[]{rs.getString("name"), spacer+"\u270E", rs.getString("idNumber"), spacer+"[X]"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
             }
