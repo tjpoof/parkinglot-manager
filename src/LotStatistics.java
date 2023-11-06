@@ -173,24 +173,42 @@ public class LotStatistics extends JPanel {
 
     private class saveButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            try {
-                String name = lotNameField.getText();
-                String capicityString = lotSizeField.getText();
-                String status = (String) lotStatusComboBox.getSelectedItem();
-                int capacity = Integer.parseInt(capicityString);
 
-                DB.insertLot(name, capacity, status);
-                lotNameField.setText("");
-                lotSizeField.setText("");
-                updateTable();
-                createTable(); // update table
-            } catch (SQLException ex) {
-                System.out.print("Person Adding Failed!");
+            String capicityString = lotSizeField.getText();
+            int capacity = parseLotSize(capicityString);
+            if (capacity >=0) {
+                try {
+                    String name = lotNameField.getText();
 
+                    String status = (String) lotStatusComboBox.getSelectedItem();
+                    //int capacity = parseLotSize(capicityString);
+
+                    DB.insertLot(name, capacity, status);
+                    lotNameField.setText("");
+                    lotSizeField.setText("");
+                    updateTable();
+                    createTable(); // update table
+                } catch (SQLException ex) {
+                    System.out.print("Person Adding Failed!");
+
+                }
+            }//end if
+            else {
+                System.out.println("Not a Valid Number");
             }
         }
     }
+private int parseLotSize(String sizeIn){
+        try {
+            String capicityString = lotSizeField.getText();
+            int cap = Integer.parseInt(capicityString);
+            return cap;
+        } catch (NumberFormatException e) {
 
+            return -1;
+        }
+
+}
 
 }//end class
 

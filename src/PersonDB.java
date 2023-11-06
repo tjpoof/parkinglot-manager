@@ -79,14 +79,14 @@ public class PersonDB {
     }
 
     public ResultSet getPeople() throws SQLException {
-        String selectSQL = "SELECT * from Persons";
+        String selectSQL = "SELECT * from Persons ORDER BY UPPER(name) ASC;";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
         return rs;
     }
 
     public ResultSet getPeopleSearch(String searchKey) throws SQLException {
-        String selectSQL = "SELECT * from Persons WHERE name LIKE '%" + searchKey + "%';";
+        String selectSQL = "SELECT * from Persons WHERE name LIKE '%" + searchKey + "%' ORDER BY UPPER(name) ASC;";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
         return rs;

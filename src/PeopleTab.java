@@ -95,14 +95,14 @@ private void createTable(){
     Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
     // array to hold column names
     Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number","Delete Person"};
-
+String spacer = "               ";
     // create a table model and table based on it
     DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
 
     mTableModel.removeRow(0);
-
+//int pencil = "\u270F";
     Object[] rows;
-
+//"Vehicles"
     if (search == true) {
 
         try {
@@ -111,7 +111,7 @@ private void createTable(){
             while (rs.next()) {
                 // add the values to the temporary row
                 //String toss = rs.getString("licensePlate"); //throw away not used in this table
-                rows = new Object[]{rs.getString("name"), "Vehicles", rs.getString("idNumber"), "             [X]"};
+                rows = new Object[]{rs.getString("name"), spacer+"\u270F", rs.getString("idNumber"), spacer+"[X]"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
             }
@@ -126,7 +126,7 @@ private void createTable(){
             while (rs.next()) {
                 // add the values to the temporary row
                 //String toss = rs.getString("licensePlate"); //throw away not used in this table
-                rows = new Object[]{rs.getString("name"), "Vehicles", rs.getString("idNumber"), "             [X]"};
+                rows = new Object[]{rs.getString("name"), spacer+"\u270F", rs.getString("idNumber"), spacer+"[X]"};
                 // add the temp row to the table
                 mTableModel.addRow(rows);
             }
