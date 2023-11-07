@@ -1,12 +1,10 @@
 package src;
 
 import org.jfree.chart.ChartFactory;
-import org.jfree.chart.ChartFrame;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PiePlot;
 import org.jfree.data.general.DefaultPieDataset;
-import org.jfree.data.jdbc.JDBCCategoryDataset;
 
 import javax.swing.*;
 import java.awt.*;
@@ -14,7 +12,14 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PieChart extends JPanel {
+    LotDB DB;
     public PieChart(LotDB DB){
+        this.DB = DB;
+        createPieChart();
+    }
+
+    public void createPieChart(){
+        this.removeAll();
         this.setLayout(new GridLayout());
         DefaultPieDataset pieDataset = new DefaultPieDataset();
 

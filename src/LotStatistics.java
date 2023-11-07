@@ -18,6 +18,7 @@ import java.sql.SQLException;
  */
 public class LotStatistics extends JPanel {
     private final LotDB DB;
+    private final DashboardTab dashTab;
     private final JLabel createLotLabel;
     private final JTextField lotNameField;
     private final JButton saveButton;
@@ -31,7 +32,8 @@ public class LotStatistics extends JPanel {
     JTable table;
     int deleteCol = 8; // delete column index
 
-    public LotStatistics(LotDB DB){
+    public LotStatistics(LotDB DB, DashboardTab dashTab){
+        this.dashTab = dashTab;
         this.DB = DB;
         this.setLayout(null);
 
@@ -167,6 +169,7 @@ public class LotStatistics extends JPanel {
         this.add(lotStatusComboBox);
         this.add(comboBoxLabel);
         this.add(nameLabel);
+        this.dashTab.update();
     }
 
     private class saveButton implements ActionListener {
