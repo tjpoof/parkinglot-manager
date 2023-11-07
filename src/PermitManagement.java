@@ -20,7 +20,7 @@ public class PermitManagement extends JPanel {
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
     int modifyCol = 1; // modify permit column index
-    int deleteCol = 4; // delete permit column index
+    int deleteCol = 5; // delete permit column index
     static String permitID;
     boolean search = false;
     static String searchKey;
@@ -57,8 +57,8 @@ public class PermitManagement extends JPanel {
     } // end window
 
     private void createTable() {
-        Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5"}};
-        Object columnNames[] = {"Name", "Modify Permit", "Permit Number", "Expiration Date", "Delete Permit"};
+        Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5", "Row1-Column6"}};
+        Object columnNames[] = {"Name", "Modify Permit", "Permit Number", "Permit Type", "Expiration Date", "Delete Permit"};
 
         DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
 
@@ -71,8 +71,8 @@ public class PermitManagement extends JPanel {
                 rs = permitDB.getPermitSearch(searchKey);
                 while (rs.next()) {
                     // add values to temp row
-                    rows = new Object[]{rs.getString("name"), "Permit", rs.getString("permitID"), rs.getString("permitExpiration"),
-                            "           [X]"};
+                    rows = new Object[]{rs.getString("name"), "Permit", rs.getString("permitID"), rs.getString("permitType"),
+                            rs.getString("permitExpiration"), "           [X]"};
                     mTableModel.addRow(rows);
                 }
             } catch (SQLException e) {
@@ -82,8 +82,8 @@ public class PermitManagement extends JPanel {
             try {
                 rs = permitDB.getPermits();
                 while (rs.next()) {
-                    rows = new Object[]{rs.getString("name"), "Permit", rs.getString("permitID"), rs.getString("permitExpiration"),
-                            "           [X]"};
+                    rows = new Object[]{rs.getString("name"), "Permit", rs.getString("permitID"), rs.getString("permitType"),
+                            rs.getString("permitExpiration"), "           [X]"};
                     mTableModel.addRow(rows);
                 }
             } catch (SQLException e) {
@@ -99,11 +99,12 @@ public class PermitManagement extends JPanel {
         int height = this.getHeight();
         table.setSize(width, height);
 
-        table.getColumnModel().getColumn(0).setPreferredWidth(120);
-        table.getColumnModel().getColumn(modifyCol).setPreferredWidth(120);
-        table.getColumnModel().getColumn(2).setPreferredWidth(120);
-        table.getColumnModel().getColumn(3).setPreferredWidth(120);
-        table.getColumnModel().getColumn(deleteCol).setPreferredWidth(120);
+        table.getColumnModel().getColumn(0).setPreferredWidth(117);
+        table.getColumnModel().getColumn(modifyCol).setPreferredWidth(100);
+        table.getColumnModel().getColumn(2).setPreferredWidth(110);
+        table.getColumnModel().getColumn(3).setPreferredWidth(110);
+        table.getColumnModel().getColumn(4).setPreferredWidth(110);
+        table.getColumnModel().getColumn(deleteCol).setPreferredWidth(100);
         this.add(jsp);
 
         table.addMouseListener(new MouseAdapter() {

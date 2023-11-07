@@ -74,12 +74,19 @@ public class PermitDB {
     }
 
     public void removePermitForPerson(String permitID) throws SQLException{
-        String query = "" + "DELETE FROM Permits WHERE permitID = '" + permitID + "';";
         Statement stmt = conn.createStatement();
+
+        String query = "UPDATE Permits SET permitID = 'N/A' WHERE permitID = '" + permitID + "';";
         stmt.execute(query);
 
         String query2 = "UPDATE Persons SET idNumber = 'N/A' WHERE idNumber = '" + permitID +"';";
         stmt.execute(query2);
+    }
+
+    public void removePermitEntry(String name, String permitID) throws SQLException {
+        String query = "DELETE FROM Permits WHERE (permitID = '" + permitID + "' AND name = '" + name + "');";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
     }
 
     public void setPermitType(String permitID, String permitType) throws SQLException {
