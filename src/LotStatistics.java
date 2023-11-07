@@ -182,7 +182,7 @@ public class LotStatistics extends JPanel {
                 int studentCapacity = (int)(capacity * .80);
                 int commuterCapacity = (int)(capacity * .10);
 
-                DB.insertLot(name, commuterCapacity, employeeCapacity, studentCapacity, status);
+                DB.insertLot(name, commuterCapacity, employeeCapacity, studentCapacity, status, capacity);
                 lotNameField.setText("");
                 lotSizeField.setText("");
                 updateTable();

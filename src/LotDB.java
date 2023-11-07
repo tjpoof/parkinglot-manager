@@ -35,20 +35,21 @@ public class LotDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) UNIQUE, commuterCapacity INTEGER(20), employeeCapacity INTEGER(20), studentCapacity INTEGER(20) , status VARCHAR(20) );";
+                "( lotName VARCHAR(20) UNIQUE, commuterCapacity INTEGER(20), employeeCapacity INTEGER(20), studentCapacity INTEGER(20) , status VARCHAR(20), totalCapacity VARCHAR(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
 
     // FIXME: 10% Employee, 80% Student, 10% Commuter
-    public void insertLot(String lotName, int commuterCapacity, int employeeCapacity, int studentCapacity, String status) throws SQLException{
-        String insertLot = "INSERT INTO ParkingLots (lotName, commuterCapacity, employeeCapacity, studentCapacity, status) VALUES (?, ?, ?, ?, ?)"; // default account
+    public void insertLot(String lotName, int commuterCapacity, int employeeCapacity, int studentCapacity, String status, int totalCapacity) throws SQLException{
+        String insertLot = "INSERT INTO ParkingLots (lotName, commuterCapacity, employeeCapacity, studentCapacity, status, totalCapacity) VALUES (?, ?, ?, ?, ?, ?)"; // default account
         PreparedStatement pstmt = conn.prepareStatement(insertLot);
         pstmt.setString(1, lotName);
         pstmt.setInt(2, commuterCapacity);
         pstmt.setInt(3, employeeCapacity);
         pstmt.setInt(4, studentCapacity);
         pstmt.setString(5, status);
+        pstmt.setInt(6, totalCapacity);
         pstmt.executeUpdate();
         pstmt.close();
     }
@@ -80,6 +81,14 @@ public class LotDB {
                     " | Status: " + rs.getString("status") + '\n';
         }
         return Lot;
+    }
+
+    public ResultSet getLotCapacityInfo(String name) throws SQLException{
+        String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        return rs;
     }
 
     public ResultSet getLotNames() throws SQLException {
