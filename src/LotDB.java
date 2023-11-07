@@ -18,6 +18,10 @@ public class LotDB {
         }
     }
 
+    public Connection javaConnect(){
+        return conn;
+    }
+
     public ResultSet getTotalLotEntries() throws SQLException {
         String getEntries = "" + "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
@@ -35,7 +39,7 @@ public class LotDB {
 
     public void createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
-                "( lotName VARCHAR(20) UNIQUE, commuterCapacity INTEGER(20), employeeCapacity INTEGER(20), studentCapacity INTEGER(20) , status VARCHAR(20), totalCapacity VARCHAR(20) );";
+                "( lotName VARCHAR(20) UNIQUE, commuterCapacity INTEGER(20), employeeCapacity INTEGER(20), studentCapacity INTEGER(20) , status VARCHAR(20), totalCapacity INT(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
     }
@@ -83,9 +87,8 @@ public class LotDB {
         return Lot;
     }
 
-    public ResultSet getLotCapacityInfo(String name) throws SQLException{
-        String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
-        System.out.println(selectSQL);
+    public ResultSet getLotCapacityInfo() throws SQLException{
+        String selectSQL = "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
         return rs;

@@ -6,27 +6,32 @@ import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
 import org.jfree.chart.plot.PiePlot;
 import org.jfree.data.general.DefaultPieDataset;
+import org.jfree.data.jdbc.JDBCCategoryDataset;
 
 import javax.swing.*;
 import java.awt.*;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class PieChart extends JPanel {
     public PieChart(LotDB DB){
         this.setLayout(new GridLayout());
         DefaultPieDataset pieDataset = new DefaultPieDataset();
 
-        DB.getLotCapacityInfo();
+        try{
+            ResultSet rs = DB.getLotCapacityInfo();
+            while (rs.next() ) {
+                pieDataset.setValue(
+                        rs.getString( "lotName"),
+                        rs.getInt( "totalCapacity")
+                );
+            }
+        } catch (SQLException e){
+            System.out.println("!");
+        }
 
-        /**
-        pieDataset.setValue("Lot K", new Integer(10) );
-        pieDataset.setValue("Lot J", new Integer(20) );
-        pieDataset.setValue("Lot H", new Integer(30) );
-        pieDataset.setValue("Lot I", new Integer(10) );
-        **/
-
-        pieDataset.setValue("Total Capacity", new Integer(30) );
-        JFreeChart chart = ChartFactory.createPieChart("", pieDataset, false,false, false);
-        JFreeChart chart2 = ChartFactory.createPieChart3D("",pieDataset,true,false,false);
+        //JFreeChart chart = ChartFactory.createPieChart("", pieDataset, false,false, false);
+        JFreeChart chart2 = ChartFactory.createPieChart3D(null, pieDataset,true,true,false);
         ((PiePlot) chart2.getPlot()).setLabelGenerator(null);
         ChartPanel chartF = new ChartPanel(chart2);
 
