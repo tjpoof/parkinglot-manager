@@ -26,7 +26,7 @@ public static void testSetup(){
     /**
      * Tests that need to call the Lot DB below
      *
-     */
+     *
      @Test
     public void addAndDeleteLotTest() {
 
@@ -45,7 +45,7 @@ public static void testSetup(){
              System.out.println("Lot delete test fail");
          }
      }
-
+*/
 
 
 

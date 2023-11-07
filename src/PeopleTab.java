@@ -93,18 +93,23 @@ public class PeopleTab extends JPanel  {
 
 private void createTable(){
     Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
-    // array to hold column names
     Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number","Delete Person"};
 String spacer = "               ";
     // create a table model and table based on it
-    DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
+
+
+    DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames){
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
 
     mTableModel.removeRow(0);
 //int pencil = "\u270F";
     Object[] rows;
 //"Vehicles"
     if (search == true) {
-
         try {
             rs = personDB.getPeopleSearch(searchKey);
 
@@ -134,6 +139,7 @@ String spacer = "               ";
             System.out.print("table making Failed!");
         }
     }
+
     table = new JTable(mTableModel);
     table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
 
