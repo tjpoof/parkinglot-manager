@@ -113,7 +113,8 @@ public class PermitManagement extends JPanel {
                 int col = table.columnAtPoint(e.getPoint());
                 if (col == modifyCol) {
                     permitID = table.getModel().getValueAt(row, 2).toString();
-                    popup.modPopUp(permitID);
+                    String name = table.getModel().getValueAt(row,0).toString();
+                    popup.modPopUp(permitID, name);
                     updateTable();
                     createTable();
                 }
@@ -125,7 +126,6 @@ public class PermitManagement extends JPanel {
                         System.out.println("Parse Error");
                     }
                     try {
-
                         permitDB.removePermitForPerson(remove);
                         updateTable();
                         createTable();
@@ -146,9 +146,9 @@ public class PermitManagement extends JPanel {
     }
 
     public static class popup {
-        public static void modPopUp(String permitID) {
+        public static void modPopUp(String permitID, String name) {
             JDialog dialogBox = new JDialog();
-            dialogBox.add(new Permit(permitDB, permitID));
+            dialogBox.add(new Permit(permitDB, permitID, name));
             dialogBox.setSize(600,300);
             dialogBox.setLocation(200,200);
             dialogBox.setVisible(true);

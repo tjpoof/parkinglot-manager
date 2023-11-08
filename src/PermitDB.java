@@ -109,6 +109,15 @@ public class PermitDB {
         stmt.execute(query);
     }
 
+    public void setPermitID(String name, String oldPermitID, String newPermitID) throws SQLException {
+        String query = "UPDATE Permits SET permitID = '" + newPermitID + "' WHERE permitID = '" + oldPermitID + "' AND name = '" + name + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
+
+        String query2 = "UPDATE Persons SET idNumber = '" + newPermitID + "' WHERE idNumber = '" + oldPermitID + "' AND name = '" + name + "';";
+        stmt.execute(query2);
+    }
+
     public ResultSet getPermitSearch(String searchKey) throws SQLException {
         String selectSQL = "SELECT * from Permits WHERE name LIKE '%" + searchKey + "%';";
         Statement stmt = conn.createStatement();
