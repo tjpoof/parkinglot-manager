@@ -10,6 +10,7 @@ import java.sql.SQLException;
 
 public class ParkingDriver {
     public static void main(String[] args) throws SQLException {
+        ViolationDB ViolationDB = new ViolationDB();
 
         PersonDB PersonDB = new PersonDB();
         PermitDB PermitDB = new PermitDB(PersonDB);
@@ -33,7 +34,8 @@ public class ParkingDriver {
         JPanel tab2 = new PermitManagement(PermitDB, PersonDB, VehicleDB);
         JPanel tab3 = new PeopleTab(PermitDB, PersonDB, VehicleDB);
         JPanel tab4 = new LotStatistics(LotDB);
-        JPanel tab5 = new ViolationManagement(VehicleDB);
+
+        JPanel tab5 = new ViolationManagement(VehicleDB, ViolationDB);
         //JPanel tab8 = new DebugTab(PermitDB);
 
 
