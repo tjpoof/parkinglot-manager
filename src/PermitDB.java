@@ -76,8 +76,16 @@ public class PermitDB {
     public void removePermitForPerson(String permitID) throws SQLException{
         Statement stmt = conn.createStatement();
 
+        String typeReset = "UPDATE Permits SET permitType = '' WHERE permitID = '" + permitID + "';";
+        stmt.execute(typeReset);
+
+        String expirationReset = "UPDATE Permits SET permitExpiration = '' WHERE permitID = '" + permitID + "';";
+        stmt.execute(expirationReset);
+
         String query = "UPDATE Permits SET permitID = 'N/A' WHERE permitID = '" + permitID + "';";
         stmt.execute(query);
+
+
 
         String query2 = "UPDATE Persons SET idNumber = 'N/A' WHERE idNumber = '" + permitID +"';";
         stmt.execute(query2);
