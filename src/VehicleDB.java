@@ -2,8 +2,6 @@ package src;
 
 import java.sql.*;
 
-import static java.lang.Integer.parseInt;
-
 public class VehicleDB extends PersonDB {
     Connection conn = null;
 
