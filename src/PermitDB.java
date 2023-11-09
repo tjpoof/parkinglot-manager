@@ -6,8 +6,6 @@ package src;
 
 import java.sql.*;
 
-import static java.lang.Integer.parseInt;
-
 public class PermitDB {
     Connection conn = null;
     private PersonDB personDB;
