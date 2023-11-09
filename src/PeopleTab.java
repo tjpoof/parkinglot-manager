@@ -179,6 +179,7 @@ String spacer = "               ";
                     System.out.println("Parse Error");}
                 try {
                     vehicleDB.deleteAllVehiclesForPerson(remove);
+                    permitDB.removePermitForPerson(remove);
                     personDB.deletePersonEntry(remove);
                     updateTable();
                     createTable();
@@ -237,6 +238,7 @@ private void updateTable() {
                 idNumber = startLetter + idNumberint;
 
                 personDB.insertPerson(idNumber, null, name);
+                permitDB.insertPermit(name, idNumber, null, null);
                 //System.out.println("Person Adding Successful!"); //debug test
                 personNameField.setText("");
                 updateTable();
