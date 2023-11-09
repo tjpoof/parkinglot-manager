@@ -108,6 +108,24 @@ public class PermitDB {
         ResultSet rs = stmt.executeQuery(selectSQL);
         return rs;
     }
+
+    public String searchPermitTable(String plate) throws SQLException{
+        String query = "SELECT * FROM Permits WHERE licensePlate = '" + plate + "';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(query);
+
+        String plateReturn = "Permit not found!";
+        String ownerID = rs.getString("idNumber");
+        String ownerName = personDB.searchPersonName(ownerID);
+
+        while(rs.next()) {
+            plateReturn = "Vehicle Found!\n" + "Owner Name: " + ownerName + "\nDate Created: " + rs.getString("dateCreated") + "\nPermit ID: "
+                    + rs.getInt("permitID") + "\nDuration: " + rs.getInt("duration") + " days";
+        }
+
+        return plateReturn;
+    }
+
     public ResultSet getPermits() throws SQLException {
         String selectSQL = "SELECT * from Permits";
         Statement stmt = conn.createStatement();
