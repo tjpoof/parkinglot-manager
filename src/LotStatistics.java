@@ -170,7 +170,7 @@ public class LotStatistics extends JPanel {
         this.add(lotStatusComboBox);
         this.add(comboBoxLabel);
         this.add(nameLabel);
-        this.dashTab.update();
+        this.dashTab.updateChart();
     }
 
     private class saveButton implements ActionListener {
@@ -190,7 +190,7 @@ public class LotStatistics extends JPanel {
                 lotNameField.setText("");
                 lotSizeField.setText("");
                 updateTable();
-                createTable(); // update table
+                createTable(); // updateChart table
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
             }

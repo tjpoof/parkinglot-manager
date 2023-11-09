@@ -17,12 +17,15 @@ public class PermitDB {
             conn = DriverManager.getConnection("jdbc:sqlite:csc205.db");
             System.out.println("Opened database connection!");
             createPermitTable();
-            if (checkId() < 1000){createIdNumberTable();} //holds next id num
+            if (checkId() < 1000) {
+                createIdNumberTable();
+            } //holds next id num
             System.out.println("increment IdNumber Table Created");
         } catch (SQLException e) {
             System.out.println("Error: PermitDB run() failed!");
         }
     }
+
     public void insertPermitTable(String parkingLot, String licensePlate, String idNumber, int permitID, int duration, String dateCreated) throws SQLException {
         String query = "INSERT INTO Permits(parkingLot, licensePlate, idNumber, permitID, duration, dateCreated) VALUES (?, ?, ?, ?, ?, ?);"; // default account
         PreparedStatement pstmt = conn.prepareStatement(query);
@@ -34,7 +37,7 @@ public class PermitDB {
         pstmt.setString(6, dateCreated);
     }
 
-    public void delete() throws SQLException{
+    public void delete() throws SQLException {
         try {
             String query = "DROP TABLE IF EXISTS ParkingLots, Persons, VehicleInfo, Permits;";
             Statement stmt = conn.createStatement();
@@ -46,9 +49,7 @@ public class PermitDB {
 
 
     /**
-     *
      * PERMIT TABLE CODE
-     *
      */
     // String personID, String permitID, String permitType, String permitExpiration
     public void createPermitTable() throws SQLException {
@@ -68,25 +69,25 @@ public class PermitDB {
         pstmt.executeUpdate();
     }
 
-    public void displayPermitTable() throws SQLException{
+    public void displayPermitTable() throws SQLException {
         String selectSQL = "SELECT * from Permits";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
 
         System.out.println("---------- PERMIT DB TABLE ----------");
         while (rs.next()) {
-            String row = "Name: " + rs.getString("name")  + " | Permit ID: " + rs.getString("permitID") + " | Permit Type: " +
+            String row = "Name: " + rs.getString("name") + " | Permit ID: " + rs.getString("permitID") + " | Permit Type: " +
                     rs.getString("permitType") + " | Expiration Date: " + rs.getString("permitExpiration");
             System.out.println(row);
         }
     }
 
-    public void removePermitForPerson(String permitID) throws SQLException{
+    public void removePermitForPerson(String permitID) throws SQLException {
         String query = "" + "DELETE FROM Permits WHERE permitID = '" + permitID + "';";
         Statement stmt = conn.createStatement();
         stmt.execute(query);
 
-        String query2 = "UPDATE Persons SET idNumber = 'N/A' WHERE idNumber = '" + permitID +"';";
+        String query2 = "UPDATE Persons SET idNumber = 'N/A' WHERE idNumber = '" + permitID + "';";
         stmt.execute(query2);
     }
 
@@ -109,7 +110,7 @@ public class PermitDB {
         return rs;
     }
 
-    public String searchPermitTable(String plate) throws SQLException{
+    public String searchPermitTable(String plate) throws SQLException {
         String query = "SELECT * FROM Permits WHERE licensePlate = '" + plate + "';";
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(query);
@@ -118,7 +119,7 @@ public class PermitDB {
         String ownerID = rs.getString("idNumber");
         String ownerName = personDB.searchPersonName(ownerID);
 
-        while(rs.next()) {
+        while (rs.next()) {
             plateReturn = "Vehicle Found!\n" + "Owner Name: " + ownerName + "\nDate Created: " + rs.getString("dateCreated") + "\nPermit ID: "
                     + rs.getInt("permitID") + "\nDuration: " + rs.getInt("duration") + " days";
         }
@@ -134,9 +135,8 @@ public class PermitDB {
     }
 
     /**
-     *
      * idNumber counter CODE
-     *
+     * <p>
      * Starts table and sets default start to 1000 then never runs again
      */
     public void createIdNumberTable() throws SQLException {
@@ -146,19 +146,20 @@ public class PermitDB {
         stat.execute(createTable);
         stat.close();
 
-        PreparedStatement ps =  conn.prepareStatement("insert into idCounter values(?, ?);");
+        PreparedStatement ps = conn.prepareStatement("insert into idCounter values(?, ?);");
 
-            ps.setInt(1, 1000); // id should be an int
-            ps.setInt(2, 1);
+        ps.setInt(1, 1000); // id should be an int
+        ps.setInt(2, 1);
         ps.executeUpdate();
 
     }
+
     // gets the next permit number then increments the number so it never duplicates
     public int getIdNumber() throws SQLException {
         String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(query);
-        int permit=1;
+        int permit = 1;
         while (rs.next()) {
             permit = rs.getInt("nextPermitID");
         }
@@ -169,24 +170,20 @@ public class PermitDB {
         return permit;
     }
 
-    public int checkId() throws SQLException{
+    public int checkId() throws SQLException {
 
-       try {
+        try {
 
-           String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
-           Statement stat = conn.createStatement();
-           ResultSet rs = stat.executeQuery(query);
-           int permit = 1;
-           while (rs.next()) {
-               permit = rs.getInt("nextPermitID");
-           }
-           return permit;
-       }
-       catch (SQLException ex){
-           return -1;
+            String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
+            Statement stat = conn.createStatement();
+            ResultSet rs = stat.executeQuery(query);
+            int permit = 1;
+            while (rs.next()) {
+                permit = rs.getInt("nextPermitID");
+            }
+            return permit;
+        } catch (SQLException ex) {
+            return -1;
         }
-
     }
-
-
 }

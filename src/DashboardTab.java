@@ -19,12 +19,11 @@ public class DashboardTab extends JPanel {
     JButton addButton;
     JButton removeButton;
     JButton editButton;
-    JTextField searchField;  // Add the search field
-    JButton searchButton;    // Add the search button
-    JTextArea searchResults; // Add the area for search result
+    JTextField searchField;
+    JButton searchButton;
+    JTextArea searchResults;
 
     public DashboardTab(PermitDB permitDB, LotDB lotDB) {
-        //my dumbass stuff
         this.permitDB = permitDB;
         setLayout(null);
         p = new PieChart(lotDB);
@@ -95,10 +94,7 @@ public class DashboardTab extends JPanel {
             }
         });
 
-        // Create a panel with a titled border for displaying "Violations"
         JPanel violationsPanel = new JPanel();
-        //titledBorder = BorderFactory.createTitledBorder("Violations");
-        // violationsPanel.setBorder(titledBorder);
         violationsPanel.setBounds(520, 190, 240, 170);
 
         // Add the components to the tab
@@ -110,7 +106,6 @@ public class DashboardTab extends JPanel {
         this.add(violationsPanel);
         setVisible(true);
 
-        // ActionListener for the search button
         searchButton.addActionListener(new SearchVehicleButton());
     }
 
@@ -129,8 +124,7 @@ public class DashboardTab extends JPanel {
         }
     }
 
-
-    public void update() {
+    public void updateChart() {
         this.remove(p);
         p.createPieChart();
         this.add(p);

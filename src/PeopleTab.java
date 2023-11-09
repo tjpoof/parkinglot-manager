@@ -244,7 +244,7 @@ private void createTable() {
                 //System.out.println("Person Adding Successful!"); //debug test
                 personNameField.setText("");
                 updateTable();
-                createTable(); // update table
+                createTable(); // updateChart table
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
 
@@ -259,7 +259,7 @@ private void createTable() {
             search = true;
             searchpersonNameField.setText("");
             updateTable();
-            createTable(); // update table
+            createTable(); // updateChart table
 
 
         }
@@ -271,7 +271,7 @@ private void createTable() {
 
             search = false;
             updateTable();
-            createTable(); // update table
+            createTable(); // updateChart table
 
 
         }

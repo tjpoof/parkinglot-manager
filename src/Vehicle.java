@@ -16,7 +16,6 @@ import java.sql.SQLException;
 
 public class Vehicle extends JPanel {
 
-
     private final JLabel removeVehicleTitleLabel;
     private static VehicleDB DB;
     private static JScrollPane jsp;
