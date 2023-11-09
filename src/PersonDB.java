@@ -62,6 +62,7 @@ public class PersonDB {
         ResultSet rs = stmt.executeQuery(selectSQL);
 
         String name = rs.getString("name");
+        stmt.close();
         return name;
     }
 

@@ -91,14 +91,15 @@ public class ViolationManagement extends JPanel {
                 String violationType = (String) violationComboBox.getSelectedItem();
                 String description = "Add your description here"; // You can customize this
                 Calendar  day = Calendar.getInstance();
-                String date = "2023-11-08"; // You can customize the date
+                //String date = "2023-11-08"; // You can customize the date
                 String tempDateAfter = sdformat.format(day.getTime());
 
-                violationDB.addViolation(plate, violationType, tempDateAfter);
+                violationDB.addViolation( plate, violationType, tempDateAfter);
                 System.out.println("Violation Adding Successful!");
                 plateNumberField.setText("");
-                display.setText(vehicleDB.searchVehicleTable(plate));
+                //display.setText(vehicleDB.searchVehicleTable(plate));
                 announcerDisplay.setText("Violation Adding Successful!");
+                //violationDB.displayViolationTable();
             } catch (SQLException ex) {
                 System.out.print("Violation Adding Failed!");
                 announcerDisplay.setText("Violation Adding Failed!");
@@ -148,11 +149,12 @@ public class ViolationManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = plateNumberField.getText();
+                System.out.println("got here");
                 String vehicleInfo = vehicleDB.searchVehicleTable(plate);
 
                 System.out.println(vehicleInfo);
                 display.setText(vehicleInfo);
-
+                violationDB.displayViolationTable();
                 plateNumberField.setText("");
             } catch (SQLException ex) {
                 System.out.print("Vehicle Search Failed!");

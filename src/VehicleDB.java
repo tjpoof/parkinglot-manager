@@ -59,8 +59,9 @@ public class VehicleDB extends PersonDB {
             plateRet = "Vehicle Found!\nOwner Name: " + ownerName + "\nLicense Plate: " + rs.getString("licensePlate") + "\nMake: " + rs.getString("make")
                     + "\nModel: " + rs.getString("model");
         }
-
+        stmt.close();
         return plateRet;
+
     }
 
     public ResultSet searchVehicleTableById(String idNum) throws SQLException {

@@ -16,18 +16,20 @@ public class ViolationDB {
     }
 
     public void createViolationTable() throws SQLException {
+        //int id=1000;
         String createTable = "CREATE TABLE IF NOT EXISTS ViolationInfo " +
-                "(id INTEGER PRIMARY KEY AUTOINCREMENT, licensePlate VARCHAR(7), description VARCHAR(255), date VARCHAR(10));";
+                "(licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10));";
+        //id INTEGER PRIMARY KEY AUTOINCREMENT,
         Statement stmt = conn.createStatement();
         stmt.execute(createTable);
     }
 
-    public void addViolation(String licensePlate, String description, String date) throws SQLException {
-        String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, date) VALUES (?, ?, ?);";
+    public void addViolation(String licensePlate, String description, String dateOccured) throws SQLException {
+        String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, dateOccured) VALUES (?, ?, ?);";
         PreparedStatement pstmt = conn.prepareStatement(insertViolation);
         pstmt.setString(1, licensePlate);
         pstmt.setString(2, description);
-        pstmt.setString(3, date);
+        pstmt.setString(3, dateOccured);
         pstmt.executeUpdate();
         pstmt.close();
     }
@@ -39,8 +41,8 @@ public class ViolationDB {
 
         System.out.println("---------- VIOLATION DB TABLE ----------");
         while (rs.next()) {
-            String violation = "ID: " + rs.getInt("id") + " | License Plate: " + rs.getString("licensePlate") +
-                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("date");
+            String violation =  " | License Plate: " + rs.getString("licensePlate") +
+                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured");
             System.out.println(violation);
         }
     }
