@@ -9,6 +9,7 @@ public class ViolationManagement extends JPanel {
     private final JLabel plateNumberLabel, violationLabel;
     private final JTextField plateNumberField;
     private final JComboBox<String> violationComboBox;
+    private JComboBox lotsComboBox;
     private final JButton addViolationButton, deleteViolationButton, renewViolationButton, searchVehicleButton;
     private final JTextPane display;
     private final JScrollPane jsp;
@@ -17,7 +18,7 @@ public class ViolationManagement extends JPanel {
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
 
-    public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB) {
+    public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB) {
         this.vehicleDB = vehicleDB;
         this.violationDB = violationDB;
         this.setLayout(null);
@@ -34,6 +35,10 @@ public class ViolationManagement extends JPanel {
         String[] violationTypes = {" ", "Handicap", "Illegal Parking", "Expired Parking"};
         violationComboBox = new JComboBox<>(violationTypes);
         violationComboBox.setBounds(200, 83, 180, 25);
+
+        String[] lotsBox = {" ", "Handicap", "Illegal Parking", "Expired Parking"};
+        lotsComboBox = new JComboBox<>(lotsBox);
+        lotsComboBox.setBounds(200, 83, 180, 25);
 
         addViolationButton = new JButton("Add Violation");
         addViolationButton.addActionListener(new AddViolationButton());

@@ -35,7 +35,7 @@ public class ParkingDriver {
         JPanel tab3 = new PeopleTab(PermitDB, PersonDB, VehicleDB);
         JPanel tab4 = new LotStatistics(LotDB);
 
-        JPanel tab5 = new ViolationManagement(VehicleDB, ViolationDB);
+        JPanel tab5 = new ViolationManagement(VehicleDB, ViolationDB, LotDB);
         //JPanel tab8 = new DebugTab(PermitDB);
 
 
