@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
+import java.util.Calendar;
+import java.text.SimpleDateFormat;
 
 public class ViolationManagement extends JPanel {
     private final JLabel plateNumberLabel, violationLabel;
@@ -17,11 +19,13 @@ public class ViolationManagement extends JPanel {
     private final ViolationDB violationDB;
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
+    SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
 
     public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB) {
         this.vehicleDB = vehicleDB;
         this.violationDB = violationDB;
         this.setLayout(null);
+
 
         plateNumberLabel = new JLabel("Enter Plate Number");
         plateNumberLabel.setBounds(10, 20, 300, 100);
@@ -86,9 +90,11 @@ public class ViolationManagement extends JPanel {
                 String plate = plateNumberField.getText();
                 String violationType = (String) violationComboBox.getSelectedItem();
                 String description = "Add your description here"; // You can customize this
+                Calendar  day = Calendar.getInstance();
                 String date = "2023-11-08"; // You can customize the date
+                String tempDateAfter = sdformat.format(day.getTime());
 
-                violationDB.addViolation(plate, description, date);
+                violationDB.addViolation(plate, violationType, tempDateAfter);
                 System.out.println("Violation Adding Successful!");
                 plateNumberField.setText("");
                 display.setText(vehicleDB.searchVehicleTable(plate));

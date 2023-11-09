@@ -29,6 +29,7 @@ public class ViolationDB {
         pstmt.setString(2, description);
         pstmt.setString(3, date);
         pstmt.executeUpdate();
+        pstmt.close();
     }
 
     public void displayViolationTable() throws SQLException {
