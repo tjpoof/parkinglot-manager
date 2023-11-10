@@ -5,9 +5,11 @@
 package src;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class DashboardTab extends JPanel {
@@ -16,18 +18,27 @@ public class DashboardTab extends JPanel {
     PermitDB permitDB;
     PieChart p;
     JTextPane textPane;
-    JButton addButton;
-    JButton removeButton;
-    JButton editButton;
-    JTextField searchField;
-    JButton searchButton;
-    JTextArea searchResults;
+    ResultSet resultSet;
 
-    public DashboardTab(PermitDB permitDB, LotDB lotDB) {
+    JTextPane lotStatsPane;
+
+    ViolationDB violationDB;
+
+    JTable table;
+    JScrollPane tableScrollPane;
+
+    JScrollPane textInfoScroll;
+    JButton refreshButton;
+
+    public DashboardTab(PermitDB permitDB, LotDB lotDB, ViolationDB violationDB) {
+
+
         this.permitDB = permitDB;
+        this.violationDB = violationDB;
+
         setLayout(null);
         p = new PieChart(lotDB);
-        p.setBounds(720, 11, 300, 300);
+        p.setBounds(10, 50, 300, 300);
         homePanelTitleLabel = new JLabel("Welcome to the premium vehicle management software. Serving valued customers since 1993"); // ***home page***
         homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
         //homePanelTitleLabel.setBounds(10, 11, 600, 42);
@@ -35,92 +46,77 @@ public class DashboardTab extends JPanel {
         homePanelTitleLabel.setBounds(10, 11, 750, 42);
         this.add(homePanelTitleLabel);
 
-        // Create a JTextField for entering the search query
-        searchField = new JTextField();
-        searchField.setBounds(10, 370, 170, 30);
-        this.add(searchField);
+        lotStatsPane = new JTextPane();
+        lotStatsPane.setEditable(false);
+        lotStatsPane.setText("Fill test: \nLot A: 3 Violations\nLot B: 30 violations \nLot C: 27 violations\nLot D: 456 Violations all caused by Tau");
 
-        // Create a JButton for performing the search
-        searchButton = new JButton("Search");
-        searchButton.setBounds(187, 370, 80, 30);
-        this.add(searchButton);
+        textInfoScroll = new JScrollPane(lotStatsPane);
+        textInfoScroll.setBounds(15,350, 293, 100);
 
-        // Create a JTextArea to display the search results
-        searchResults = new JTextArea();
-        searchResults.setEditable(false);
-        searchResults.setBounds(10, 410, 250, 200);
-        this.add(searchResults);
+        createTable();
 
-        // Create a JTextPane for displaying violations
-        textPane = new JTextPane();
-        textPane.setEditable(false);
-        textPane.setBounds(10, 60, 250, 300);
-
-        // Create buttons for adding, removing, and editing violations
-        addButton = new JButton("Add Violation");
-        addButton.setBounds(270, 60, 120, 30);
-
-        removeButton = new JButton("Remove Violation");
-        removeButton.setBounds(270, 100, 120, 30);
-
-        editButton = new JButton("Edit Violation");
-        editButton.setBounds(270, 140, 120, 30);
-
-        // Set the text for the JTextPane (you can load actual violation data here)
-        String text = "Tester";
-        textPane.setText(text);
-
-        // ActionListener for the add button
-        addButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Implement code to add a violation when the button is clicked
-            }
-        });
-
-        // ActionListener for the remove button
-        removeButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Implement code to remove a violation when the button is clicked
-            }
-        });
-
-        // ActionListener for the edit button
-        editButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // Implement code to edit a violation when the button is clicked
-            }
-        });
-
-        JPanel violationsPanel = new JPanel();
-        violationsPanel.setBounds(520, 190, 240, 170);
+        refreshButton = new JButton("refresh");
+        refreshButton.setBounds(715, 400, 100, 20);
+        refreshButton.addActionListener(new RefreshButton());
 
         // Add the components to the tab
         this.add(homePanelTitleLabel);
-        this.add(textPane);
-        this.add(addButton);
-        this.add(removeButton);
-        this.add(editButton);
-        this.add(violationsPanel);
+        this.add(textInfoScroll);
+        this.add(refreshButton);
         setVisible(true);
 
-        searchButton.addActionListener(new SearchVehicleButton());
     }
 
-    private class SearchVehicleButton implements ActionListener {
+    private void createTable() {
+        Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
+        Object columnNames[] = {"id","License Plate", "Type", "Date"};
+        String spacer = "               ";
+        // create a table model and table based on it
+
+
+        DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        mTableModel.removeRow(0);
+        Object[] rows;
+
+
+            try {
+                resultSet = violationDB.getViolationsByRecency();
+                while (resultSet.next()) {
+                    // add the values to the temporary row
+                    rows = new Object[]{resultSet.getString("id"), resultSet.getString("licensePlate"), resultSet.getString("description"), resultSet.getString("dateOccured")};
+                    // add the temp row to the table
+                    mTableModel.addRow(rows);
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+            }
+
+        table = new JTable(mTableModel);
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        tableScrollPane = new JScrollPane(table);
+        tableScrollPane.setBounds(500, 50, 500, 300);
+        int A = this.getWidth();
+        int B = this.getHeight();
+        table.setSize(A, B);
+
+        table.getColumnModel().getColumn(0).setPreferredWidth(130);
+        table.getColumnModel().getColumn(1).setPreferredWidth(130);
+        table.getColumnModel().getColumn(2).setPreferredWidth(130);
+        this.add(tableScrollPane);
+
+    }
+
+    private class RefreshButton implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
-            try {
-                String plate = searchField.getText();
-                String vehicleInfo = permitDB.searchPermitTable(plate);
-                System.out.println(vehicleInfo);
-                searchResults.setText(vehicleInfo);
-                searchField.setText("");
-            } catch (SQLException ex) {
-                System.out.print("Vehicle Search Failed!");
-            }
+            createTable();
         }
     }
 

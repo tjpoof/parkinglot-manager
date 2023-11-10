@@ -63,5 +63,16 @@ public class ViolationDB extends PersonDB{
         return pstmt.executeQuery();
     }
 
+    public ResultSet getViolations() throws SQLException {
+        String selectSQL = "SELECT * FROM ViolationInfo ORDER BY UPPER(id) ASC;";
+        Statement stmt = conn.createStatement();
+        return stmt.executeQuery(selectSQL);
+    }
+
+    public ResultSet getViolationsByRecency() throws SQLException {
+        String selectSQL = "SELECT * FROM ViolationInfo ORDER BY UPPER(dateOccured) ASC;";
+        Statement stmt = conn.createStatement();
+        return stmt.executeQuery(selectSQL);
+    }
 
 }
