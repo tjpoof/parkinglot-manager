@@ -35,9 +35,8 @@ public class ViolationDB extends PersonDB{
     }
 
     public void deleteViolation(String licensePlate) throws SQLException {
-        String delEntry = "DELETE FROM ViolationInfo WHERE licensePlate = ?";
+        String delEntry = "DELETE FROM ViolationInfo WHERE licensePlate = '" + licensePlate + "';";
         PreparedStatement pstmt = conn.prepareStatement(delEntry);
-        pstmt.setString(1, licensePlate);
         pstmt.executeUpdate();
         pstmt.close();
 
