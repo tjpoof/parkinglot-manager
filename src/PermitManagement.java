@@ -90,6 +90,7 @@ public class PermitManagement extends JPanel {
                 System.out.println("Table Making Failed!");
             }
         }
+
         table = new JTable(mTableModel);
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
