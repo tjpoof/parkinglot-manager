@@ -82,7 +82,7 @@ public class PermitManagement extends JPanel {
             try {
                 rs = permitDB.getPermits();
                 while (rs.next()) {
-                    rows = new Object[]{rs.getString("name"), "Permit", rs.getString("permitID"), rs.getString("permitType"),
+                    rows = new Object[]{rs.getString("name"), "           \u270E", rs.getString("permitID"), rs.getString("permitType"),
                             rs.getString("permitExpiration"), "           [X]"};
                     mTableModel.addRow(rows);
                 }
