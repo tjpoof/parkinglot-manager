@@ -20,9 +20,11 @@ public class Permit extends JPanel {
     private final JButton saveChangesButton;
     private final JButton cancelChangesButton;
     String permitID;
-    public Permit(PermitDB permitDB, String permitID) {
+    String name;
+    public Permit(PermitDB permitDB, String permitID, String name) {
         this.permitDB = permitDB;
         this.permitID = permitID;
+        this.name = name;
         setLayout(null);
 
         titleLabel = new JLabel("Modify Permit Here");
@@ -80,7 +82,11 @@ public class Permit extends JPanel {
             String newPermitType = permitTypeComboBox.getSelectedItem().toString();
             if (newPermitType != "") {
                 try {
+                    char startLetter = newPermitType.charAt(0);
                     permitDB.setPermitType(permitID, newPermitType);
+                    int newIDNumber = permitDB.getIdNumber();
+                    String newPermitID = String.valueOf(startLetter) + String.valueOf(newIDNumber);
+                    permitDB.setPermitID(name, permitID, newPermitID);
                 } catch (SQLException ex) {
                     System.out.println("Could not set permit type.");
                 }

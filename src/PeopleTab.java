@@ -169,15 +169,17 @@ private void createTable() {
                 if (col == deleteCol) {
 
                     String remove = "";
+                    String name = "";
                     try {
                         remove = table.getModel().getValueAt(row, 2).toString();
+                        name = table.getModel().getValueAt(row,0).toString();
 
                     } catch (NumberFormatException e) {
                         System.out.println("Parse Error");
                     }
                     try {
                         vehicleDB.deleteAllVehiclesForPerson(remove);
-                        permitDB.removePermitForPerson(remove);
+                        permitDB.removePermitEntry(name, remove);
                         personDB.deletePersonEntry(remove);
                         updateTable();
                         createTable();

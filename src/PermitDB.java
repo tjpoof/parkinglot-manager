@@ -83,12 +83,25 @@ public class PermitDB {
     }
 
     public void removePermitForPerson(String permitID) throws SQLException {
-        String query = "" + "DELETE FROM Permits WHERE permitID = '" + permitID + "';";
         Statement stmt = conn.createStatement();
+
+        String typeReset = "UPDATE Permits SET permitType = '' WHERE permitID = '" + permitID + "';";
+        stmt.execute(typeReset);
+
+        String expirationReset = "UPDATE Permits SET permitExpiration = '' WHERE permitID = '" + permitID + "';";
+        stmt.execute(expirationReset);
+
+        String query = "UPDATE Permits SET permitID = 'N/A' WHERE permitID = '" + permitID + "';";
         stmt.execute(query);
 
-        String query2 = "UPDATE Persons SET idNumber = 'N/A' WHERE idNumber = '" + permitID + "';";
+        String query2 = "UPDATE Persons SET idNumber = 'N/A' WHERE idNumber = '" + permitID +"';";
         stmt.execute(query2);
+    }
+
+    public void removePermitEntry(String name, String permitID) throws SQLException {
+        String query = "DELETE FROM Permits WHERE (permitID = '" + permitID + "' AND name = '" + name + "');";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
     }
 
     public void setPermitType(String permitID, String permitType) throws SQLException {
@@ -101,6 +114,15 @@ public class PermitDB {
         String query = "UPDATE Permits SET permitExpiration = '" + permitExpiration + "' WHERE permitID = '" + permitID + "';";
         Statement stmt = conn.createStatement();
         stmt.execute(query);
+    }
+
+    public void setPermitID(String name, String oldPermitID, String newPermitID) throws SQLException {
+        String query = "UPDATE Permits SET permitID = '" + newPermitID + "' WHERE permitID = '" + oldPermitID + "' AND name = '" + name + "';";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
+
+        String query2 = "UPDATE Persons SET idNumber = '" + newPermitID + "' WHERE idNumber = '" + oldPermitID + "' AND name = '" + name + "';";
+        stmt.execute(query2);
     }
 
     public ResultSet getPermitSearch(String searchKey) throws SQLException {
