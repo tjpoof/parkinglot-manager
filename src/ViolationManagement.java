@@ -13,7 +13,7 @@ public class ViolationManagement extends JPanel {
     private final JTextField plateNumberField;
     private final JComboBox<String> violationComboBox;
     private JComboBox lotsComboBox;
-    private final JButton addViolationButton, deleteViolationButton, renewViolationButton, searchVehicleButton;
+    private final JButton addViolationButton, deleteViolationButton, searchVehicleButton;
     private final JTextPane display;
     private final JScrollPane jsp;
     private final VehicleDB vehicleDB;
@@ -23,10 +23,6 @@ public class ViolationManagement extends JPanel {
     private final JScrollPane announcerJSP;
     private final JComboBox lotsSelector;
     static DefaultComboBoxModel list;
-
-    //ResultSet rs;
-
-
     SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
 
     public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB) {
@@ -49,10 +45,6 @@ public class ViolationManagement extends JPanel {
         violationComboBox = new JComboBox<>(violationTypes);
         violationComboBox.setBounds(200, 83, 180, 25);
 
-        //String[] lotsBox = {" ", "Handicap", "Illegal Parking", "Expired Parking"};
-        //lotsComboBox = new JComboBox<>(lotsBox);
-        //lotsComboBox.setBounds(200, 83, 180, 25);
-
         addViolationButton = new JButton("Add Violation");
         addViolationButton.addActionListener(new AddViolationButton());
         addViolationButton.setBounds(10, 110, 180, 25);
@@ -60,10 +52,6 @@ public class ViolationManagement extends JPanel {
         deleteViolationButton = new JButton("Remove Violation");
         deleteViolationButton.addActionListener(new RemoveViolationButton());
         deleteViolationButton.setBounds(10, 138, 180, 25);
-
-        renewViolationButton = new JButton("Renew Violation");
-        renewViolationButton.addActionListener(new RenewViolationButton());
-        renewViolationButton.setBounds(10, 166, 180, 25);
 
         searchVehicleButton = new JButton("Search for Vehicle");
         searchVehicleButton.addActionListener(new SearchVehicleButton());
@@ -93,7 +81,6 @@ public class ViolationManagement extends JPanel {
         this.add(violationComboBox);
         this.add(addViolationButton);
         this.add(deleteViolationButton);
-        //this.add(renewViolationButton);
         this.add(searchVehicleButton);
         this.add(jsp);
         this.add(announcerJSP);
@@ -107,17 +94,15 @@ public class ViolationManagement extends JPanel {
             try {
                 String plate = plateNumberField.getText();
                 String violationType = (String) violationComboBox.getSelectedItem();
-                String description = "Add your description here"; // You can customize this
                 Calendar  day = Calendar.getInstance();
-                //String date = "2023-11-08"; // You can customize the date
                 String tempDateAfter = sdformat.format(day.getTime());
 
                 violationDB.addViolation( plate, violationType, tempDateAfter);
                 System.out.println("Violation Adding Successful!");
                 plateNumberField.setText("");
-                //display.setText(vehicleDB.searchVehicleTable(plate));
+                display.setText(vehicleDB.searchVehicleTable(plate));
                 announcerDisplay.setText("Violation Adding Successful!");
-                //violationDB.displayViolationTable();
+                violationDB.displayViolationTable();
             } catch (SQLException ex) {
                 System.out.print("Violation Adding Failed!");
                 announcerDisplay.setText("Violation Adding Failed!");
@@ -131,6 +116,7 @@ public class ViolationManagement extends JPanel {
                 String plate = plateNumberField.getText();
                 int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove the violation for this plate " + plate + "?");
                 if (result == JOptionPane.YES_OPTION) {
+                    violationDB.deleteViolation(plate);
                     // Remove violation from the ViolationDB
                     // You need to implement the logic to find and delete the violation based on plate
                     System.out.println("Violation Removal Failed!");
@@ -143,22 +129,6 @@ public class ViolationManagement extends JPanel {
             } catch (SQLException ex) {
                 System.out.print("Violation Removal Failed!");
                 announcerDisplay.setText("Violation Removal Failed!");
-            }
-        }
-    }
-
-    private class RenewViolationButton implements ActionListener { //remove
-        public void actionPerformed(ActionEvent e) {
-            try {
-                String plate = plateNumberField.getText();
-                // Renew violation for the vehicle based on plate
-                System.out.println("Violation Renewal Successful!");
-                plateNumberField.setText("");
-                display.setText(vehicleDB.searchVehicleTable(plate));
-                announcerDisplay.setText("Violation Renewal Successful!");
-            } catch (SQLException ex) {
-                System.out.print("Violation Renewal Failed!");
-                announcerDisplay.setText("Violation Renewal Failed!");
             }
         }
     }

@@ -2,7 +2,7 @@ package src;
 
 import java.sql.*;
 
-public class ViolationDB {
+public class ViolationDB extends PersonDB{
     Connection conn = null;
 
     public ViolationDB() {
@@ -16,10 +16,10 @@ public class ViolationDB {
     }
 
     public void createViolationTable() throws SQLException {
-        //int id=1000;
+
         String createTable = "CREATE TABLE IF NOT EXISTS ViolationInfo " +
                 "(licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10));";
-        //id INTEGER PRIMARY KEY AUTOINCREMENT,
+
         Statement stmt = conn.createStatement();
         stmt.execute(createTable);
     }
@@ -32,6 +32,15 @@ public class ViolationDB {
         pstmt.setString(3, dateOccured);
         pstmt.executeUpdate();
         pstmt.close();
+    }
+
+    public void deleteViolation(String licensePlate) throws SQLException {
+        String delEntry = "DELETE FROM ViolationInfo WHERE licensePlate = ?";
+        PreparedStatement pstmt = conn.prepareStatement(delEntry);
+        pstmt.setString(1, licensePlate);
+        pstmt.executeUpdate();
+        pstmt.close();
+
     }
 
     public void displayViolationTable() throws SQLException {
@@ -54,10 +63,5 @@ public class ViolationDB {
         return pstmt.executeQuery();
     }
 
-    public void deleteViolation(int violationId) throws SQLException {
-        String delEntry = "DELETE FROM ViolationInfo WHERE id = ?";
-        PreparedStatement pstmt = conn.prepareStatement(delEntry);
-        pstmt.setInt(1, violationId);
-        pstmt.executeUpdate();
-    }
+
 }
