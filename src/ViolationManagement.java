@@ -119,12 +119,12 @@ public class ViolationManagement extends JPanel {
                     violationDB.deleteViolation(plate);
                     // Remove violation from the ViolationDB
                     // You need to implement the logic to find and delete the violation based on plate
-                    System.out.println("Violation Removal Failed!");
+                    System.out.println("Violation Removal Failed!");// always says fails
                     plateNumberField.setText("");
                     display.setText(vehicleDB.searchVehicleTable(plate));
-                    announcerDisplay.setText("Violation Removal Successful!");
+                    announcerDisplay.setText("Violation Removal Successful!");// always says successfull
                     display.setText("");
-                    plateNumberField.setText("");
+
                 }
             } catch (SQLException ex) {
                 System.out.print("Violation Removal Failed!");
@@ -143,7 +143,7 @@ public class ViolationManagement extends JPanel {
                 System.out.println(vehicleInfo);
                 display.setText(vehicleInfo);
                 violationDB.displayViolationTable();
-                plateNumberField.setText("");
+               // plateNumberField.setText("");
             } catch (SQLException ex) {
                 System.out.print("Vehicle Search Failed!");
             }
