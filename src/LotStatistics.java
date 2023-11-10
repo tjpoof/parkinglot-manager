@@ -191,6 +191,7 @@ public class LotStatistics extends JPanel {
                 lotSizeField.setText("");
                 updateTable();
                 createTable(); // updateChart table
+                ViolationManagement.updateComboBox();
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
             }

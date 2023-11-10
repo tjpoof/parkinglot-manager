@@ -3,6 +3,7 @@ package src;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Calendar;
 import java.text.SimpleDateFormat;
@@ -17,13 +18,21 @@ public class ViolationManagement extends JPanel {
     private final JScrollPane jsp;
     private final VehicleDB vehicleDB;
     private final ViolationDB violationDB;
+    private static LotDB lotDB;
     private final JTextPane announcerDisplay;
     private final JScrollPane announcerJSP;
+    private final JComboBox lotsSelector;
+    static DefaultComboBoxModel list;
+
+    //ResultSet rs;
+
+
     SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
 
     public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB) {
         this.vehicleDB = vehicleDB;
         this.violationDB = violationDB;
+        this.lotDB = lotDB;
         this.setLayout(null);
 
 
@@ -40,9 +49,9 @@ public class ViolationManagement extends JPanel {
         violationComboBox = new JComboBox<>(violationTypes);
         violationComboBox.setBounds(200, 83, 180, 25);
 
-        String[] lotsBox = {" ", "Handicap", "Illegal Parking", "Expired Parking"};
-        lotsComboBox = new JComboBox<>(lotsBox);
-        lotsComboBox.setBounds(200, 83, 180, 25);
+        //String[] lotsBox = {" ", "Handicap", "Illegal Parking", "Expired Parking"};
+        //lotsComboBox = new JComboBox<>(lotsBox);
+        //lotsComboBox.setBounds(200, 83, 180, 25);
 
         addViolationButton = new JButton("Add Violation");
         addViolationButton.addActionListener(new AddViolationButton());
@@ -65,6 +74,14 @@ public class ViolationManagement extends JPanel {
         jsp.setBounds(450, 60, 229, 250);
         display.setEditable(false);
 
+         list = new DefaultComboBoxModel();
+
+        updateComboBox();// set up the list for the first time
+
+        lotsSelector = new JComboBox(list);
+        lotsSelector.setBounds(10, 283, 180, 25);
+        lotsSelector.addActionListener(new lotsSelectorListener());
+
         announcerDisplay = new JTextPane();
         announcerJSP = new JScrollPane(announcerDisplay);
         announcerJSP.setBounds(450, 28, 229, 30);
@@ -80,6 +97,7 @@ public class ViolationManagement extends JPanel {
         this.add(searchVehicleButton);
         this.add(jsp);
         this.add(announcerJSP);
+        this.add(lotsSelector);
 
         setVisible(true);
     }
@@ -161,4 +179,35 @@ public class ViolationManagement extends JPanel {
             }
         }
     }
+    private class lotsSelectorListener implements ActionListener { //remove
+        public void actionPerformed(ActionEvent e) {
+
+               //updateComboBox();
+        }
+    }
+
+
+    public static void updateComboBox() {
+
+        //update list after adding a new lot
+        ResultSet rs = null;
+        String lotNames;
+        try {
+            list.removeAllElements();
+
+            rs = lotDB.getLotNames();
+
+            while(rs.next()) {
+                lotNames = rs.getString("lotName");
+                list.addElement(lotNames);
+            }
+
+        } catch (SQLException ex) {
+            System.out.print("Lot name combo box Failed!");
+        }
+
+    }//end update
+
+
+
 }
