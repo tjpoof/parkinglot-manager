@@ -18,12 +18,13 @@ public class ViolationDB extends PersonDB{
     public void createViolationTable() throws SQLException {
 
         String createTable = "CREATE TABLE IF NOT EXISTS ViolationInfo " +
-                "(licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10));";
+                "(id INTEGER PRIMARY KEY AUTOINCREMENT, licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10));";
 
         Statement stmt = conn.createStatement();
         stmt.execute(createTable);
-    }
+        String setInitialId = "INSERT INTO ViolationInfo (id, licensePlate, description, dateOccured) VALUES (1000, '', '', '');";
 
+    }
     public void addViolation(String licensePlate, String description, String dateOccured) throws SQLException {
         String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, dateOccured) VALUES (?, ?, ?);";
         PreparedStatement pstmt = conn.prepareStatement(insertViolation);
