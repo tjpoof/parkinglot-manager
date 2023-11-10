@@ -105,9 +105,9 @@ private void createTable() {
     };
 
     mTableModel.removeRow(0);
-//int pencil = "\u270F";
+//String pencil = "\u270E";
     Object[] rows;
-//"Vehicles"
+
     if (search == true) {
             try {
                 rs = personDB.getPeopleSearch(searchKey);
@@ -236,7 +236,7 @@ private void createTable() {
                 String name = personNameField.getText();
 
                 int idNumberint = permitDB.getIdNumber();
-                //Integer.toString(idNumberint);
+
                 idNumber = startLetter + idNumberint;
 
                 personDB.insertPerson(idNumber, null, name);

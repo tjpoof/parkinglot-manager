@@ -76,7 +76,7 @@ public class ViolationManagement extends JPanel {
         this.add(violationComboBox);
         this.add(addViolationButton);
         this.add(deleteViolationButton);
-        this.add(renewViolationButton);
+        //this.add(renewViolationButton);
         this.add(searchVehicleButton);
         this.add(jsp);
         this.add(announcerJSP);
@@ -129,7 +129,7 @@ public class ViolationManagement extends JPanel {
         }
     }
 
-    private class RenewViolationButton implements ActionListener {
+    private class RenewViolationButton implements ActionListener { //remove
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = plateNumberField.getText();
