@@ -137,7 +137,7 @@ public class ViolationManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = plateNumberField.getText();
-                System.out.println("got here");
+
                 String vehicleInfo = vehicleDB.searchVehicleTable(plate);
 
                 System.out.println(vehicleInfo);
