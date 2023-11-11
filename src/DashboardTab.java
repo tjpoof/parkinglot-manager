@@ -14,21 +14,20 @@ import java.sql.SQLException;
 
 public class DashboardTab extends JPanel {
 
-    JLabel homePanelTitleLabel;
-    PermitDB permitDB;
-    PieChart p;
-    JTextPane textPane;
-    ResultSet resultSet;
+    private JLabel homePanelTitleLabel;
+    private PermitDB permitDB;
+    private PieChart p;
+    private ResultSet resultSet;
 
-    JTextPane lotStatsPane;
+    private JTextPane lotStatsPane;
 
-    ViolationDB violationDB;
+    private ViolationDB violationDB;
 
-    JTable table;
-    JScrollPane tableScrollPane;
+    private JTable table;
+    private JScrollPane tableScrollPane;
 
-    JScrollPane textInfoScroll;
-    JButton refreshButton;
+    private JScrollPane textInfoScroll;
+    private JButton refreshButton;
 
     public DashboardTab(PermitDB permitDB, LotDB lotDB, ViolationDB violationDB) {
 
@@ -41,7 +40,6 @@ public class DashboardTab extends JPanel {
         p.setBounds(10, 50, 300, 300);
         homePanelTitleLabel = new JLabel("Welcome to the premium vehicle management software. Serving valued customers since 1993"); // ***home page***
         homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
-        //homePanelTitleLabel.setBounds(10, 11, 600, 42);
         this.add(p);
         homePanelTitleLabel.setBounds(10, 11, 750, 42);
         this.add(homePanelTitleLabel);

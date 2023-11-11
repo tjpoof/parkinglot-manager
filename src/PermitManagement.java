@@ -12,10 +12,10 @@ public class PermitManagement extends JPanel {
     private final JTextField searchPersonNameField;
     private final JButton searchButton;
     private final JButton resetTableButton;
-    JScrollPane jsp;
-    ResultSet rs;
-    ResultSet searchRS;
-    JTable table;
+    private JScrollPane jsp;
+    private ResultSet rs;
+    private ResultSet searchRS;
+    private JTable table;
     private static PersonDB personDB;
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;

@@ -3,7 +3,7 @@ package src;
 import java.sql.*;
 
 public class ViolationDB extends PersonDB{
-    Connection conn = null;
+    private Connection conn = null;
 
     public ViolationDB() {
         try {
@@ -54,19 +54,6 @@ public class ViolationDB extends PersonDB{
                     " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured");
             System.out.println(violation);
         }
-    }
-
-    public ResultSet getViolationsByLicensePlate(String licensePlate) throws SQLException {
-        String selectSQL = "SELECT * FROM ViolationInfo WHERE licensePlate = ?";
-        PreparedStatement pstmt = conn.prepareStatement(selectSQL);
-        pstmt.setString(1, licensePlate);
-        return pstmt.executeQuery();
-    }
-
-    public ResultSet getViolations() throws SQLException {
-        String selectSQL = "SELECT * FROM ViolationInfo ORDER BY UPPER(id) ASC;";
-        Statement stmt = conn.createStatement();
-        return stmt.executeQuery(selectSQL);
     }
 
     public ResultSet getViolationsByRecency() throws SQLException {

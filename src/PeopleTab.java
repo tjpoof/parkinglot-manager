@@ -22,17 +22,17 @@ public class PeopleTab extends JPanel  {
     private final JTextField searchpersonNameField;
     private final JButton searchButton;
     private final JButton resetTableButton;
-   JScrollPane jsp;
-   ResultSet rs;
-   ResultSet SearchRS;
-    JTable table;
+    private JScrollPane jsp;
+    private ResultSet rs;
+    private ResultSet SearchRS;
+    private JTable table;
     private static PersonDB personDB;
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
     static JComboBox personStatusComboBox;
     int modifycol = 1; // modify column index
     int deleteCol =3; // delete column index
-    String idNumber;
+    private String idNumber;
     static String personId;
     boolean search = false;
     static String searchKey;
@@ -109,18 +109,14 @@ private void createTable() {
     Object[] rows;
 
     if (search == true) {
-            try {
-                rs = personDB.getPeopleSearch(searchKey);
-
+        try {
+            rs = personDB.getPeopleSearch(searchKey);
                 while (rs.next()) {
-                    // add the values to the temporary row
-                    //String toss = rs.getString("licensePlate"); //throw away not used in this table
-                            rows = new Object[]{rs.getString("name"), spacer + "\u270E", rs.getString("idNumber"), spacer + "[X]"};
-                    // add the temp row to the table
+                    rows = new Object[]{rs.getString("name"), spacer + "\u270E", rs.getString("idNumber"), spacer + "[X]"};
                     mTableModel.addRow(rows);
                 }
-            } catch (SQLException ex) {
-                System.out.print("table making Failed!");
+        } catch (SQLException ex) {
+            System.out.print("table making Failed!");
             }
         } else {
             try {
@@ -266,7 +262,6 @@ private void createTable() {
 
         }
     }
-
 
     private class resetTableButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {

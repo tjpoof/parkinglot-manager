@@ -7,7 +7,7 @@ package src;
 import java.sql.*;
 
 public class PermitDB {
-    Connection conn = null;
+    private Connection conn = null;
     private PersonDB personDB;
 
 
@@ -24,17 +24,6 @@ public class PermitDB {
         } catch (SQLException e) {
             System.out.println("Error: PermitDB run() failed!");
         }
-    }
-
-    public void insertPermitTable(String parkingLot, String licensePlate, String idNumber, int permitID, int duration, String dateCreated) throws SQLException {
-        String query = "INSERT INTO Permits(parkingLot, licensePlate, idNumber, permitID, duration, dateCreated) VALUES (?, ?, ?, ?, ?, ?);"; // default account
-        PreparedStatement pstmt = conn.prepareStatement(query);
-        pstmt.setString(1, parkingLot);
-        pstmt.setString(2, licensePlate);
-        pstmt.setString(3, idNumber);
-        pstmt.setInt(4, permitID);
-        pstmt.setInt(5, duration);
-        pstmt.setString(6, dateCreated);
     }
 
     public void delete() throws SQLException {
@@ -67,19 +56,6 @@ public class PermitDB {
         pstmt.setString(3, permitType);
         pstmt.setString(4, permitExpiration);
         pstmt.executeUpdate();
-    }
-
-    public void displayPermitTable() throws SQLException {
-        String selectSQL = "SELECT * from Permits";
-        Statement stmt = conn.createStatement();
-        ResultSet rs = stmt.executeQuery(selectSQL);
-
-        System.out.println("---------- PERMIT DB TABLE ----------");
-        while (rs.next()) {
-            String row = "Name: " + rs.getString("name") + " | Permit ID: " + rs.getString("permitID") + " | Permit Type: " +
-                    rs.getString("permitType") + " | Expiration Date: " + rs.getString("permitExpiration");
-            System.out.println(row);
-        }
     }
 
     public void removePermitForPerson(String permitID) throws SQLException {
@@ -130,23 +106,6 @@ public class PermitDB {
         Statement stmt = conn.createStatement();
         ResultSet rs = stmt.executeQuery(selectSQL);
         return rs;
-    }
-
-    public String searchPermitTable(String plate) throws SQLException {
-        String query = "SELECT * FROM Permits WHERE licensePlate = '" + plate + "';";
-        Statement stmt = conn.createStatement();
-        ResultSet rs = stmt.executeQuery(query);
-
-        String plateReturn = "Permit not found!";
-        String ownerID = rs.getString("idNumber");
-        String ownerName = personDB.searchPersonName(ownerID);
-
-        while (rs.next()) {
-            plateReturn = "Vehicle Found!\n" + "Owner Name: " + ownerName + "\nDate Created: " + rs.getString("dateCreated") + "\nPermit ID: "
-                    + rs.getInt("permitID") + "\nDuration: " + rs.getInt("duration") + " days";
-        }
-
-        return plateReturn;
     }
 
     public ResultSet getPermits() throws SQLException {

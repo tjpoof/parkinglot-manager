@@ -23,7 +23,7 @@ public class ViolationManagement extends JPanel {
     private final JScrollPane announcerJSP;
     private final JComboBox lotsSelector;
     static DefaultComboBoxModel list;
-    SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
+    private SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
 
     public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB) {
         this.vehicleDB = vehicleDB;
@@ -156,28 +156,18 @@ public class ViolationManagement extends JPanel {
         }
     }
 
-
     public static void updateComboBox() {
-
-        //update list after adding a new lot
         ResultSet rs = null;
         String lotNames;
         try {
             list.removeAllElements();
-
             rs = lotDB.getLotNames();
-
             while(rs.next()) {
                 lotNames = rs.getString("lotName");
                 list.addElement(lotNames);
             }
-
         } catch (SQLException ex) {
             System.out.print("Lot name combo box Failed!");
         }
-
     }//end update
-
-
-
 }

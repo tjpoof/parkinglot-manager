@@ -27,9 +27,9 @@ public class LotStatistics extends JPanel {
     static JComboBox lotStatusComboBox;
     private final JLabel comboBoxLabel;
     private final JLabel nameLabel;
-    JScrollPane jsp;
-    ResultSet rs;
-    JTable table;
+    private JScrollPane jsp;
+    private ResultSet rs;
+    private JTable table;
     int deleteCol = 8; // delete column index
 
     public LotStatistics(LotDB DB, DashboardTab dashTab) {
@@ -196,19 +196,6 @@ public class LotStatistics extends JPanel {
                 System.out.print("Person Adding Failed!");
             }
         }
-
-        private int parseLotSize(String sizeIn) {
-            try {
-                String capicityString = lotSizeField.getText();
-                int cap = Integer.parseInt(capicityString);
-                return cap;
-            } catch (NumberFormatException e) {
-
-                return -1;
-            }
-
-        }
-
     }//end clas
 }
 

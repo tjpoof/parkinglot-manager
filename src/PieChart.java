@@ -12,7 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PieChart extends JPanel {
-    LotDB DB;
+    private LotDB DB;
     public PieChart(LotDB DB){
         this.DB = DB;
         createPieChart();

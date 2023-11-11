@@ -18,10 +18,6 @@ public class LotDB {
         }
     }
 
-    public Connection javaConnect(){
-        return conn;
-    }
-
     public ResultSet getTotalLotEntries() throws SQLException {
         String getEntries = "" + "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
@@ -58,35 +54,6 @@ public class LotDB {
         pstmt.close();
     }
 
-    public String displayLotTable() throws SQLException{
-        String selectSQL = "SELECT * from ParkingLots";
-        Statement stmt = conn.createStatement();
-        ResultSet rs = stmt.executeQuery(selectSQL);
-
-        System.out.println("---------- LOT DB TABLE ----------");
-        String lot = "";
-        while(rs.next()) {
-            lot += "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getInt("capacity") +
-                    "\nStatus: " + rs.getString("status") +'\n';
-        }
-        System.out.println(lot);
-        stmt.close();
-        rs.close();
-        return lot;
-    }
-    public String searchLotTable(String name) throws SQLException{
-        String selectSQL = "SELECT * FROM ParkingLots WHERE lotName = '" + name + "';";
-        System.out.println(selectSQL);
-        Statement stmt = conn.createStatement();
-        ResultSet rs = stmt.executeQuery(selectSQL);
-        String Lot = "Empty";
-        while(rs.next()) {
-            Lot = "Lot Name: " + rs.getString("lotName") + " | Capacity: " + rs.getInt("capacity") +
-                    " | Status: " + rs.getString("status") + '\n';
-        }
-        return Lot;
-    }
-
     public ResultSet getLotCapacityInfo() throws SQLException{
         String selectSQL = "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
@@ -106,12 +73,5 @@ public class LotDB {
                 "(permitID VARCHAR(7), LotName VARCHAR(20));";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
-    }
-
-    public int vehiclePermitLookup(String permit) throws SQLException {
-        String selectSQL = "SELECT COUNT(licensePlate) FROM VehicleInfo WHERE idNumber = '" + permit + "';";
-        Statement stat = conn.createStatement();
-        ResultSet rs = stat.executeQuery(selectSQL);
-        return rs.getInt(1);
     }
 }

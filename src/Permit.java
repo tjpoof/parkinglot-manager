@@ -19,8 +19,8 @@ public class Permit extends JPanel {
     private final JComboBox permitExpirationYearComboBox;
     private final JButton saveChangesButton;
     private final JButton cancelChangesButton;
-    String permitID;
-    String name;
+    private String permitID;
+    private String name;
     public Permit(PermitDB permitDB, String permitID, String name) {
         this.permitDB = permitDB;
         this.permitID = permitID;

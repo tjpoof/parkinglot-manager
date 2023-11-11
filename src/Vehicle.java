@@ -26,12 +26,10 @@ public class Vehicle extends JPanel {
     private final JTextField modelTextField;
     private final JLabel makeLabel;
     private final JLabel modelLabel;
-
-    ResultSet rs;
-    JTable table;
+    private ResultSet rs;
+    private JTable table;
     int deleteCol =3;
-    String idNumber;
-
+    private String idNumber;
 
 
     public Vehicle(VehicleDB vehicleDB, String idNumberIn){

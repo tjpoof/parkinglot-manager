@@ -3,7 +3,7 @@ package src;
 import java.sql.*;
 
 public class VehicleDB extends PersonDB {
-    Connection conn = null;
+    private Connection conn = null;
 
     public VehicleDB(){
         try {
@@ -30,19 +30,6 @@ public class VehicleDB extends PersonDB {
         pstmt.setString(3, model);
         pstmt.setString(4, idNumber);
         pstmt.executeUpdate();
-    }
-
-    public void displayVehicleTable() throws SQLException{
-        String selectSQL = "SELECT * from VehicleInfo";
-        Statement stmt = conn.createStatement();
-        ResultSet rs = stmt.executeQuery(selectSQL);
-
-        System.out.println("---------- VEHICLE DB TABLE ----------");
-        while(rs.next()) {
-            String Lot = "Lot Permitted: " + rs.getString("lotPermitted") + " | License Plate: " + rs.getString("licensePlate") +
-                    " | Make: " + rs.getString("make") + " | Model: " + rs.getString("model") + " | ID: " + rs.getString("idNumber");
-            System.out.println(Lot);
-        }
     }
 
     public String searchVehicleTable(String plate) throws SQLException{
