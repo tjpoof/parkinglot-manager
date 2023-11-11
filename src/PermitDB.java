@@ -135,6 +135,16 @@ public class PermitDB {
 
     }
 
+    public void deleteIDNumberTable() throws SQLException {
+        try {
+            String query = "DROP TABLE IF EXISTS idCounter";
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate(query);
+        } catch (SQLException e) {
+            System.out.println("Delete failed");
+        }
+    }
+
     // gets the next permit number then increments the number so it never duplicates
     public int getIdNumber() throws SQLException {
         String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";

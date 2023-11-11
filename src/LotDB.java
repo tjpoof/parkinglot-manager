@@ -18,6 +18,12 @@ public class LotDB {
         }
     }
 
+    public void dropLotTable() throws SQLException {
+        String query = "DROP TABLE ParkingLots";
+        Statement stmt = conn.createStatement();
+        stmt.execute(query);
+    }
+
     public ResultSet getTotalLotEntries() throws SQLException {
         String getEntries = "" + "SELECT * FROM ParkingLots";
         Statement stmt = conn.createStatement();
@@ -33,11 +39,12 @@ public class LotDB {
     }
 
 
-    public void createLotTable() throws SQLException {
+    public String createLotTable() throws SQLException {
         String createLotTable = "" + "CREATE TABLE IF NOT EXISTS ParkingLots " +
                 "( lotName VARCHAR(20) UNIQUE, commuterCapacity INTEGER(20), employeeCapacity INTEGER(20), studentCapacity INTEGER(20) , status VARCHAR(20), totalCapacity INT(20) );";
         Statement stat = conn.createStatement();
         stat.execute(createLotTable);
+        return "Success!";
     }
 
     // FIXME: 10% Employee, 80% Student, 10% Commuter
