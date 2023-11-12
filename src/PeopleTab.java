@@ -29,6 +29,7 @@ public class PeopleTab extends JPanel  {
     private static PersonDB personDB;
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
+    private final PermitManagement PM;
     static JComboBox personStatusComboBox;
     int modifycol = 1; // modify column index
     int deleteCol =3; // delete column index
@@ -37,10 +38,11 @@ public class PeopleTab extends JPanel  {
     boolean search = false;
     static String searchKey;
 
-    public PeopleTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB)  {
+    public PeopleTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB, PermitManagement PM )  {
         this.permitDB = permitDB;
         this.personDB = personDB;
         this.vehicleDB = vehicleDB;
+        this.PM = PM;
 
         setLayout(null);
 
@@ -243,6 +245,7 @@ private void createTable() {
                 personNameField.setText("");
                 updateTable();
                 createTable(); // updateChart table
+                PM.updatePermitTableAuto();
             } catch (SQLException ex) {
                 System.out.print("Person Adding Failed!");
 

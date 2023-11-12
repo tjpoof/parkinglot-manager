@@ -1,6 +1,8 @@
 package src;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ViolationDB extends PersonDB{
     private Connection conn = null;
@@ -18,20 +20,20 @@ public class ViolationDB extends PersonDB{
     public void createViolationTable() throws SQLException {
 
         String createTable = "CREATE TABLE IF NOT EXISTS ViolationInfo " +
-                "(id INTEGER PRIMARY KEY AUTOINCREMENT, licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10), lotOccured VARCHAR(10));";
+                "(id INTEGER PRIMARY KEY AUTOINCREMENT, licensePlate VARCHAR(7), description VARCHAR(255), dateOccurred VARCHAR(10), lotOccurred VARCHAR(10));";
 
         Statement stmt = conn.createStatement();
         stmt.execute(createTable);
-        String setInitialId = "INSERT INTO ViolationInfo (id, licensePlate, description, dateOccured) VALUES (1000, '', '', '');";
+        String setInitialId = "INSERT INTO ViolationInfo (id, licensePlate, description, dateOccurred) VALUES (1000, '', '', '');";
 
     }
-    public void addViolation(String licensePlate, String description, String dateOccured, String lotOccured) throws SQLException {
-        String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, dateOccured, lotOccured) VALUES (?, ?, ?, ?);";
+    public void addViolation(String licensePlate, String description, String dateOccurred, String lotOccurred) throws SQLException {
+        String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, dateOccurred, lotOccurred) VALUES (?, ?, ?, ?);";
         PreparedStatement pstmt = conn.prepareStatement(insertViolation);
         pstmt.setString(1, licensePlate);
         pstmt.setString(2, description);
-        pstmt.setString(3, dateOccured);
-        pstmt.setString(4, lotOccured);
+        pstmt.setString(3, dateOccurred);
+        pstmt.setString(4, lotOccurred);
         pstmt.executeUpdate();
         pstmt.close();
     }
@@ -52,13 +54,13 @@ public class ViolationDB extends PersonDB{
         System.out.println("---------- VIOLATION DB TABLE ----------");
         while (rs.next()) {
             String violation =  " | License Plate: " + rs.getString("licensePlate") +
-                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured") + " | Lot: " + rs.getString("lotOccured");
+                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccurred") + " | Lot: " + rs.getString("lotOccurred");
             System.out.println(violation);
         }
     }
 
     public ResultSet getViolationsByRecency() throws SQLException {
-        String selectSQL = "SELECT * FROM ViolationInfo ORDER BY UPPER(dateOccured) ASC;";
+        String selectSQL = "SELECT * FROM ViolationInfo ORDER BY UPPER(dateOccurred) ASC;";
         Statement stmt = conn.createStatement();
         return stmt.executeQuery(selectSQL);
     }
@@ -70,8 +72,8 @@ public class ViolationDB extends PersonDB{
     }
 
     public int getViolationLotCount(String lotName) throws SQLException{
-        //String query = "SELECT COUNT(lotOccured) FROM ViolationInfo WHERE lotOccured = " + lotName + ";";\
-        String query = "SELECT COUNT(lotOccured) FROM ViolationInfo WHERE lotOccured = ?";
+        //String query = "SELECT COUNT(lotOccurred) FROM ViolationInfo WHERE lotOccurred = " + lotName + ";";
+        String query = "SELECT COUNT(lotOccurred) FROM ViolationInfo WHERE lotOccurred = ?";
         PreparedStatement pstmt = conn.prepareStatement(query);
         pstmt.setString(1, lotName);
         ResultSet rs = pstmt.executeQuery(query);
@@ -83,4 +85,30 @@ public class ViolationDB extends PersonDB{
         return num;
     }
 
+    public List getLotNamesForVio() throws SQLException {
+        String selectSQL = "SELECT lotName from ParkingLots";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        List<String> lotNames = new ArrayList<String>();
+        String lotName;
+        while (rs.next() ) {
+            lotName = rs.getString("lotName");
+            lotNames.add(lotName);
+        }
+        stmt.close();
+        return lotNames;
+    }
+
+    public int getViolationLotCountRemak(String inLotName) throws SQLException{
+        String query2 = "SELECT COUNT(id) AS total FROM ViolationInfo WHERE lotOccurred = '" + inLotName + "';";
+        Statement stmts = conn.createStatement();
+        ResultSet rs2 = stmts.executeQuery(query2);
+        rs2.next();
+        int num = rs2.getInt("total");
+        System.out.print("num from DB  :" + num  + "\n");
+
+        stmts.close();
+        return num;
+    }
 }

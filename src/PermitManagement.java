@@ -173,4 +173,13 @@ public class PermitManagement extends JPanel {
             createTable();
         }
     }
+
+    public void updatePermitTableAuto() {
+            search = false;
+            updateTable();
+            createTable();
+
+    }
+
+
 } // end class

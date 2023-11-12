@@ -10,9 +10,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PieChart extends JPanel {
     private ViolationDB DB;
+    private static String pieString;
     public PieChart(ViolationDB DB){
         this.DB = DB;
         createPieChart();
@@ -22,19 +25,26 @@ public class PieChart extends JPanel {
         this.removeAll();
         this.setLayout(new GridLayout());
         DefaultPieDataset pieDataset = new DefaultPieDataset();
+        List<String> lotNames ;
+        pieString ="";
         try{
-            ResultSet rs = DB.getViolationCapacityInfo();
-            while (rs.next() ) {
-                String lotName = rs.getString( "lotOccured");
-                System.out.print(lotName);
-                //int lotTotal = DB.getViolationLotCount("LotK");
-                pieDataset.setValue(
-                        lotName,
-                        10
+
+           lotNames = DB.getLotNamesForVio();
+
+                for (int i =0 ; i< lotNames.size(); i++) {
+
+                    String name = lotNames.get(i);
+
+                int lotTotal = DB.getViolationLotCountRemak(name);
+                    pieString = pieString + name + ": " + lotTotal + " Violations\n"; //displays below the pie chart
+
+                            pieDataset.setValue(
+                        name,
+                        lotTotal
                 );
             }
         } catch (SQLException e){
-            System.out.println("!");
+            System.out.println("issue in pie chart!");
         }
 
         //JFreeChart chart = ChartFactory.createPieChart("", pieDataset, false,false, false);
@@ -46,5 +56,9 @@ public class PieChart extends JPanel {
         chartF.setVisible(true);
 
         this.add(chartF);
+    }
+    public static String getPieString(){
+
+        return pieString;
     }
 }

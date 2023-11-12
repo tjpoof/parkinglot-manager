@@ -196,8 +196,8 @@ public class LotStatistics extends JPanel {
                 System.out.print("Person Adding Failed!");
             }
         }
-    }//end clas
-}
+    }
+}//end clas
 
 
 

@@ -9,7 +9,7 @@ import java.util.Calendar;
 import java.text.SimpleDateFormat;
 
 public class ViolationManagement extends JPanel {
-    private final JLabel plateNumberLabel, violationLabel;
+    private final JLabel plateNumberLabel, violationLabel, lotLabel;
     private final JTextField plateNumberField;
     private final JComboBox<String> violationComboBox;
     private JComboBox lotsComboBox;
@@ -59,6 +59,9 @@ public class ViolationManagement extends JPanel {
         searchVehicleButton.addActionListener(new SearchVehicleButton());
         searchVehicleButton.setBounds(10, 375, 180, 25);
 
+        lotLabel = new JLabel("Select the lot where violation occurred");
+        lotLabel.setBounds(10, 138, 300, 100);
+
         display = new JTextPane();
         jsp = new JScrollPane(display);
         jsp.setBounds(450, 60, 229, 250);
@@ -69,8 +72,7 @@ public class ViolationManagement extends JPanel {
         updateComboBox();// set up the list for the first time
 
         lotsSelector = new JComboBox(list);
-        lotsSelector.setBounds(10, 283, 180, 25);
-        lotsSelector.addActionListener(new lotsSelectorListener());
+        lotsSelector.setBounds(10, 200, 180, 25);
 
         announcerDisplay = new JTextPane();
         announcerJSP = new JScrollPane(announcerDisplay);
@@ -87,6 +89,7 @@ public class ViolationManagement extends JPanel {
         this.add(jsp);
         this.add(announcerJSP);
         this.add(lotsSelector);
+        this.add(lotLabel);
 
         setVisible(true);
     }
@@ -98,9 +101,9 @@ public class ViolationManagement extends JPanel {
                 String violationType = (String) violationComboBox.getSelectedItem();
                 Calendar  day = Calendar.getInstance();
                 String tempDateAfter = sdformat.format(day.getTime());
-                String lotOccured = (String) lotsSelector.getSelectedItem();
+                String lotOccurred = (String) lotsSelector.getSelectedItem();
 
-                violationDB.addViolation( plate, violationType, tempDateAfter, lotOccured);
+                violationDB.addViolation( plate, violationType, tempDateAfter, lotOccurred);
                 System.out.println("Violation Adding Successful!");
                 plateNumberField.setText("");
                 display.setText(vehicleDB.searchVehicleTable(plate));
@@ -153,12 +156,7 @@ public class ViolationManagement extends JPanel {
             }
         }
     }
-    private class lotsSelectorListener implements ActionListener { //remove
-        public void actionPerformed(ActionEvent e) {
 
-               //updateComboBox();
-        }
-    }
 
     public static void updateComboBox() {
         ResultSet rs = null;
