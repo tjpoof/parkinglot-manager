@@ -46,7 +46,8 @@ public class DashboardTab extends JPanel {
 
         lotStatsPane = new JTextPane();
         lotStatsPane.setEditable(false);
-        lotStatsPane.setText("Fill test: \nLot A: 3 Violations\nLot B: 30 violations \nLot C: 27 violations\nLot D: 456 Violations all caused by Tau");
+        String lotVioDisplay = PieChart.getPieString();
+        lotStatsPane.setText(lotVioDisplay);
 
         textInfoScroll = new JScrollPane(lotStatsPane);
         textInfoScroll.setBounds(15,350, 293, 100);
@@ -87,7 +88,7 @@ public class DashboardTab extends JPanel {
                 resultSet = violationDB.getViolationsByRecency();
                 while (resultSet.next()) {
                     // add the values to the temporary row
-                    rows = new Object[]{resultSet.getString("id"), resultSet.getString("licensePlate"), resultSet.getString("description"), resultSet.getString("dateOccured")};
+                    rows = new Object[]{resultSet.getString("id"), resultSet.getString("licensePlate"), resultSet.getString("description"), resultSet.getString("dateOccurred")};
                     // add the temp row to the table
                     mTableModel.addRow(rows);
                 }
@@ -115,6 +116,8 @@ public class DashboardTab extends JPanel {
         @Override
         public void actionPerformed(ActionEvent e) {
             createTable();
+            String lotVioDisplay = PieChart.getPieString();
+            lotStatsPane.setText(lotVioDisplay);
         }
     }
 
