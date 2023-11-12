@@ -71,4 +71,14 @@ public class VehicleDB extends PersonDB {
         stmt.execute(delEntry);
     }
 
+
+    public boolean doesPlateExist(String licensePlate) throws SQLException {
+        String selectSQL = "SELECT COUNT(*) FROM VehicleInfo WHERE licensePlate = ?;";
+        try (PreparedStatement pstmt = conn.prepareStatement(selectSQL)) {
+            pstmt.setString(1, licensePlate);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+    }
 }

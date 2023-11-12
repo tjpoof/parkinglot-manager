@@ -98,6 +98,12 @@ public class ViolationManagement extends JPanel {
         public void actionPerformed(ActionEvent e) {
             try {
                 String plate = plateNumberField.getText();
+
+                if (!vehicleDB.doesPlateExist(plate)) {
+                    System.out.println("Vehicle with plate " + plate + " does not exist.");
+                    announcerDisplay.setText("Vehicle with plate " + plate + " does not exist.");
+                    return; // Exit the method if the plate does not exist
+                }
                 String violationType = (String) violationComboBox.getSelectedItem();
                 Calendar  day = Calendar.getInstance();
                 String tempDateAfter = sdformat.format(day.getTime());
