@@ -52,7 +52,7 @@ public class ViolationDB extends PersonDB{
         System.out.println("---------- VIOLATION DB TABLE ----------");
         while (rs.next()) {
             String violation =  " | License Plate: " + rs.getString("licensePlate") +
-                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured") + rs.getString("lotOccured");
+                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured") + " | Lot: " + rs.getString("lotOccured");
             System.out.println(violation);
         }
     }
