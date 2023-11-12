@@ -42,7 +42,7 @@ public class PermitDB {
      */
     // String personID, String permitID, String permitType, String permitExpiration
     public void createPermitTable() throws SQLException {
-        String createTable = "" + "CREATE TABLE IF NOT EXISTS Permits " +
+        String createTable = "CREATE TABLE IF NOT EXISTS Permits " +
                 "( name VARCHAR(20), permitID VARCHAR(10) UNIQUE, permitType VARCHAR(15), permitExpiration VARCHAR(10));";
         Statement stmt = conn.createStatement();
         stmt.execute(createTable);
@@ -121,7 +121,7 @@ public class PermitDB {
      * Starts table and sets default start to 1000 then never runs again
      */
     public void createIdNumberTable() throws SQLException {
-        String createTable = "" + "CREATE TABLE IF NOT EXISTS idCounter " +
+        String createTable = "CREATE TABLE IF NOT EXISTS idCounter " +
                 "( nextPermitID INTEGER(10), idNumber INTEGER(5));";
         Statement stat = conn.createStatement();
         stat.execute(createTable);
@@ -147,14 +147,14 @@ public class PermitDB {
 
     // gets the next permit number then increments the number so it never duplicates
     public int getIdNumber() throws SQLException {
-        String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
+        String query = "select nextPermitID from idCounter WHERE idNumber =1; ";
         Statement stat = conn.createStatement();
         ResultSet rs = stat.executeQuery(query);
         int permit = 1;
         while (rs.next()) {
             permit = rs.getInt("nextPermitID");
         }
-        String query2 = "" + "UPDATE idCounter SET nextPermitID = nextPermitID +1 WHERE idNumber =1;";
+        String query2 = "UPDATE idCounter SET nextPermitID = nextPermitID +1 WHERE idNumber =1;";
         Statement stat2 = conn.createStatement();
         stat2.execute(query2);
         stat2.close();
@@ -165,7 +165,7 @@ public class PermitDB {
 
         try {
 
-            String query = "" + "select nextPermitID from idCounter WHERE idNumber =1; ";
+            String query = "select nextPermitID from idCounter WHERE idNumber =1; ";
             Statement stat = conn.createStatement();
             ResultSet rs = stat.executeQuery(query);
             int permit = 1;
