@@ -18,19 +18,20 @@ public class ViolationDB extends PersonDB{
     public void createViolationTable() throws SQLException {
 
         String createTable = "CREATE TABLE IF NOT EXISTS ViolationInfo " +
-                "(id INTEGER PRIMARY KEY AUTOINCREMENT, licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10));";
+                "(id INTEGER PRIMARY KEY AUTOINCREMENT, licensePlate VARCHAR(7), description VARCHAR(255), dateOccured VARCHAR(10), lotOccured VARCHAR(10));";
 
         Statement stmt = conn.createStatement();
         stmt.execute(createTable);
         String setInitialId = "INSERT INTO ViolationInfo (id, licensePlate, description, dateOccured) VALUES (1000, '', '', '');";
 
     }
-    public void addViolation(String licensePlate, String description, String dateOccured) throws SQLException {
-        String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, dateOccured) VALUES (?, ?, ?);";
+    public void addViolation(String licensePlate, String description, String dateOccured, String lotOccured) throws SQLException {
+        String insertViolation = "INSERT INTO ViolationInfo (licensePlate, description, dateOccured, lotOccured) VALUES (?, ?, ?, ?);";
         PreparedStatement pstmt = conn.prepareStatement(insertViolation);
         pstmt.setString(1, licensePlate);
         pstmt.setString(2, description);
         pstmt.setString(3, dateOccured);
+        pstmt.setString(4, lotOccured);
         pstmt.executeUpdate();
         pstmt.close();
     }
@@ -51,7 +52,7 @@ public class ViolationDB extends PersonDB{
         System.out.println("---------- VIOLATION DB TABLE ----------");
         while (rs.next()) {
             String violation =  " | License Plate: " + rs.getString("licensePlate") +
-                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured");
+                    " | Description: " + rs.getString("description") + " | Date: " + rs.getString("dateOccured") + rs.getString("lotOccured");
             System.out.println(violation);
         }
     }
@@ -60,6 +61,26 @@ public class ViolationDB extends PersonDB{
         String selectSQL = "SELECT * FROM ViolationInfo ORDER BY UPPER(dateOccured) ASC;";
         Statement stmt = conn.createStatement();
         return stmt.executeQuery(selectSQL);
+    }
+
+    public ResultSet getViolationCapacityInfo() throws SQLException{
+        String selectSQL = "SELECT * FROM ViolationInfo";
+        Statement stmt = conn.createStatement();
+        return stmt.executeQuery(selectSQL);
+    }
+
+    public int getViolationLotCount(String lotName) throws SQLException{
+        //String query = "SELECT COUNT(lotOccured) FROM ViolationInfo WHERE lotOccured = " + lotName + ";";\
+        String query = "SELECT COUNT(lotOccured) FROM ViolationInfo WHERE lotOccured = ?";
+        PreparedStatement pstmt = conn.prepareStatement(query);
+        pstmt.setString(1, lotName);
+        ResultSet rs = pstmt.executeQuery(query);
+        int num = 0;
+        while (rs.next()){
+            System.out.print("IN VIOLATION DB: " + num);
+            num = rs.getInt(1);
+        }
+        return num;
     }
 
 }

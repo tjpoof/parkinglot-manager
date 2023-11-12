@@ -12,8 +12,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PieChart extends JPanel {
-    private LotDB DB;
-    public PieChart(LotDB DB){
+    private ViolationDB DB;
+    public PieChart(ViolationDB DB){
         this.DB = DB;
         createPieChart();
     }
@@ -22,13 +22,15 @@ public class PieChart extends JPanel {
         this.removeAll();
         this.setLayout(new GridLayout());
         DefaultPieDataset pieDataset = new DefaultPieDataset();
-
         try{
-            ResultSet rs = DB.getLotCapacityInfo();
+            ResultSet rs = DB.getViolationCapacityInfo();
             while (rs.next() ) {
+                String lotName = rs.getString( "lotOccured");
+                System.out.print(lotName);
+                //int lotTotal = DB.getViolationLotCount("LotK");
                 pieDataset.setValue(
-                        rs.getString( "lotName"),
-                        rs.getInt( "totalCapacity")
+                        lotName,
+                        10
                 );
             }
         } catch (SQLException e){
@@ -46,4 +48,3 @@ public class PieChart extends JPanel {
         this.add(chartF);
     }
 }
-

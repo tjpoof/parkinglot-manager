@@ -29,14 +29,14 @@ public class DashboardTab extends JPanel {
     private JScrollPane textInfoScroll;
     private JButton refreshButton;
 
-    public DashboardTab(PermitDB permitDB, LotDB lotDB, ViolationDB violationDB) {
+    public DashboardTab(PermitDB permitDB, ViolationDB violationDB) {
 
 
         this.permitDB = permitDB;
         this.violationDB = violationDB;
 
         setLayout(null);
-        p = new PieChart(lotDB);
+        p = new PieChart(violationDB);
         p.setBounds(10, 50, 300, 300);
         homePanelTitleLabel = new JLabel("Welcome to the premium vehicle management software. Serving valued customers since 1993"); // ***home page***
         homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
@@ -124,4 +124,3 @@ public class DashboardTab extends JPanel {
         this.add(p);
     }
 }
-

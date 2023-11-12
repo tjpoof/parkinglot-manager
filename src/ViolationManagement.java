@@ -24,8 +24,10 @@ public class ViolationManagement extends JPanel {
     private final JComboBox lotsSelector;
     static DefaultComboBoxModel list;
     private SimpleDateFormat sdformat = new SimpleDateFormat("yyyy-MM-dd");
+    private DashboardTab dashTab;
 
-    public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB) {
+    public ViolationManagement(VehicleDB vehicleDB, ViolationDB violationDB, LotDB lotDB, DashboardTab dashTab) {
+        this.dashTab = dashTab;
         this.vehicleDB = vehicleDB;
         this.violationDB = violationDB;
         this.lotDB = lotDB;
@@ -96,13 +98,15 @@ public class ViolationManagement extends JPanel {
                 String violationType = (String) violationComboBox.getSelectedItem();
                 Calendar  day = Calendar.getInstance();
                 String tempDateAfter = sdformat.format(day.getTime());
+                String lotOccured = (String) lotsSelector.getSelectedItem();
 
-                violationDB.addViolation( plate, violationType, tempDateAfter);
+                violationDB.addViolation( plate, violationType, tempDateAfter, lotOccured);
                 System.out.println("Violation Adding Successful!");
                 plateNumberField.setText("");
                 display.setText(vehicleDB.searchVehicleTable(plate));
                 announcerDisplay.setText("Violation Adding Successful!");
                 violationDB.displayViolationTable();
+                dashTab.updateChart();
             } catch (SQLException ex) {
                 System.out.print("Violation Adding Failed!");
                 announcerDisplay.setText("Violation Adding Failed!");

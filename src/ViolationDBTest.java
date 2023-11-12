@@ -29,7 +29,7 @@ public class ViolationDBTest{
     @Test
     public void addViolation(){
         try {
-            violationDB.addViolation("1001", "test", "00/00/0000");
+            violationDB.addViolation("1001", "test", "00/00/0000", "Lot Test");
         } catch (SQLException e) {
             fail("addViolation failed");
         }
