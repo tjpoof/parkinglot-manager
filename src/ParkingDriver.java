@@ -10,41 +10,38 @@ import java.sql.SQLException;
 
 public class ParkingDriver {
     public static void main(String[] args) throws SQLException {
+        ViolationDB ViolationDB = new ViolationDB();
 
-        ParkingDB DB = new ParkingDB();
-        DB.run();
+        PersonDB PersonDB = new PersonDB();
+        PermitDB PermitDB = new PermitDB(PersonDB);
+        LotDB LotDB = new LotDB();
+        VehicleDB VehicleDB = new VehicleDB();
 
         JFrame frame = new JFrame("Parking Management Software"); // Set the title here
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setBounds(100, 100, 975, 580);
+        frame.setBounds(100, 100, 1075, 580);
         frame.setResizable(false);
 
         JLabel titleLabel = new JLabel("Parking Management Software");
-        titleLabel.setBounds(0, 10, 500, 43);
+        titleLabel.setBounds(0, 10, 600, 43);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 18)); // Adjust font and size if needed
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
 
         JTabbedPane tabbedPane = new JTabbedPane(JTabbedPane.TOP);
-        tabbedPane.setBounds(10, 50, 935, 478);
-        JPanel tab1 = new DashboardTab(DB);
-        JPanel tab2 = new PermitManagement(DB);
-        JPanel tab3 = new AddVehicleTab(DB);
-        JPanel tab4 = new RemoveVehicle(DB);
-        JPanel tab5 = new LotStatistics(DB);
-        JPanel tab6 = new LotSettingsTab(DB);
-        JPanel tab7 = new PersonsTab(DB);
-        JPanel tab8 = new DebugTab(DB);
+        tabbedPane.setBounds(10, 50, 1040, 478);
+        DashboardTab tab1 = new DashboardTab(PermitDB, ViolationDB);
+        PermitManagement tab2 = new PermitManagement(PermitDB, PersonDB, VehicleDB);
+        JPanel tab3 = new PeopleTab(PermitDB, PersonDB, VehicleDB, tab2);
+        JPanel tab4 = new LotStatistics(LotDB, tab1);
+        JPanel tab5 = new ViolationManagement(VehicleDB, ViolationDB, LotDB, tab1);
 
 
         tabbedPane.addTab("Dashboard", tab1);
         tabbedPane.addTab("Permit Management", tab2);
-        tabbedPane.addTab("Add Vehicle", tab3);
-        tabbedPane.addTab("Remove Vehicle", tab4);
-        tabbedPane.addTab("Lot Statistics", tab5);
-        tabbedPane.addTab("Lot Settings", tab6);
-        tabbedPane.addTab("People", tab7);
-        tabbedPane.addTab("Debug", tab8);
+        tabbedPane.addTab("People", tab3);
+        tabbedPane.addTab("Lots", tab4);
+        tabbedPane.addTab("Violations", tab5);
 
 
         JPanel mainPanel = new JPanel(null);

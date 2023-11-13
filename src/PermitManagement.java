@@ -1,209 +1,185 @@
-/**
- * @author James Donlon, Matthew Hobden, Tau Duelz, Sean Diep, TJ Harrison
- * @description Provides functionality to add permits and manage them.
- */
 package src;
-
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.sql.SQLException;
-import java.util.Calendar;
-import java.util.Random;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.sql.*;
 
 public class PermitManagement extends JPanel {
-    private final JLabel addLicenseLabel;
-    private final JLabel deleteLicenseLabel;
-    private final JLabel renewLicenseLabel;
-    private final JTextField addLicenseField;
-    private final JTextField renewLicenseField;
-    private final JTextField deleteLicenseField;
+    private final JLabel searchPersonLabel;
+    private final JTextField searchPersonNameField;
+    private final JButton searchButton;
+    private final JButton resetTableButton;
+    private JScrollPane jsp;
+    private ResultSet rs;
+    private ResultSet searchRS;
+    private JTable table;
+    private static PersonDB personDB;
+    private static PermitDB permitDB;
+    private static VehicleDB vehicleDB;
+    int modifyCol = 1; // modify permit column index
+    int deleteCol = 5; // delete permit column index
+    static String permitID;
+    boolean search = false;
+    static String searchKey;
 
-    private final JLabel idNumberLabel;
-    private final JLabel lotNameLabel;
+    public PermitManagement(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB) {
+        this.permitDB = permitDB;
+        this.personDB = personDB;
+        this.vehicleDB = vehicleDB;
 
-    private final JTextField idNumberField;
-    private final JTextField lotNameField;
+        setLayout(null);
 
-    private final JLabel searchVehicleLabel;
+        searchPersonLabel = new JLabel("Search Person Here");
+        searchPersonLabel.setBounds(700,40,300,25);
 
-    private final JTextField searchVehicleField;
+        searchPersonNameField = new JTextField();
+        searchPersonNameField.setBounds(700,83,180,25);
 
-    private final JButton addPermitButton;
-    private final JButton deletePermitButton;
-    private final JButton renewPermitButton;
+        createTable();
 
-    private final JButton searchVehicleButton;
-    private final JTextPane display;
-    private final JScrollPane jsp;
-    private final ParkingDB DB;
-    private final JTextPane announcerDisplay;
-    private final JScrollPane announcerJSP;
-    private int permitID = 4000;
+        searchButton = new JButton("Search for Person");
+        searchButton.addActionListener(new searchButton());
+        searchButton.setBounds(700,120,180,25);
 
-    public PermitManagement(ParkingDB DB) throws SQLException {
-        this.DB = DB;
-        this.setLayout(null);
+        resetTableButton = new JButton("Reset Table");
+        resetTableButton.addActionListener(new resetTableButton());
+        resetTableButton.setBounds(700,160,180,25);
 
-        addLicenseLabel = new JLabel("Add License Plate Number");
-        addLicenseLabel.setBounds(10, 20, 300, 100);
-
-        addLicenseField = new JTextField();
-        addLicenseField.setBounds(10, 83, 180, 25);
-
-        idNumberLabel = new JLabel("Add User ID Number");
-        idNumberLabel.setBounds(200, 20, 300, 100);
-
-        idNumberField = new JTextField();
-        idNumberField.setBounds(200, 83, 180, 25);
-
-        lotNameLabel = new JLabel("Add Lot Permitted");
-        lotNameLabel.setBounds(10, 75, 300, 100);
-
-        lotNameField = new JTextField();
-        lotNameField.setBounds(10, 135, 180, 25);
-
-        renewLicenseLabel = new JLabel("Renew Permit by Plate Number");
-        renewLicenseLabel.setBounds(200, 180, 300, 100);
-
-        renewLicenseField = new JTextField();
-        renewLicenseField.setBounds(200, 243, 180, 25);
-
-        deleteLicenseLabel = new JLabel("Remove Permit by Plate Number");
-        deleteLicenseLabel.setBounds(10, 180, 300, 100);
-
-        deleteLicenseField = new JTextField();
-        deleteLicenseField.setBounds(10, 243, 180, 25);
-
-        searchVehicleLabel = new JLabel("Search Permit by Plate");
-        searchVehicleLabel.setBounds(10, 280, 300, 100);
-
-        searchVehicleField = new JTextField();
-        searchVehicleField.setBounds(10, 343, 180, 25);
-
-        addPermitButton = new JButton("Add Permit");
-        addPermitButton.addActionListener(new addPermitButton());
-        addPermitButton.setBounds(10, 167, 180, 25);
-
-        deletePermitButton = new JButton("Remove Permit");
-        deletePermitButton.addActionListener(new removePermitButton());
-        deletePermitButton.setBounds(10, 275, 180, 25);
-
-        renewPermitButton = new JButton("Renew Permit");
-        renewPermitButton.addActionListener(new renewPermitButton());
-        renewPermitButton.setBounds(200, 275, 180, 25);
-
-        searchVehicleButton = new JButton("Search for Vehicle");
-        searchVehicleButton.addActionListener(new searchVehicleButton());
-        searchVehicleButton.setBounds(10, 375, 180, 25);
-
-        display = new JTextPane();
-        jsp = new JScrollPane(display);
-        jsp.setBounds(450, 60, 229, 250);
-        display.setEditable(false);
-
-        announcerDisplay = new JTextPane();
-        announcerJSP = new JScrollPane(announcerDisplay);
-        announcerJSP.setBounds(450, 28, 229, 30);
-        announcerDisplay.setEditable(false);
-
-        this.add(addLicenseLabel);
-        this.add(renewLicenseLabel);
-        this.add(renewLicenseField);
-        this.add(addLicenseField);
-        this.add(idNumberLabel);
-        this.add(idNumberField);
-        this.add(lotNameLabel);
-        this.add(lotNameField);
-        this.add(addPermitButton);
-        this.add(deletePermitButton);
-        this.add(renewPermitButton);
-        this.add(searchVehicleButton);
-        this.add(deleteLicenseLabel);
-        this.add(deleteLicenseField);
-        this.add(searchVehicleLabel);
-        this.add(searchVehicleField);
-        this.add(jsp);
-        this.add(announcerJSP);
+        this.add(searchPersonLabel);
+        this.add(searchPersonNameField);
+        this.add(searchButton);
+        this.add(resetTableButton);
 
         setVisible(true);
-    }
-    private class addPermitButton implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            String plate = addLicenseField.getText();
-            String idNumber = idNumberField.getText();
-            String lotName = lotNameField.getText();
+    } // end window
 
-            int permitDuration = 30; // In days
+    private void createTable() {
+        Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5", "Row1-Column6"}};
+        Object columnNames[] = {"Name", "Modify Permit", "Permit Number", "Permit Type", "Expiration Date", "Delete Permit"};
 
-            Calendar cal = Calendar.getInstance();
-            int day = cal.get(Calendar.DAY_OF_MONTH);
-            int month = cal.get(Calendar.MONTH) + 1; // 0-indexed
-            int year = cal.get(Calendar.YEAR);
-            String date = day + "/" + month + "/" + year;
+        DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
 
+        mTableModel.removeRow(0);
+
+        Object[] rows;
+
+        if (search == true) {
             try {
-                System.out.println(lotName + ' ' + plate + ' ' + idNumber + ' ' + permitID + ' ' + permitDuration + ' ' + date);
-                DB.insertPermitTable(lotName, plate, idNumber, permitID, permitDuration, date);
-                System.out.println("Permit Adding Successful!");
-                addLicenseField.setText("");
-                renewLicenseField.setText("");
-                display.setText(DB.searchPermitTable(plate));
-                announcerDisplay.setText("Permit Adding Successful!");
-                permitID++;
-            } catch (SQLException ex) {
-                System.out.print("Permit Adding Failed!");
-                announcerDisplay.setText("Permit Adding Failed!");
-            }
-        }
-    }
-
-    private class renewPermitButton implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            try {
-                String plate = renewLicenseField.getText();
-                DB.renewPermit(plate);
-                System.out.println("Permit Renewal Successful!");
-                renewLicenseField.setText("");
-                display.setText(DB.searchPermitTable(plate));
-                announcerDisplay.setText("Permit Renewal Successful!");
-
-
-            } catch (SQLException ex) {
-                System.out.print("Permit Renewing Failed!");
-                announcerDisplay.setText("Permit Renewal Failed!");
-            }
-        }
-    }
-
-    private class removePermitButton implements ActionListener {
-        public void actionPerformed(ActionEvent e) {
-            try {
-                String plate = deleteLicenseField.getText();
-                int result = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove permit for plate " + plate + "?");
-                if (result == JOptionPane.YES_NO_OPTION) {
-                    DB.removePermitFromTable(plate);
-                    System.out.println("Permit Deletion Successful!");
-                    display.setText("Permit Deleted!");
-                    deleteLicenseField.setText("");
+                rs = permitDB.getPermitSearch(searchKey);
+                while (rs.next()) {
+                    // add values to temp row
+                    rows = new Object[]{rs.getString("name"), "Permit", rs.getString("permitID"), rs.getString("permitType"),
+                            rs.getString("permitExpiration"), "           [X]"};
+                    mTableModel.addRow(rows);
                 }
-            } catch (SQLException ex) {
-                System.out.println("Permit Deletion Failed!");
+            } catch (SQLException e) {
+                System.out.println("Table Making Failed!");
             }
+        } else {
+            try {
+                rs = permitDB.getPermits();
+                while (rs.next()) {
+                    rows = new Object[]{rs.getString("name"), "           \u270E", rs.getString("permitID"), rs.getString("permitType"),
+                            rs.getString("permitExpiration"), "           [X]"};
+                    mTableModel.addRow(rows);
+                }
+            } catch (SQLException e) {
+                System.out.println("Table Making Failed!");
+            }
+        }
+
+        table = new JTable(mTableModel);
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+
+        jsp = new JScrollPane(table);
+        jsp.setBounds(10,60,650,300);
+        int width = this.getWidth();
+        int height = this.getHeight();
+        table.setSize(width, height);
+
+        table.getColumnModel().getColumn(0).setPreferredWidth(117);
+        table.getColumnModel().getColumn(modifyCol).setPreferredWidth(100);
+        table.getColumnModel().getColumn(2).setPreferredWidth(110);
+        table.getColumnModel().getColumn(3).setPreferredWidth(110);
+        table.getColumnModel().getColumn(4).setPreferredWidth(110);
+        table.getColumnModel().getColumn(deleteCol).setPreferredWidth(100);
+        this.add(jsp);
+
+        table.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                int row = table.rowAtPoint(e.getPoint());
+                int col = table.columnAtPoint(e.getPoint());
+                if (col == modifyCol) {
+                    permitID = table.getModel().getValueAt(row, 2).toString();
+                    String name = table.getModel().getValueAt(row,0).toString();
+                    popup.modPopUp(permitID, name);
+                    updateTable();
+                    createTable();
+                }
+                if (col == deleteCol) {
+                    String remove = "";
+                    try {
+                        remove = table.getModel().getValueAt(row, 2).toString();
+                    } catch (NumberFormatException n) {
+                        System.out.println("Parse Error");
+                    }
+                    try {
+                        permitDB.removePermitForPerson(remove);
+                        updateTable();
+                        createTable();
+                    } catch (SQLException ex) {
+                        System.out.println("Permit not deleted");
+                    }
+                }
+            }
+        });
+    }
+
+    public void updateTable() {
+        this.removeAll();
+        this.add(searchPersonLabel);
+        this.add(searchPersonNameField);
+        this.add(searchButton);
+        this.add(resetTableButton);
+    }
+
+    public static class popup {
+        public static void modPopUp(String permitID, String name) {
+            JDialog dialogBox = new JDialog();
+            dialogBox.add(new Permit(permitDB, permitID, name));
+            dialogBox.setSize(600,300);
+            dialogBox.setLocation(200,200);
+            dialogBox.setVisible(true);
         }
     }
 
-    private class searchVehicleButton implements ActionListener {
+    private class searchButton implements ActionListener {
         public void actionPerformed(ActionEvent e) {
-            try {
-                String plate = searchVehicleField.getText();
-                String vehicleInfo = DB.searchPermitTable(plate);
-                System.out.println(vehicleInfo);
-                display.setText(vehicleInfo);
-                searchVehicleField.setText("");
-            } catch (SQLException ex) {
-                System.out.print("Vehicle Search Failed!");
-            }
+            searchKey = searchPersonNameField.getText();
+            search = true;
+            searchPersonNameField.setText("");
+            updateTable();
+            createTable();
         }
     }
-}
+
+    private class resetTableButton implements ActionListener {
+        public void actionPerformed(ActionEvent e) {
+            search = false;
+            updateTable();
+            createTable();
+        }
+    }
+
+    public void updatePermitTableAuto() {
+            search = false;
+            updateTable();
+            createTable();
+
+    }
+
+
+} // end class
