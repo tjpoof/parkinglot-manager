@@ -43,31 +43,31 @@ public class Vehicle extends JPanel {
         removeVehicleTitleLabel.setBounds(200, 11, 304, 34);
 
         addPlateNumLabel = new JLabel("Enter license plate number"); // keep as string because plate numbers are
-        addPlateNumLabel.setBounds(10, 400, 168, 14);
+        addPlateNumLabel.setBounds(10, 200, 168, 14);
 
         licensePlateNumberTextField = new JTextField();
-        licensePlateNumberTextField.setBounds(10, 430, 136, 25);
+        licensePlateNumberTextField.setBounds(10, 230, 136, 25);
         licensePlateNumberTextField.setColumns(10);
 
         makeTextField = new JTextField();
-        makeTextField.setBounds(200, 430, 136, 25);
+        makeTextField.setBounds(200, 230, 136, 25);
         makeTextField.setColumns(10);
 
         makeLabel = new JLabel("Make");
-        makeLabel.setBounds(220, 400, 136, 14);
+        makeLabel.setBounds(220, 200, 136, 14);
 
         modelLabel = new JLabel("Model");
-        modelLabel.setBounds(420, 400, 98, 14);
+        modelLabel.setBounds(420, 200, 98, 14);
 
         modelTextField = new JTextField();
-        modelTextField.setBounds(400, 430, 136, 25);
+        modelTextField.setBounds(400, 230, 136, 25);
         modelTextField.setColumns(10);
 
         createTable();
 
         addButton = new JButton("Add Vehicle");
         addButton.addActionListener(new addButton());
-        addButton.setBounds(250, 500, 180, 25);
+        addButton.setBounds(200, 290, 180, 25);
 
 
         this.add(removeVehicleTitleLabel);
@@ -109,7 +109,7 @@ public class Vehicle extends JPanel {
         table = new JTable(mTableModel);
         table.setAutoResizeMode( JTable.AUTO_RESIZE_OFF );
         jsp = new JScrollPane(table);
-        jsp.setBounds(10, 60, 650, 300);
+        jsp.setBounds(10, 60, 550, 120);
         int A = this.getWidth();
         int B = this.getHeight();
         table.setSize(A, B);

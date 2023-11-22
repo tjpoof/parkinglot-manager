@@ -93,8 +93,8 @@ public class PeopleTab extends JPanel  {
 
 
 private void createTable() {
-    Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4"}};
-    Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number", "Delete Person"};
+    Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5"}};
+    Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number", "Delete Person", "Category"};
     String spacer = "               ";
     // create a table model and table based on it
 
@@ -114,7 +114,17 @@ private void createTable() {
         try {
             rs = personDB.getPeopleSearch(searchKey);
                 while (rs.next()) {
-                    rows = new Object[]{rs.getString("name"), spacer + "\u270E", rs.getString("idNumber"), spacer + "[X]"};
+                    String name = rs.getString("name");
+                    String idNum = rs.getString("idNumber");
+                    String type = "";
+                    if (idNum.charAt(0) == 'E') {
+                        type = "Employee";
+                    } else if (idNum.charAt(0) == 'S') {
+                        type = "Student";
+                    } else {
+                        type = "Visitor";
+                    }
+                    rows = new Object[]{name, spacer + "\u270E", idNum, spacer + "[X]", type};
                     mTableModel.addRow(rows);
                 }
         } catch (SQLException ex) {
@@ -126,8 +136,20 @@ private void createTable() {
 
                 while (rs.next()) {
                     // add the values to the temporary row
-                    //String toss = rs.getString("licensePlate"); //throw away not used in this table
-                    rows = new Object[]{rs.getString("name"), spacer + "\u270E", rs.getString("idNumber"), spacer + "[X]"};
+
+                    String name = rs.getString("name");
+                    String idNum = rs.getString("idNumber");
+                    String type = "";
+                    if (idNum.charAt(0) == 'E') {
+                        type = "Employee";
+                    } else if (idNum.charAt(0) == 'S') {
+                        type = "Student";
+                    } else {
+                        type = "Visitor";
+                    }
+                    rows = new Object[]{name, spacer + "\u270E", idNum, spacer + "[X]", type};
+
+                    //rows = new Object[]{rs.getString("name"), spacer + "\u270E", rs.getString("idNumber"), spacer + "[X]"};
                     // add the temp row to the table
                     mTableModel.addRow(rows);
                 }
@@ -148,6 +170,7 @@ private void createTable() {
         table.getColumnModel().getColumn(1).setPreferredWidth(130);
         table.getColumnModel().getColumn(2).setPreferredWidth(130);
         table.getColumnModel().getColumn(deleteCol).setPreferredWidth(110);
+        table.getColumnModel().getColumn(4).setPreferredWidth(130);
         this.add(jsp);
 
         table.addMouseListener(new MouseAdapter() {
@@ -209,8 +232,8 @@ private void createTable() {
 
             d.add(new Vehicle(vehicleDB, permitNum));
             // setsize of dialog
-            d.setSize(800, 600);
-            d.setLocation(200, 200);
+            d.setSize(625, 400);
+            d.setLocation(500, 300);
             // set visibility of dialog
             d.setVisible(true);
 

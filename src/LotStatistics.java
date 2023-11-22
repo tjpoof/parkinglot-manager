@@ -151,6 +151,7 @@ public class LotStatistics extends JPanel {
                         DB.deleteLotEntry(remove);
                         updateTable();
                         createTable();
+                        ViolationManagement.updateComboBox();
                     } catch (SQLException e) {
                         System.out.println("Person not deleted");
                     }
