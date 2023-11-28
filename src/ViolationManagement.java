@@ -116,6 +116,7 @@ public class ViolationManagement extends JPanel {
                 announcerDisplay.setText("Violation Adding Successful!");
                 violationDB.displayViolationTable();
                 dashTab.updateChart();
+                dashTab.updateTables();
             } catch (SQLException ex) {
                 System.out.print("Violation Adding Failed!");
                 announcerDisplay.setText("Violation Adding Failed!");
@@ -137,6 +138,8 @@ public class ViolationManagement extends JPanel {
                     display.setText(vehicleDB.searchVehicleTable(plate));
                     announcerDisplay.setText("Violation Removal Successful!");// always says successfull
                     display.setText("");
+                    dashTab.updateChart();
+                    dashTab.updateTables();
 
                 }
             } catch (SQLException ex) {

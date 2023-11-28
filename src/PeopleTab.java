@@ -161,7 +161,7 @@ private void createTable() {
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         jsp = new JScrollPane(table);
-        jsp.setBounds(10, 60, 650, 300);
+        jsp.setBounds(10, 60, 648, 300);
         int A = this.getWidth();
         int B = this.getHeight();
         table.setSize(A, B);
@@ -264,7 +264,7 @@ private void createTable() {
                 idNumber = startLetter + idNumberint;
 
                 personDB.insertPerson(idNumber, null, name);
-                permitDB.insertPermit(name, idNumber, null, null);
+                permitDB.insertPermit(name, idNumber, status, null);
                 //System.out.println("Person Adding Successful!"); //debug test
                 personNameField.setText("");
                 updateTable();

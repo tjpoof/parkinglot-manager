@@ -121,6 +121,12 @@ public class DashboardTab extends JPanel {
         }
     }
 
+    public void updateTables() {
+        createTable();
+        String lotVioDisplay = PieChart.getPieString();
+        lotStatsPane.setText(lotVioDisplay);
+    }
+
     public void updateChart() {
         this.remove(p);
         p.createPieChart();

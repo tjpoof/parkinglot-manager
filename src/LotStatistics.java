@@ -115,7 +115,7 @@ public class LotStatistics extends JPanel {
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         jsp = new JScrollPane(table);
-        jsp.setBounds(10, 40, 973, 200);
+        jsp.setBounds(10, 40, 1000, 200);
         int A = this.getWidth();
         int B = this.getHeight();
         table.setSize(A, B);

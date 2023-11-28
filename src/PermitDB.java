@@ -5,6 +5,9 @@
 package src;
 
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 
 public class PermitDB {
     private Connection conn = null;
@@ -54,7 +57,16 @@ public class PermitDB {
         pstmt.setString(1, name);
         pstmt.setString(2, permitID);
         pstmt.setString(3, permitType);
-        pstmt.setString(4, permitExpiration);
+        // Current date
+        LocalDate currentDate = LocalDate.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        String dateString = currentDate.format(formatter);
+        System.out.println(dateString);
+
+        // Add 6 months
+        LocalDate futureDate = currentDate.plus(6, ChronoUnit.MONTHS);
+        dateString = futureDate.format(formatter);
+        pstmt.setString(4, dateString);
         pstmt.executeUpdate();
     }
 
