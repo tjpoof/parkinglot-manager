@@ -100,7 +100,7 @@ public class DashboardTab extends JPanel {
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         tableScrollPane = new JScrollPane(table);
-        tableScrollPane.setBounds(500, 50, 500, 300);
+        tableScrollPane.setBounds(480, 50, 469, 300);
         int A = this.getWidth();
         int B = this.getHeight();
         table.setSize(A, B);

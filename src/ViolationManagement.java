@@ -34,11 +34,11 @@ public class ViolationManagement extends JPanel {
         this.setLayout(null);
 
 
-        plateNumberLabel = new JLabel("Enter Plate Number");
-        plateNumberLabel.setBounds(10, 20, 300, 100);
+        lotLabel = new JLabel("Lot Violation Occured");
+        lotLabel.setBounds(10, 20, 300, 100);
 
         plateNumberField = new JTextField();
-        plateNumberField.setBounds(10, 83, 180, 25);
+        plateNumberField.setBounds(10, 200, 180, 25);
 
         violationLabel = new JLabel("Select Violation Type");
         violationLabel.setBounds(200, 20, 300, 100);
@@ -49,18 +49,18 @@ public class ViolationManagement extends JPanel {
 
         addViolationButton = new JButton("Add Violation");
         addViolationButton.addActionListener(new AddViolationButton());
-        addViolationButton.setBounds(10, 110, 180, 25);
+        addViolationButton.setBounds(10, 228, 180, 25);
 
         deleteViolationButton = new JButton("Remove Violation");
         deleteViolationButton.addActionListener(new RemoveViolationButton());
-        deleteViolationButton.setBounds(10, 138, 180, 25);
+        deleteViolationButton.setBounds(10, 260, 180, 25);
 
         searchVehicleButton = new JButton("Search for Vehicle");
         searchVehicleButton.addActionListener(new SearchVehicleButton());
         searchVehicleButton.setBounds(10, 375, 180, 25);
 
-        lotLabel = new JLabel("Select the lot where violation occurred");
-        lotLabel.setBounds(10, 138, 300, 100);
+        plateNumberLabel = new JLabel("Enter Plate Number");
+        plateNumberLabel.setBounds(10, 138, 300, 100);
 
         display = new JTextPane();
         jsp = new JScrollPane(display);
@@ -72,7 +72,7 @@ public class ViolationManagement extends JPanel {
         updateComboBox();// set up the list for the first time
 
         lotsSelector = new JComboBox(list);
-        lotsSelector.setBounds(10, 200, 180, 25);
+        lotsSelector.setBounds(10, 83, 180, 25);
 
         announcerDisplay = new JTextPane();
         announcerJSP = new JScrollPane(announcerDisplay);

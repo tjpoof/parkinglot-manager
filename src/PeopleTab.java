@@ -31,8 +31,8 @@ public class PeopleTab extends JPanel  {
     private static VehicleDB vehicleDB;
     private final PermitManagement PM;
     static JComboBox personStatusComboBox;
-    int modifycol = 1; // modify column index
-    int deleteCol =3; // delete column index
+    private final int modifycol = 1; // modify column index
+    private final int deleteCol =3; // delete column index
     private String idNumber;
     static String personId;
     boolean search = false;
@@ -204,6 +204,7 @@ private void createTable() {
                         personDB.deletePersonEntry(remove);
                         updateTable();
                         createTable();
+                        PM.updatePermitTableAuto();
                     } catch (SQLException e) {
                         System.out.println("Person not deleted");
                     }
@@ -296,10 +297,8 @@ private void createTable() {
             updateTable();
             createTable(); // updateChart table
 
-
         }
     }
 
 }
 //end class
-
