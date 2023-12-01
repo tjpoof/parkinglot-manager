@@ -93,4 +93,13 @@ public class PersonDB {
         return rs;
     }
 
+    public ResultSet searchPersonNameById(String idNumber) throws SQLException {
+        String selectSQL = "SELECT * FROM Persons WHERE idNumber = '" + idNumber + "';";
+        System.out.println(selectSQL);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+        return rs;
+    }
+
+
 }
