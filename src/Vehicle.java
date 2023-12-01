@@ -129,14 +129,22 @@ public class Vehicle extends JPanel {
 
                 if (col == deleteCol) {
 
-                  String remove =  table.getModel().getValueAt(row, 2).toString() ;
+                    int result = 1;
+                  String remove =  table.getModel().getValueAt(row, 2).toString();
+                  String make = table.getModel().getValueAt(row, 0).toString();
+                  String model = table.getModel().getValueAt(row, 1).toString();
                   if (remove == null){remove ="";
                       System.out.println("null");}
                       System.out.println(remove );
                     try {
-                        DB.deleteVehicleEntry(remove);
-                        updateTable();
-                        createTable();
+                        result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + make + " " + model + " with plate number " + remove + "?");
+                        if (result == JOptionPane.YES_OPTION) {
+                            DB.deleteVehicleEntry(remove);
+                            updateTable();
+                            createTable();
+                        } else if (result == JOptionPane.NO_OPTION) {
+                            JOptionPane.showMessageDialog(null, "Vehicle with plate number " + remove + " not deleted");
+                        }
                     } catch (SQLException e) {
                         System.out.println("Vehicle not deleted");
                     }
