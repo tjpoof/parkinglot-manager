@@ -92,7 +92,7 @@ public class PeopleTab extends JPanel  {
     }//end window
 
 
-private void createTable() {
+public void createTable() {
     Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5"}};
     Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number", "Delete Person", "Category"};
     String spacer = "               ";
@@ -191,20 +191,25 @@ private void createTable() {
 
                     String remove = "";
                     String name = "";
+                    int result = 1;
                     try {
                         remove = table.getModel().getValueAt(row, 2).toString();
                         name = table.getModel().getValueAt(row,0).toString();
-
+                        result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete user " + name + " ?");
                     } catch (NumberFormatException e) {
                         System.out.println("Parse Error");
                     }
                     try {
-                        vehicleDB.deleteAllVehiclesForPerson(remove);
-                        permitDB.removePermitEntry(name, remove);
-                        personDB.deletePersonEntry(remove);
-                        updateTable();
-                        createTable();
-                        PM.updatePermitTableAuto();
+                        if (result == JOptionPane.YES_OPTION) {
+                            vehicleDB.deleteAllVehiclesForPerson(remove);
+                            permitDB.removePermitEntry(name, remove);
+                            personDB.deletePersonEntry(remove);
+                            updateTable();
+                            createTable();
+                            PM.updatePermitTableAuto();
+                        } else if (result == JOptionPane.NO_OPTION){
+                            JOptionPane.showMessageDialog(null, "User " + name + " not deleted");
+                        }
                     } catch (SQLException e) {
                         System.out.println("Person not deleted");
                     }
@@ -213,7 +218,7 @@ private void createTable() {
         });
     }
 
-    private void updateTable () {
+    public void updateTable () {
         this.removeAll();
         this.add(createPersonLabel);
         this.add(personNameField);

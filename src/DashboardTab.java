@@ -61,7 +61,6 @@ public class DashboardTab extends JPanel {
         // Add the components to the tab
         this.add(homePanelTitleLabel);
         this.add(textInfoScroll);
-        this.add(refreshButton);
         setVisible(true);
 
     }
@@ -122,6 +121,7 @@ public class DashboardTab extends JPanel {
     }
 
     public void updateTables() {
+        this.remove(tableScrollPane);
         createTable();
         String lotVioDisplay = PieChart.getPieString();
         lotStatsPane.setText(lotVioDisplay);

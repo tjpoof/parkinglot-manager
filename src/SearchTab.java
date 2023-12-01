@@ -22,6 +22,7 @@ public class SearchTab extends JPanel {
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
     private final PermitManagement PM;
+    private final PeopleTab peopleTab;
     static JComboBox choiceComboBox;
     private final int modifycol = 1; // modify column index
     private final int deleteCol =3; // delete column index
@@ -30,7 +31,8 @@ public class SearchTab extends JPanel {
     static String searchKey;
     static String typeSearch;
 
-    public SearchTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB, PermitManagement PM )  {
+    public SearchTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB, PermitManagement PM, PeopleTab peopleTab)  {
+        this.peopleTab = peopleTab;
         this.permitDB = permitDB;
         this.personDB = personDB;
         this.vehicleDB = vehicleDB;
@@ -203,20 +205,27 @@ public class SearchTab extends JPanel {
 
                     String remove = "";
                     String name = "";
+                    int result = 1;
                     try {
                         remove = table.getModel().getValueAt(row, 2).toString();
                         name = table.getModel().getValueAt(row,0).toString();
-
+                        result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + name + "?");
                     } catch (NumberFormatException e) {
                         System.out.println("Parse Error");
                     }
                     try {
-                        vehicleDB.deleteAllVehiclesForPerson(remove);
-                        permitDB.removePermitEntry(name, remove);
-                        personDB.deletePersonEntry(remove);
-                        updateTable();
-                        createTable();
-                        PM.updatePermitTableAuto();
+                        if (result == JOptionPane.YES_OPTION) {
+                            vehicleDB.deleteAllVehiclesForPerson(remove);
+                            permitDB.removePermitEntry(name, remove);
+                            personDB.deletePersonEntry(remove);
+                            updateTable();
+                            createTable();
+                            PM.updatePermitTableAuto();
+                            peopleTab.updateTable();
+                            peopleTab.createTable();
+                        } else if (result == JOptionPane.NO_OPTION){
+                            JOptionPane.showMessageDialog(null,  remove + " not deleted");
+                        }
                     } catch (SQLException e) {
                         System.out.println("Person not deleted");
                     }

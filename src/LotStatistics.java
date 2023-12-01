@@ -30,7 +30,7 @@ public class LotStatistics extends JPanel {
     private JScrollPane jsp;
     private ResultSet rs;
     private JTable table;
-    int deleteCol = 8; // delete column index
+    int deleteCol = 6; // delete column index
 
     public LotStatistics(LotDB DB, DashboardTab dashTab) {
         this.dashTab = dashTab;
@@ -79,8 +79,8 @@ public class LotStatistics extends JPanel {
 
 
     private void createTable() {
-        Object[][] rowData = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5", "Row1-Column6", "Row1-Column7", "Row1-Column8", "Row1-Column9"}};
-        Object[] columnNames = {"Lot Name", "Total Capacity", "Commuter Capacity", "Employee Capacity", "Student Capacity", "Vehicles Assigned", "Spots remaining", "Status", "Delete Lot"};
+        Object[][] rowData = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5", "Row1-Column6", "Row1-Column7"}};
+        Object[] columnNames = {"Lot Name", "Total Capacity", "Commuter Capacity", "Employee Capacity", "Student Capacity", "Status", "Delete Lot"};
 
         DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames) {
             @Override
@@ -101,9 +101,7 @@ public class LotStatistics extends JPanel {
                 int employeeCapacity = rs.getInt("employeeCapacity");
                 int studentCapacity = rs.getInt("studentCapacity");
                 int totalCap = commuterCapacity + employeeCapacity + studentCapacity;
-                int assigned = 0;
-                int spotsRemain = totalCap - assigned;
-                rows = new Object[]{rs.getString("lotName"), totalCap, commuterCapacity, employeeCapacity, studentCapacity, assigned, spotsRemain, rs.getString("status"), "         [X]"};
+                rows = new Object[]{rs.getString("lotName"), totalCap, commuterCapacity, employeeCapacity, studentCapacity, rs.getString("status"), "         [X]"};
 
                 mTableModel.addRow(rows);
             }
@@ -115,7 +113,7 @@ public class LotStatistics extends JPanel {
         table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
         jsp = new JScrollPane(table);
-        jsp.setBounds(10, 40, 1000, 200);
+        jsp.setBounds(10, 40, 790, 200);
         int A = this.getWidth();
         int B = this.getHeight();
         table.setSize(A, B);
@@ -126,8 +124,6 @@ public class LotStatistics extends JPanel {
         table.getColumnModel().getColumn(3).setPreferredWidth(125);
         table.getColumnModel().getColumn(4).setPreferredWidth(125);
         table.getColumnModel().getColumn(5).setPreferredWidth(125);
-        table.getColumnModel().getColumn(6).setPreferredWidth(125);
-        table.getColumnModel().getColumn(7).setPreferredWidth(80);
         table.getColumnModel().getColumn(deleteCol).setPreferredWidth(70);
         this.add(jsp);
 
@@ -140,20 +136,24 @@ public class LotStatistics extends JPanel {
                 }
 
                 if (col == deleteCol) {
-
                     String remove = "";
+                    int result = 1;
                     try {
                         remove = table.getModel().getValueAt(row, 0).toString();
+                        result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete " + remove + "?");
                     } catch (NumberFormatException e) {
                         System.out.println("Parse Error");
-                    }
-                    try {
-                        DB.deleteLotEntry(remove);
-                        updateTable();
-                        createTable();
-                        ViolationManagement.updateComboBox();
+                    } try {
+                        if (result == JOptionPane.YES_OPTION) {
+                            DB.deleteLotEntry(remove);
+                            updateTable();
+                            createTable();
+                            ViolationManagement.updateComboBox();
+                        } else if (result == JOptionPane.NO_OPTION) {
+                            JOptionPane.showMessageDialog(null,  remove + " not deleted");
+                        }
                     } catch (SQLException e) {
-                        System.out.println("Person not deleted");
+                        System.out.println("ERROR: Lot not deleted");
                     }
                 }
             }
@@ -199,7 +199,3 @@ public class LotStatistics extends JPanel {
         }
     }
 }//end clas
-
-
-
-

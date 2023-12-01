@@ -11,7 +11,6 @@ public class PermitManagement extends JPanel {
     private final JLabel searchPersonLabel;
     private final JTextField searchPersonNameField;
     private final JButton searchButton;
-    private final JButton resetTableButton;
     private JScrollPane jsp;
     private ResultSet rs;
     private ResultSet searchRS;
@@ -19,8 +18,8 @@ public class PermitManagement extends JPanel {
     private static PersonDB personDB;
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
-    int modifyCol = 1; // modify permit column index
-    int deleteCol = 5; // delete permit column index
+    private int modifyCol = 1; // modify permit column index
+    private int deleteCol = 5; // delete permit column index
     static String permitID;
     boolean search = false;
     static String searchKey;
@@ -44,14 +43,9 @@ public class PermitManagement extends JPanel {
         searchButton.addActionListener(new searchButton());
         searchButton.setBounds(700,120,180,25);
 
-        resetTableButton = new JButton("Reset Table");
-        resetTableButton.addActionListener(new resetTableButton());
-        resetTableButton.setBounds(700,160,180,25);
-
         this.add(searchPersonLabel);
         this.add(searchPersonNameField);
         this.add(searchButton);
-        this.add(resetTableButton);
 
         setVisible(true);
     } // end window
@@ -60,8 +54,12 @@ public class PermitManagement extends JPanel {
         Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5", "Row1-Column6"}};
         Object columnNames[] = {"Name", "Modify Permit", "Permit Number", "Permit Type", "Expiration Date", "Delete Permit"};
 
-        DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
-
+        DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
         mTableModel.removeRow(0);
 
         Object[] rows;
@@ -121,15 +119,23 @@ public class PermitManagement extends JPanel {
                 }
                 if (col == deleteCol) {
                     String remove = "";
+                    String name = "";
+                    int result = 1;
                     try {
                         remove = table.getModel().getValueAt(row, 2).toString();
+                        name = table.getModel().getValueAt(row, 0).toString();
+                        result = JOptionPane.showConfirmDialog(null, "Are you sure you want to delete user " + name + "?");
                     } catch (NumberFormatException n) {
                         System.out.println("Parse Error");
                     }
                     try {
-                        permitDB.removePermitForPerson(remove);
-                        updateTable();
-                        createTable();
+                        if (result == JOptionPane.YES_OPTION) {
+                            permitDB.removePermitForPerson(remove);
+                            updateTable();
+                            createTable();
+                        } else if (result == JOptionPane.NO_OPTION) {
+                            JOptionPane.showMessageDialog(null, "User " + name + " not deleted");
+                        }
                     } catch (SQLException ex) {
                         System.out.println("Permit not deleted");
                     }
@@ -143,7 +149,6 @@ public class PermitManagement extends JPanel {
         this.add(searchPersonLabel);
         this.add(searchPersonNameField);
         this.add(searchButton);
-        this.add(resetTableButton);
     }
 
     public static class popup {
