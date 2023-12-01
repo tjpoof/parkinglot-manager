@@ -81,4 +81,19 @@ public class VehicleDB extends PersonDB {
             }
         }
     }
+
+    public String searchVehicleTableByPlate(String plate) throws SQLException {
+        String selectSQL = "SELECT * FROM VehicleInfo WHERE licensePlate = '" + plate + "';";
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(selectSQL);
+
+        String plateRet = "Vehicle not found!";
+        String ownerID = rs.getString("idNumber");
+        stmt.close();
+
+        return ownerID;
+    }
+
+
+
 }
