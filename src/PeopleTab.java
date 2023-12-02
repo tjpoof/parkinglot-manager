@@ -30,13 +30,13 @@ public class PeopleTab extends JPanel  {
     private static PermitDB permitDB;
     private static VehicleDB vehicleDB;
     private final PermitManagement PM;
-    static JComboBox personStatusComboBox;
+    private static JComboBox personStatusComboBox;
     private final int modifycol = 1; // modify column index
     private final int deleteCol =3; // delete column index
     private String idNumber;
     static String personId;
-    boolean search = false;
-    static String searchKey;
+    private boolean search = false;
+    private static String searchKey;
 
     public PeopleTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB, PermitManagement PM )  {
         this.permitDB = permitDB;
@@ -87,8 +87,6 @@ public class PeopleTab extends JPanel  {
         this.add(personStatusComboBox);
 
         setVisible(true);
-
-
     }//end window
 
 
@@ -96,8 +94,6 @@ public void createTable() {
     Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3", "Row1-Column4", "Row1-Column5"}};
     Object columnNames[] = {"Name", "Modify Vehicles", "Permit Number", "Delete Person", "Category"};
     String spacer = "               ";
-    // create a table model and table based on it
-
 
     DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames) {
         @Override

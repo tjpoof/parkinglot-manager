@@ -65,26 +65,6 @@ public class ViolationDB extends PersonDB{
         return stmt.executeQuery(selectSQL);
     }
 
-    public ResultSet getViolationCapacityInfo() throws SQLException{
-        String selectSQL = "SELECT * FROM ViolationInfo";
-        Statement stmt = conn.createStatement();
-        return stmt.executeQuery(selectSQL);
-    }
-
-    public int getViolationLotCount(String lotName) throws SQLException{
-        //String query = "SELECT COUNT(lotOccurred) FROM ViolationInfo WHERE lotOccurred = " + lotName + ";";
-        String query = "SELECT COUNT(lotOccurred) FROM ViolationInfo WHERE lotOccurred = ?";
-        PreparedStatement pstmt = conn.prepareStatement(query);
-        pstmt.setString(1, lotName);
-        ResultSet rs = pstmt.executeQuery(query);
-        int num = 0;
-        while (rs.next()){
-            System.out.print("IN VIOLATION DB: " + num);
-            num = rs.getInt(1);
-        }
-        return num;
-    }
-
     public List getLotNamesForVio() throws SQLException {
         String selectSQL = "SELECT lotName from ParkingLots";
         Statement stmt = conn.createStatement();

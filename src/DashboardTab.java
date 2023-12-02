@@ -65,6 +65,38 @@ public class DashboardTab extends JPanel {
 
     }
 
+    public DashboardTab() {
+
+        setLayout(null);
+        p = new PieChart(violationDB);
+        p.setBounds(10, 50, 300, 300);
+        homePanelTitleLabel = new JLabel("Welcome to the premium vehicle management software. Serving valued customers since 1993"); // ***home page***
+        homePanelTitleLabel.setFont(new Font("Arial", Font.PLAIN, 14));
+        this.add(p);
+        homePanelTitleLabel.setBounds(10, 11, 750, 42);
+        this.add(homePanelTitleLabel);
+
+        lotStatsPane = new JTextPane();
+        lotStatsPane.setEditable(false);
+        String lotVioDisplay = PieChart.getPieString();
+        lotStatsPane.setText(lotVioDisplay);
+
+        textInfoScroll = new JScrollPane(lotStatsPane);
+        textInfoScroll.setBounds(15,350, 293, 100);
+
+        createTable();
+
+        refreshButton = new JButton("refresh");
+        refreshButton.setBounds(715, 400, 100, 20);
+        refreshButton.addActionListener(new RefreshButton());
+
+        // Add the components to the tab
+        this.add(homePanelTitleLabel);
+        this.add(textInfoScroll);
+        setVisible(true);
+
+    }
+
     private void createTable() {
         Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
         Object columnNames[] = {"id","License Plate", "Type", "Date"};
@@ -120,16 +152,18 @@ public class DashboardTab extends JPanel {
         }
     }
 
-    public void updateTables() {
+    public boolean updateTables() {
         this.remove(tableScrollPane);
         createTable();
         String lotVioDisplay = PieChart.getPieString();
         lotStatsPane.setText(lotVioDisplay);
+        return true;
     }
 
-    public void updateChart() {
+    public boolean updateChart() {
         this.remove(p);
         p.createPieChart();
         this.add(p);
+        return true;
     }
 }

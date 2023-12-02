@@ -47,7 +47,6 @@ public class PieChart extends JPanel {
             System.out.println("issue in pie chart!");
         }
 
-        //JFreeChart chart = ChartFactory.createPieChart("", pieDataset, false,false, false);
         JFreeChart chart2 = ChartFactory.createPieChart3D(null, pieDataset,true,true,false);
         ((PiePlot) chart2.getPlot()).setLabelGenerator(null);
         ChartPanel chartF = new ChartPanel(chart2);

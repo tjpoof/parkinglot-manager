@@ -26,10 +26,10 @@ public class SearchTab extends JPanel {
     static JComboBox choiceComboBox;
     private final int modifycol = 1; // modify column index
     private final int deleteCol =3; // delete column index
-    static String personId;
-    boolean search = false;
-    static String searchKey;
-    static String typeSearch;
+    private static String personId;
+    private boolean search = false;
+    private static String searchKey;
+    private static String typeSearch;
 
     public SearchTab(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB, PermitManagement PM, PeopleTab peopleTab)  {
         this.peopleTab = peopleTab;

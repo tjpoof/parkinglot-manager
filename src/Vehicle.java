@@ -83,10 +83,7 @@ public class Vehicle extends JPanel {
 
     private void createTable(){
         Object rowData[][] = {{"Row1-Column1", "Row1-Column2", "Row1-Column3","Row1-Column4"}};
-        // array to hold column names
         Object columnNames[] = {"Make", "Model", "license Plate","Delete"};
-
-        // create a table model and table based on it
         DefaultTableModel mTableModel = new DefaultTableModel(rowData, columnNames);
 
         mTableModel.removeRow(0);

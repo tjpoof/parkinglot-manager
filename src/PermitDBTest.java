@@ -7,12 +7,10 @@ import static junit.framework.TestCase.*;
 
 public class PermitDBTest{
     //Arrange
-    private static PersonDB personDB;
     private static PermitDB permitDB;
     @BeforeClass
     public static void setUp(){
-        personDB = new PersonDB();
-        permitDB = new PermitDB(personDB);
+        permitDB = new PermitDB();
     }
     @After
     public void cleanUp(){

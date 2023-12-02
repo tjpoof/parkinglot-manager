@@ -11,12 +11,10 @@ import java.time.temporal.ChronoUnit;
 
 public class PermitDB {
     private Connection conn = null;
-    private PersonDB personDB;
 
 
-    public PermitDB(PersonDB personDB) {
+    public PermitDB() {
         try {
-            this.personDB = personDB;
             conn = DriverManager.getConnection("jdbc:sqlite:csc205.db");
             System.out.println("Opened database connection!");
             createPermitTable();

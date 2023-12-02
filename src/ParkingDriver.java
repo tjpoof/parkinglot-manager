@@ -13,7 +13,7 @@ public class ParkingDriver {
         ViolationDB ViolationDB = new ViolationDB();
 
         PersonDB PersonDB = new PersonDB();
-        PermitDB PermitDB = new PermitDB(PersonDB);
+        PermitDB PermitDB = new PermitDB();
         LotDB LotDB = new LotDB();
         VehicleDB VehicleDB = new VehicleDB();
 

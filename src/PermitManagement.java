@@ -20,9 +20,9 @@ public class PermitManagement extends JPanel {
     private static VehicleDB vehicleDB;
     private int modifyCol = 1; // modify permit column index
     private int deleteCol = 5; // delete permit column index
-    static String permitID;
-    boolean search = false;
-    static String searchKey;
+    private static String permitID;
+    private boolean search = false;
+    private static String searchKey;
 
     public PermitManagement(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB) {
         this.permitDB = permitDB;
@@ -143,7 +143,6 @@ public class PermitManagement extends JPanel {
             }
         });
     }
-
     public void updateTable() {
         this.removeAll();
         this.add(searchPersonLabel);
