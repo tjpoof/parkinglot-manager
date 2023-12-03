@@ -13,11 +13,8 @@ public class PermitManagement extends JPanel {
     private final JButton searchButton;
     private JScrollPane jsp;
     private ResultSet rs;
-    private ResultSet searchRS;
     private JTable table;
-    private static PersonDB personDB;
     private static PermitDB permitDB;
-    private static VehicleDB vehicleDB;
     private int modifyCol = 1; // modify permit column index
     private int deleteCol = 5; // delete permit column index
     private static String permitID;
@@ -26,8 +23,6 @@ public class PermitManagement extends JPanel {
 
     public PermitManagement(PermitDB permitDB, PersonDB personDB, VehicleDB vehicleDB) {
         this.permitDB = permitDB;
-        this.personDB = personDB;
-        this.vehicleDB = vehicleDB;
 
         setLayout(null);
 
